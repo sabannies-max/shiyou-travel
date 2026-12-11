@@ -1,0 +1,22 @@
+name: Verify and import one archived MP4
+on:
+  push:
+    branches: [restore-video-6b12b5ea]
+    paths: [.github/workflows/restore-video.yml]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify original bytes and save only on temporary branch
+        run: |
+          set -eu
+          file=assets/video/3-months-solo-travel.mp4
+          curl --fail --silent --show-error --max-time 60 "https://6b12b5ea8dff829941a11180--shiyou-otake.netlify.app/$file" -o "$file"
+          echo "2addf8506a8743e6165d2fa1528e3619b0d4e0a91251b64db1c4419c89ea7c7a  $file" | sha256sum -c -
+          git add -- "$file"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Recover verified original MP4"
+          git push origin HEAD:refs/heads/restore-video-6b12b5ea
