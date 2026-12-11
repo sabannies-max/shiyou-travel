@@ -1,0 +1,175 @@
+/* ==========================================================================
+   PHOTO GALLERY
+   The button that hangs off an activity card, and the lightbox it opens.
+   ========================================================================== */
+
+/* --- The button on a card ------------------------------------------------- */
+
+.gal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  margin-top: var(--s-2, 0.9rem);
+  padding: 0.44rem 0.85rem;
+  font-family: var(--font-label);
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.gal-btn:hover,
+.gal-btn:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.gal-btn svg { flex: none; }
+
+/* --- Lightbox ------------------------------------------------------------- */
+
+body.gal-open { overflow: hidden; }
+
+.gal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 3vw, 2rem);
+}
+.gal[hidden] { display: none; }
+
+.gal__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 22, 36, 0.92);
+}
+
+/* Grid rather than flex so the arrows can flank the photo on a wide screen
+   and drop to a single row beneath it on a narrow one, without reordering
+   hacks or a wrapper element. */
+.gal__box {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.4rem, 2vw, 1.2rem);
+  width: 100%;
+  max-width: 1100px;
+  max-height: 100%;
+}
+.gal__nav--prev { grid-column: 1; }
+.gal__fig       { grid-column: 2; }
+.gal__nav--next { grid-column: 3; }
+
+.gal__fig {
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+/* The stage is the height budget: the image scales inside it, so a portrait
+   and a landscape frame never change the dialog's size as you arrow through. */
+.gal__stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: min(74vh, 780px);
+}
+
+.gal__img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+}
+
+.gal__cap {
+  max-width: 62ch;
+  text-align: center;
+  color: #F4F1EA;
+}
+.gal__text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.3vw, 1.22rem);
+  line-height: 1.45;
+}
+.gal__meta {
+  display: flex;
+  justify-content: center;
+  gap: 0.9rem;
+  margin: 0.4rem 0 0;
+  font-family: var(--font-label);
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
+  /* 5.9:1 on the scrim — safe as small text */
+  color: #B9C2CF;
+}
+
+/* --- Controls ------------------------------------------------------------- */
+
+.gal__x,
+.gal__nav {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #F4F1EA;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.gal__x:hover, .gal__nav:hover,
+.gal__x:focus-visible, .gal__nav:focus-visible {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+.gal__nav { width: 46px; height: 46px; }
+.gal__nav[hidden] { display: none; }
+
+.gal__x {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+}
+
+/* On narrow screens the arrows would squeeze the photo, so they move under
+   the caption as a row instead of flanking it. */
+@media (max-width: 720px) {
+  .gal__box {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+  }
+  .gal__fig       { grid-column: 1 / -1; grid-row: 1; }
+  .gal__nav--prev { grid-column: 1; grid-row: 2; justify-self: end; }
+  .gal__nav--next { grid-column: 2; grid-row: 2; justify-self: start; }
+  .gal__stage { height: min(58vh, 540px); }
+  .gal__x { top: 0; right: 0; }
+}
+
+/* The scrapbook photos become obviously clickable now that they open. */
+.shot.has-photo { cursor: zoom-in; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gal-btn, .gal__x, .gal__nav { transition: none; }
+}

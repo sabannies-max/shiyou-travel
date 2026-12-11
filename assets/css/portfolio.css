@@ -1,0 +1,572 @@
+/* ==========================================================================
+   PORTFOLIO — loads on top of style.css and overrides its palette.
+   Restrained corporate palette: this one is read by employers and J-1
+   sponsors, so it deliberately reads as a conventional CV, not a
+   consumer/lifestyle brand page. Only this page loads this file, so
+   index.html keeps its cream identity.
+
+   Updated 2026-09-23 at Shiyou's request ("more professional") — replaced
+   the dark jewel-tone palette below with a light, muted scheme. Old jewel
+   values kept as a comment in case she wants to revert.
+
+   --paper:#0F1B33 --paper-2:#16233F --paper-3:#1E2D4D --ink:#F2ECE4
+   --ink-soft:#A8B4CA --poppy:#F0785E --wine:#B18AE0 --moss:#5FB98A
+   --gold:#E0A94A --sand:#8B7BC4
+
+   Updated again same day ("more professional and travel industry like") —
+   swapped the burgundy accent for a deep ocean-teal + warm terracotta
+   pairing, a combination associated with travel/hospitality branding
+   (ocean + sand/sunset) rather than law-firm burgundy.
+   ========================================================================== */
+
+:root {
+  /* Ground — warm cream, from Shiyou's own palette */
+  --paper:        #FCF8F3;   /* page background                          */
+  --paper-2:      #F6EEE4;   /* raised — alternating sections            */
+  --paper-3:      #EFE3D3;   /* card background                          */
+
+  /* Text — deep burgundy-charcoal */
+  --ink:          #2A1A20;   /* 15:1 on paper                            */
+  --ink-soft:     #6A5860;   /* muted — 6.5:1                            */
+
+  /* Accents — Burgundy Wine + Blood Orange, softened by Moss and Apricot */
+  --poppy:        #6A1F3A;   /* Burgundy Wine — headings, numbers, buttons */
+  --poppy-bright: #8A2B4D;   /* lighter burgundy for hovers               */
+  --wine:         #AB482D;   /* Blood Orange — org names, links           */
+  --plum:         #5A1A32;   /* deep burgundy — dark bands, footer        */
+  --plum-2:       #F0A599;   /* Blush — soft shadow on the rating card    */
+  --moss:         #889063;   /* Moss Green — icons, fills                 */
+  --moss-deep:    #5C6540;   /* darker moss for TEXT on light paper       */
+  --peach:        #F09367;   /* Apricot — small highlights                */
+  --gold:         #B87A2A;   /* star ratings                              */
+  --sand:         #8A8635;   /* Olive                                     */
+
+  --border:        rgba(42, 26, 32, 0.14);
+  --border-strong: rgba(42, 26, 32, 0.34);
+
+  /* Turn off the retro "wonk" swash on display headings for this page —
+     a straighter, more conventional serif reads more corporate. Added
+     2026-09-23 as part of the "more professional" pass. */
+  --wonk-on: 'SOFT' 0, 'WONK' 0;
+}
+
+/* Buttons: deep, muted tones instead of the previous bright red/purple. */
+.btn--primary { background: var(--poppy); color: #FFFFFF; }
+.btn--primary:hover { background: var(--poppy-bright); color: #FFFFFF; }
+.btn--light  { background: var(--ink); color: var(--paper); }
+.btn--light:hover { background: var(--poppy); color: #FFFFFF; }
+.btn--ghost  { color: var(--ink); border-color: var(--border-strong); }
+.btn--ghost:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* Closing band — Blood Orange against the burgundy band above it */
+.cta { background: var(--wine); }
+
+/* Grain is tuned for cream; on navy it needs to be much quieter */
+body::after { opacity: 0.03; }
+
+.header { border-bottom: 1px solid var(--border); }
+.tag { border-color: var(--border-strong); }
+
+/* --------------------------------------------------------------------------
+   Dark-band corrections.
+   .section--dark and .cta keep a dark (--plum) background on purpose, as a
+   section break, even now that the rest of the page is light. Their text
+   must stay a fixed light colour regardless of --ink — --ink is now dark
+   charcoal (for the light page), so it can't be reused here the way the
+   old dark-on-navy theme did. Updated 2026-09-23 for the light palette.
+   -------------------------------------------------------------------------- */
+.section--dark,
+.cta                      { color: #F2ECE4; }
+.section--dark .tag       { color: rgba(242,236,228,0.75); border-color: rgba(242,236,228,0.34); }
+.section--dark .btn--ghost,
+.cta .btn--ghost          { color: #F2ECE4; border-color: rgba(242,236,228,0.55); }
+.section--dark .btn--ghost:hover,
+.cta .btn--ghost:hover    { background: #F2ECE4; color: var(--plum); border-color: #F2ECE4; }
+.cta .lede                { color: rgba(242,236,228,0.88); }
+
+/* The skip link inherits a --poppy ground; the lightened red no longer holds
+   white, so it gets the same deep red as the solid button. */
+.skip-link                { background: var(--poppy); color: #FFFFFF; }
+.tag--moss { border-color: var(--moss); color: var(--moss-deep); }
+
+/* --- Hero ---------------------------------------------------------------- */
+
+.pf-hero { padding-block: var(--s-5) var(--s-4); }
+
+/* Profile header: portrait beside name and headline */
+.pf-id { display: flex; align-items: center; gap: var(--s-4); margin-bottom: var(--s-3); }
+.pf-photo {
+  position: relative; flex: none;
+  width: 168px; height: 168px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--paper);
+  box-shadow: 0 0 0 1.5px var(--poppy), 0 10px 24px rgba(42, 26, 32, 0.18);
+  background: var(--paper-3);
+}
+.pf-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pf-id__text { min-width: 0; }
+.pf-id .pf-role { margin: 0.6rem 0 0.3rem; }
+.pf-id .pf-legal { margin: 0; }
+@media (max-width: 560px) {
+  .pf-id { flex-direction: column; align-items: flex-start; }
+  .pf-photo { width: 132px; height: 132px; }
+}
+
+.pf-hero__grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: var(--s-5);
+  align-items: center;
+}
+
+.pf-name {
+  font-family: var(--font-display);
+  font-variation-settings: var(--wonk-on);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin: 0 0 var(--s-2);
+}
+
+/* Legal name under the working name */
+.pf-legal {
+  font-family: var(--font-label);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  margin: 0 0 var(--s-3);
+}
+
+/* Auto-computed tenure, so it never goes stale */
+.pf-tenure {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--poppy);
+  font-size: 0.7rem;
+}
+
+.pf-role {
+  font-family: var(--font-label);
+  font-size: clamp(0.78rem, 1.4vw, 0.95rem);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--poppy);
+  margin: 0 0 var(--s-3);
+}
+
+.pf-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: var(--s-3);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--border);
+  font-size: 0.92rem;
+}
+.pf-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.pf-contact a:hover { color: var(--poppy); text-decoration: underline; }
+.pf-contact svg { flex: none; color: var(--ink-soft); }
+
+/* --- Rating block -------------------------------------------------------- */
+
+.pf-rating {
+  border: 1.5px solid var(--poppy);
+  border-radius: var(--radius-lg);
+  padding: var(--s-4);
+  text-align: center;
+  background: var(--paper-2);
+  box-shadow: 7px 7px 0 var(--plum-2);
+}
+.pf-rating__score {
+  font-family: var(--font-display);
+  font-variation-settings: var(--wonk-on);
+  font-size: 4.4rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--poppy);
+  font-variant-numeric: tabular-nums;
+}
+.pf-rating .stars { justify-content: center; margin: 0.5rem 0 0.75rem; }
+.pf-rating__meta {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+.pf-rating__srcs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: var(--s-2);
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--border);
+}
+
+/* --- Facts strip --------------------------------------------------------- */
+
+.pf-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--s-3);
+  padding-block: var(--s-4);
+  border-block: 1px solid var(--border);
+}
+.pf-fact__v {
+  font-family: var(--font-display);
+  font-variation-settings: var(--wonk-on);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--poppy);
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+.pf-fact__k {
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.pf-pace {
+  margin: var(--s-3) 0 0;
+  font-family: var(--font-display);
+  font-variation-settings: var(--wonk-on);
+  font-size: clamp(1.05rem, 1.9vw, 1.35rem);
+  line-height: 1.45;
+  max-width: 62ch;
+}
+.pf-pace b { color: var(--poppy); font-weight: 600; }
+
+/* --- Work authorisation -------------------------------------------------- */
+
+.pf-visa {
+  margin-top: var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  border: 1.5px solid var(--border-strong);
+  border-left: 4px solid var(--moss);
+  border-radius: var(--radius-lg);
+  background: var(--paper-3);
+  display: grid;
+  gap: var(--s-2);
+}
+
+.pf-visa__h {
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0;
+  padding-bottom: var(--s-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.pf-visa__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+@media (max-width: 760px) { .pf-visa__cols { grid-template-columns: 1fr; } }
+.pf-more { text-align: center; margin: var(--s-4) 0 0; }
+.pf-more .btn[hidden] { display: none; }
+
+.pf-visa__row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+.pf-visa__row svg { margin-top: 0.15em; color: var(--ink-soft); }
+.pf-visa__row b { display: block; color: var(--ink); margin-bottom: 0.15rem; }
+.pf-visa__row span { max-width: 74ch; }
+
+/* The green light gets the emphasis — it is the one that unblocks a hire */
+.pf-visa__row--yes svg { color: var(--moss-deep); }
+.pf-visa__row--yes b { color: var(--moss-deep); }
+
+/* Footer links: comfortable tap targets on phones */
+.footer__bottom a[href]:not([aria-label]) { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 0.2rem; }
+
+/* --- On tour gallery ------------------------------------------------------ */
+
+.pf-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); }
+.pf-shot { margin: 0; }
+.pf-shot img {
+  display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 22px rgba(42, 26, 32, 0.16);
+}
+.pf-shot figcaption { margin-top: 0.55rem; font-size: 0.85rem; color: var(--ink-soft); line-height: 1.4; }
+@media (max-width: 860px) { .pf-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .pf-gallery { gap: var(--s-2); } .pf-shot figcaption { font-size: 0.78rem; } }
+
+/* --- Experience ---------------------------------------------------------- */
+
+.pf-role-item {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--s-4);
+  padding-block: var(--s-3);
+  border-bottom: 1px solid var(--border);
+}
+.pf-role-item:last-child { border-bottom: 0; }
+
+.pf-role-when {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+.pf-role-title {
+  font-family: var(--font-display);
+  font-variation-settings: var(--wonk-on);
+  font-size: 1.6rem;
+  margin: 0 0 0.15rem;
+  line-height: 1.1;
+}
+.pf-role-org { font-weight: 600; color: var(--wine); margin: 0 0 var(--s-2); }
+.pf-role-org a { color: inherit; text-decoration: underline; text-underline-offset: 3px;
+                 text-decoration-color: rgba(171,72,45,0.45); }
+.pf-role-org a:hover { color: var(--peach); text-decoration-color: currentColor; }
+
+/* The live tour listings — an employer can open these and read the reviews
+   at source, so they are laid out as a labelled row rather than buried prose. */
+.pf-role-links {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.9rem;
+  margin: 0 0 var(--s-2);
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+}
+.pf-role-links__k {
+  text-transform: uppercase; letter-spacing: 0.08em;
+  font-size: 0.68rem; color: var(--ink-soft);
+}
+.pf-role-links a {
+  color: var(--poppy);
+  text-decoration: underline; text-underline-offset: 3px;
+  text-decoration-color: rgba(106,31,58,0.4);
+}
+.pf-role-links a:hover { color: var(--peach); text-decoration-color: currentColor; }
+
+@media print {
+  /* On paper a link is only useful if its address is visible. */
+  .pf-role-links a::after { content: " (" attr(href) ")"; font-size: 0.72em; word-break: break-all; }
+}
+.pf-role-item ul { margin: var(--s-2) 0 0; padding-left: 1.1rem; }
+.pf-role-item li { margin-bottom: 0.45rem; }
+
+/* --- Tours --------------------------------------------------------------- */
+
+.pf-tours { display: grid; gap: var(--s-3); }
+.pf-tour {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--s-4);
+  background: var(--paper);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s-3);
+  align-items: start;
+}
+.pf-tour h3 {
+  font-family: var(--font-display);
+  font-variation-settings: var(--wonk-on);
+  font-size: 1.45rem;
+  margin: 0 0 0.3rem;
+  line-height: 1.15;
+}
+.pf-tour p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+.pf-tour__meta {
+  text-align: right;
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  line-height: 1.9;
+}
+.pf-tour__meta b { color: var(--poppy); font-size: 0.95rem; }
+
+/* --- Profile & skills ---------------------------------------------------- */
+
+.pf-profile-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s-5);
+}
+
+.pf-skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--s-4); }
+.pf-skills h3 {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--poppy);
+  margin: 0 0 var(--s-2);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  font-weight: 500;
+}
+.pf-skills ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+.pf-skills li { font-size: 0.95rem; display: flex; gap: 0.5rem; }
+.pf-skills li::before { content: '—'; color: var(--poppy); flex: none; }
+
+/* --- References (reviews) ------------------------------------------------ */
+
+.pf-quotes { columns: 2; column-gap: var(--s-3); }
+@media (max-width: 860px) { .pf-quotes { columns: 1; } }
+
+.pf-quote {
+  break-inside: avoid;
+  margin: 0 0 var(--s-3);
+  padding: var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+.pf-quote--feature { background: var(--paper-3); border-color: var(--border-strong); }
+.pf-quote blockquote { margin: 0.65rem 0 0; font-size: 0.95rem; line-height: 1.6; }
+.pf-quote blockquote p { margin: 0 0 0.7rem; max-width: none; }
+.pf-quote blockquote p:last-child { margin-bottom: 0; }
+.pf-quote figcaption {
+  margin-top: 0.7rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-label);
+  font-size: 0.66rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.pf-quote__title {
+  font-family: var(--font-display);
+  font-variation-settings: var(--wonk-on);
+  font-size: 1.1rem;
+  display: block;
+  margin-top: 0.35rem;
+}
+.pf-quote__tr { font-size: 0.85rem; color: var(--ink-soft); font-style: italic; margin-top: 0.5rem; }
+
+.pf-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: var(--s-4); }
+.pf-filter {
+  min-height: 40px;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.pf-filter:hover { border-color: var(--poppy); color: var(--poppy); }
+.pf-filter[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+/* --- Countries ----------------------------------------------------------- */
+
+.pf-countries { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 0; }
+
+/* --- Print: this page doubles as a CV ------------------------------------ */
+
+@media print {
+  /* Screen theme is already light-on-light as of 2026-09-23; this block
+     just pins pure white paper and tightens the accents to match the
+     screen's ocean-teal + terracotta pairing, so the printed CV matches
+     what a reader sees on the page. */
+  :root {
+    --paper: #FFFFFF;  --paper-2: #FFFFFF;  --paper-3: #FFFFFF;
+    --ink:   #14161C;  --ink-soft: #4A4F5C;
+    --poppy: #6A1F3A;  --wine: #8F3A22;  --moss: #5C6540;  --moss-deep: #5C6540;
+    --plum:  #FFFFFF;  --plum-2: #FFFFFF;  --gold: #8A5A14;  --peach: #8F3A22;
+    --border: rgba(20,22,28,0.22);  --border-strong: rgba(20,22,28,0.45);
+  }
+  .header, .pf-filters, .pf-print-hint, .footer, .marquee { display: none !important; }
+  body { background: #fff; color: #14161C; }
+  body::after { display: none; }
+  .cta { background: #fff !important; color: #14161C !important; }
+  .cta .display, .cta .lede { color: #14161C !important; }
+  .section--dark { background: #fff !important; color: #14161C !important; }
+  .pf-rating { box-shadow: none; border-color: rgba(20,22,28,0.45); }
+  .pf-visa { border-color: rgba(20,22,28,0.35); border-left-color: #5C6540; }
+  #pf-countries li { border-color: rgba(20,22,28,0.35) !important; color: #14161C !important; }
+  .section { padding-block: 1.2rem; }
+  .pf-hero__grid { grid-template-columns: 1fr 200px; }
+  .pf-quote, .pf-tour, .pf-role-item { break-inside: avoid; }
+  .pf-quotes { columns: 2; }
+  a { text-decoration: none; color: inherit; }
+  .pf-rating { box-shadow: none; }
+}
+
+/* --- Responsive ---------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .pf-hero__grid { grid-template-columns: 1fr; }
+  .pf-profile-grid { grid-template-columns: 1fr; gap: var(--s-4); }
+  .pf-rating { max-width: 320px; }
+  .pf-role-item { grid-template-columns: 1fr; gap: var(--s-2); }
+  .pf-tour { grid-template-columns: 1fr; }
+  .pf-tour__meta { text-align: left; }
+}
+
+/* A quiet clarifying line under a role heading — used to separate total
+   countries visited from countries travelled independently. */
+.pf-role-note {
+  margin: -0.4rem 0 var(--s-2);
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+
+/* --- Experience: overlap note + collapsed older entries -------------------- */
+
+/* One line under the Experience heading saying how overlapping roles fit together. */
+.pf-exp-note { margin: 0 0 var(--s-3); max-width: 64ch; font-size: 0.92rem; color: var(--ink-soft); }
+
+/* Earlier roles, volunteering, projects and travel sit behind one disclosure so
+   the page stays short on a phone. Nothing is removed; printing opens it. */
+.pf-more-roles { margin-top: var(--s-3); }
+.pf-more-roles > summary {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  min-height: 44px; padding: 0.55rem 1.1rem;
+  border: 1px solid var(--border); border-radius: 999px;
+  font-family: var(--font-label); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--wine); cursor: pointer; list-style: none;
+}
+.pf-more-roles > summary::-webkit-details-marker { display: none; }
+.pf-more-roles > summary::after { content: "+"; font-size: 1.05rem; line-height: 1; }
+.pf-more-roles[open] > summary::after { content: "–"; }
+.pf-more-roles > summary:hover { border-color: var(--wine); }
+.pf-more-roles[open] > summary { margin-bottom: var(--s-2); }
+@media print { .pf-more-roles > summary { display: none; } }
+
+/* Tour listing links are small text; give them a finger-sized tap area on phones. */
+@media (max-width: 720px) {
+  .pf-role-links { gap: 0 0.9rem; }
+  .pf-role-links a { display: inline-block; padding-block: 0.6rem; }
+}
+
+/* Keep anchor targets clear of the sticky header after a nav tap. */
+section[id] { scroll-margin-top: 1rem; }
+
+/* Very narrow phones: stop the language toggle being clipped. */
+@media (max-width: 360px) {
+  .header__inner { gap: var(--s-1); }
+  .lang__btn { padding-inline: 0.6rem; }
+}

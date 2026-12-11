@@ -1,0 +1,229 @@
+/* ==========================================================================
+   STICKERS & SCRAPBOOK
+   Decorative pieces in the scrapbook idiom — sunbursts, scalloped stamps,
+   washi tape, marquee strips, taped photos.
+
+   All of it is drawn in CSS or inline SVG using the existing palette, so it
+   costs no image requests and re-colours with the theme. Everything here is
+   decoration: it carries aria-hidden and never holds meaning on its own.
+   ========================================================================== */
+
+/* --- Marquee strip: "ALWAYS SUNNY ✳ ALWAYS YUMMY ✳" ---------------------- */
+
+.strip {
+  --strip-bg: var(--midnight);
+  --strip-fg: var(--paper);
+  background: var(--strip-bg);
+  color: var(--strip-fg);
+  overflow: hidden;
+  padding: 0.7rem 0;
+  border-block: 2px solid var(--ink);
+}
+.strip__track {
+  display: flex;
+  gap: 2.2rem;
+  width: max-content;
+  animation: strip-run 34s linear infinite;
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.strip__track span { display: inline-flex; align-items: center; gap: 2.2rem; }
+@keyframes strip-run { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .strip__track { animation: none; }
+}
+
+/* --- Sunburst badge ------------------------------------------------------- */
+
+.sun {
+  width: var(--sun-size, 96px);
+  height: var(--sun-size, 96px);
+  flex: none;
+  color: var(--gold);
+  animation: sun-spin 26s linear infinite;
+}
+@keyframes sun-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .sun { animation: none; } }
+
+/* --- Scalloped stamp ------------------------------------------------------ */
+
+.stamp-badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--badge-size, 110px);
+  height: var(--badge-size, 110px);
+  flex: none;
+  border-radius: 50%;
+  background: var(--poppy);
+  color: var(--paper);
+  text-align: center;
+  font-family: var(--font-label);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  padding: 0.9rem;
+  /* the scallop: repeating dots punched around the edge */
+  -webkit-mask: radial-gradient(circle at center, #000 66%, transparent 67%),
+    repeating-conic-gradient(from 0deg, #000 0deg 9deg, transparent 9deg 18deg);
+  -webkit-mask-composite: source-over;
+  mask: radial-gradient(circle at center, #000 66%, transparent 67%),
+    repeating-conic-gradient(from 0deg, #000 0deg 9deg, transparent 9deg 18deg);
+}
+.stamp-badge b { display: block; font-size: 1.5rem; font-family: var(--font-display); letter-spacing: 0; }
+
+/* --- Washi tape ----------------------------------------------------------- */
+
+.tape {
+  position: absolute;
+  width: 92px;
+  height: 26px;
+  background: repeating-linear-gradient(45deg,
+    color-mix(in srgb, var(--lavender) 82%, transparent) 0 6px,
+    color-mix(in srgb, var(--rose-pale) 82%, transparent) 6px 12px);
+  border-left: 1px dashed rgba(30, 58, 95, .18);
+  border-right: 1px dashed rgba(30, 58, 95, .18);
+  z-index: 3;
+  pointer-events: none;
+}
+.tape--tl { top: -12px; left: 12px; transform: rotate(-8deg); }
+.tape--tr { top: -12px; right: 12px; transform: rotate(7deg); }
+
+/* --- Striped panel (the blue-and-white beach-towel background) ------------ */
+
+.striped {
+  background-image: repeating-linear-gradient(90deg,
+    color-mix(in srgb, var(--sand) 55%, transparent) 0 14px,
+    transparent 14px 28px);
+}
+
+/* ==========================================================================
+   PHOTO SCRAPBOOK — drop your own images in and they appear here
+   ========================================================================== */
+
+.shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--s-4) var(--s-3);
+}
+
+.shot {
+  position: relative;
+  margin: 0;
+  background: var(--paper);
+  padding: 0.7rem 0.7rem 0;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  box-shadow: 0 6px 18px rgba(30, 58, 95, .12);
+  transition: transform .25s var(--ease);
+}
+/* every other one tilts, like photos laid on a page */
+.shot:nth-child(odd)  { transform: rotate(-1.6deg); }
+.shot:nth-child(even) { transform: rotate(1.3deg); }
+.shot:nth-child(3n)   { transform: rotate(0.6deg); }
+.shot:hover { transform: rotate(0deg) translateY(-4px); z-index: 2; }
+
+.shot__frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--paper-3);
+  display: grid;
+  place-items: center;
+}
+.shot__frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Shown until a real photo is dropped in */
+.shot__empty {
+  position: absolute;
+  inset: 8px;
+  border: 2px dashed var(--border-strong);
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.35rem;
+  padding: 1rem;
+  text-align: center;
+  color: var(--ink-soft);
+  font-family: var(--font-label);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.shot__empty code {
+  font-size: 0.62rem;
+  color: var(--poppy);
+  word-break: break-all;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.shot.has-photo .shot__empty { display: none; }
+
+.shot__cap {
+  padding: 0.7rem 0.2rem 0.8rem;
+  font-family: var(--font-display);
+  font-variation-settings: var(--wonk-on);
+  font-size: 1rem;
+  line-height: 1.25;
+}
+.shot__where {
+  display: block;
+  font-family: var(--font-label);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-top: 0.2rem;
+}
+
+/* --- Section header with a badge alongside -------------------------------- */
+
+.scrap-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--s-4);
+}
+.scrap-head > div { flex: 1 1 260px; }
+
+/* --- Scalloped stamp, drawn properly ------------------------------------- */
+/* The earlier CSS conic-gradient mask rendered with ragged edges at small
+   sizes. A real SVG with a dashed outer ring is crisper and cheaper. */
+
+.stamp2 { width: var(--badge-size, 132px); height: var(--badge-size, 132px); flex: none; }
+.stamp2__scallop {
+  fill: none;
+  stroke: var(--poppy);
+  stroke-width: 9;
+  stroke-dasharray: 0.1 11.5;
+  stroke-linecap: round;
+  opacity: .9;
+}
+.stamp2__disc { fill: var(--poppy); }
+.stamp2__hair { fill: none; stroke: var(--paper); stroke-width: 1; opacity: .55; }
+.stamp2__arc {
+  fill: var(--paper);
+  font-family: var(--font-label);
+  font-size: 7.4px;
+  letter-spacing: 1.7px;
+}
+.stamp2__n {
+  fill: var(--paper);
+  font-family: var(--font-display);
+  font-variation-settings: var(--wonk-on);
+  font-size: 27px;
+  font-weight: 600;
+}
+.stamp2__cap {
+  fill: var(--paper);
+  font-family: var(--font-label);
+  font-size: 6.6px;
+  letter-spacing: 2.4px;
+  opacity: .85;
+}
