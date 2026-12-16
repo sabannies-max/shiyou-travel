@@ -60,9 +60,18 @@
 
   function render() {
     const l = L(), p = findPlace(), body = document.getElementById('place-body');
-    if (!p) { body.innerHTML = '<p>' + (l === 'ja' ? '場所が見つかりませんでした。' : 'Place not found.') + '</p>'; return; }
+    if (!p) {
+      document.title = l === 'ja' ? '旅行ガイドが見つかりません — Shiyou Travel' : 'Guide not found — Shiyou Travel';
+      const robots = document.createElement('meta'); robots.name = 'robots'; robots.content = 'noindex'; if (!document.querySelector('meta[name="robots"]')) document.head.appendChild(robots);
+      body.innerHTML = '<p>' + (l === 'ja' ? '場所が見つかりませんでした。' : 'Place not found.') + '</p><a class="btn btn--ghost" href="guides.html">' + (l === 'ja' ? '無料ガイド一覧に戻る' : 'Browse all free guides') + '</a>'; return;
+    }
     const name = p[l].name, g = (typeof PLACE_GUIDE !== 'undefined' && PLACE_GUIDE[id]) || { todo: [], note: {}, skip: {} };
-    document.title = name + ' — Shiyou';
+    document.title = name + (l === 'ja' ? '｜無料旅行ガイド・移動・予算 — Shiyou Travel' : ' | Free travel guide, transport & budget — Shiyou Travel');
+    const desc = name + (l === 'ja' ? 'の無料旅行ガイド。既存のおすすめ、写真、交通、予算の参考、安全情報を掲載。' : ': free bilingual travel guide with existing recommendations, photos, transport, budget references and safety information.');
+    const meta = (key, val, attr) => { let node = document.querySelector('meta[' + attr + '="' + key + '"]'); if (!node) { node = document.createElement('meta'); node.setAttribute(attr,key); document.head.appendChild(node); } node.content = val; };
+    const url = 'https://shiyou-otake.netlify.app/place.html?id=' + encodeURIComponent(id);
+    let canonical = document.querySelector('link[rel="canonical"]'); if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); } canonical.href = url;
+    meta('description',desc,'name'); meta('og:title',document.title,'property'); meta('og:description',desc,'property'); meta('og:url',url,'property');
     const img = list => '<div class="pgallery">' + list.map(s => '<img src="' + esc(s) + '" alt="" loading="lazy">').join('') + '</div>';
     const H = l === 'ja'
       ? { go: '私のおすすめ', say: '私からひとこと', skip: 'これはやめておいて', pics: '私の写真', book: '探す・予約する', maps: 'Google マップで探す', tours: 'ツアーを探す（GetYourGuide）', stay: 'ホステルを探す（Hostelworld）', hotel: 'ホテルを探す（Trip.com）', ta: 'TripAdvisor で見る',
