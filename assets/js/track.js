@@ -1,28 +1,42 @@
-/* Analytics events (Umami — no cookies, nothing personal). Page views are counted
-   by Umami itself; this adds the clicks the business plan measures. The destination
-   quiz sends its own finder-start / finder-complete events from main.js.
-   Events: affiliate-click {partner, page} · waitlist-click · email-click */
+/* Phase 4: track explicit partner link clicks, not confirmed sales.
+   Preserve existing partner/page event fields; add provider and placement.
+   No user-entered search terms, full URLs, emails or referral IDs are sent. */
 (function () {
-  /* a link counts as affiliate when it carries one of her partner markers */
-  var AFF = /Allianceid=|prf\.hn|partner_id=|tag=shiyou|\.tp\.st|safetywing\.com|wise\.com\/invite/i;
-
-  function send(name, data) {
-    try { if (window.umami && typeof window.umami.track === 'function') window.umami.track(name, data); } catch (e) { /* never block a click */ }
+  function classify(href) {
+    try {
+      var u = new URL(href, location.href), h = u.hostname.toLowerCase().replace(/^www\./,''), p = u.searchParams;
+      if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
+      var provider = '';
+      if (h === 'trip.com' && p.has('Allianceid') && p.has('SID')) provider = 'trip.com';
+      else if (h === 'hostelworld.prf.hn' && /camref:/i.test(u.pathname)) provider = 'hostelworld';
+      else if (h === 'getyourguide.com' && p.has('partner_id')) provider = 'getyourguide';
+      else if (/^amazon\.(co\.jp|com|co\.uk|de|fr|it|es|ca|com\.au)$/.test(h) && p.has('tag')) provider = 'amazon';
+      else if (/^(airalo|yesim|saily|aviasales)\.tp\.st$/.test(h)) provider = h.split('.')[0];
+      else if (h === 'safetywing.com' && p.has('referenceID')) provider = 'safetywing';
+      else if (h === 'wise.com' && /^\/invite\//.test(u.pathname)) provider = 'wise';
+      return provider ? {partner:h,provider:provider} : null;
+    } catch(e) { return null; }
   }
-  function page() { return location.pathname.replace(/^\//, '') || 'index.html'; }
-
-  document.addEventListener('click', function (e) {
+  window.ShiyouAffiliate = { classify: classify };
+  function send(name, data) {
+    try { if (window.umami && typeof window.umami.track === 'function') window.umami.track(name, data); } catch(e) {}
+  }
+  function page() {
+    var p = location.pathname.replace(/^\//,'').replace(/\/$/,'') || 'index.html';
+    return /^(index|shop|stays|tours|place|plan|recommend|map|notes|about|privacy|checklist|guides|safety|inspire)(\.html)?$/.test(p) ? p.replace(/\.html$/,'') + '.html' : 'other';
+  }
+  document.addEventListener('click', function(e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
-    var href = a.getAttribute('href') || '';
+    var href = a.getAttribute('href') || '', current = page();
     if (/^mailto:/i.test(href)) {
-      send(/membership/i.test(href) ? 'waitlist-click' : 'email-click', { page: page() });
+      send(/membership/i.test(href) ? 'waitlist-click' : 'email-click', {page:current});
       return;
     }
-    if (AFF.test(href)) {
-      var host = '';
-      try { host = new URL(href, location.href).hostname.replace(/^www\./, ''); } catch (err) { /* keep empty */ }
-      send('affiliate-click', { partner: host, page: page() });
-    }
-  }, true);
+    var aff = classify(href);
+    if (!aff) return;
+    var context = a.closest('#find-book,#step-1,#step-2,#step-3,#step-4,#step-5,#shop-list,#app-map,#stay-list,#tours-grid');
+    var placement = context ? context.id : 'other';
+    send('affiliate-click',{partner:aff.partner,provider:aff.provider,page:current,placement:placement});
+  },true);
 })();
