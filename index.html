@@ -126,11 +126,11 @@
       <div class="stats">
         <div class="stat">
           <span class="stat__num" data-count="countries">17</span>
-          <span class="stat__label"><span class="en">Countries visited</span><span class="ja">訪れた国</span></span>
+          <span class="stat__label"><span class="en">Countries abroad</span><span class="ja">海外渡航国</span></span>
         </div>
         <div class="stat">
           <span class="stat__num" data-count="cities">47</span>
-          <span class="stat__label"><span class="en">Cities &amp; regions</span><span class="ja">都市・地域</span></span>
+          <span class="stat__label"><span class="en">Cities &amp; regions abroad</span><span class="ja">海外の都市・地域</span></span>
         </div>
         <div class="stat">
           <span class="stat__num">100%</span>
@@ -146,7 +146,7 @@
         <span class="cam__rec">REC</span><span class="cam__focus"></span>
         <div class="hero__mosaic" aria-hidden="true"><img src="assets/img/cappadocia.jpg" alt="" loading="eager"><img src="assets/img/hoi-an.jpg" alt="" loading="eager"><img src="assets/img/koh-tao.jpg" alt="" loading="eager"><img src="assets/img/shots/ha-giang-8.jpg" alt="" loading="eager"><img src="assets/img/shots/nusa-penida-a06.jpg" alt="" loading="eager"><img src="assets/img/shots/dublin-a16.jpg" alt="" loading="eager"><img src="assets/img/shots/bali-a14.jpg" alt="" loading="eager"><img src="assets/img/shots/hakuba-w01.jpg" alt="" loading="eager"><img src="assets/img/shots/kobe-1.jpg" alt="" loading="eager"><img src="assets/img/shots/siargao-a02.jpg" alt="" loading="eager"></div>
       </div>
-      <div class="cam__bottom"><span class="cam__lens"></span><span class="cam__label">SHIYOU · 17 COUNTRIES · SOLO</span></div>
+      <div class="cam__bottom"><span class="cam__lens"></span><span class="cam__label">SHIYOU · <span data-count="countries">17</span> COUNTRIES ABROAD</span></div>
       </div>
     </div>
 
@@ -258,12 +258,13 @@ document.querySelectorAll('.vfilm__play').forEach(function(b){b.addEventListener
     <p class="lede"><span class="en">Daily budgets are existing rough estimates, not current quotes. Check accommodation, transport and activity prices for your dates.</span><span class="ja">1日予算は既存の概算で、現在の料金ではありません。旅行日程の宿代・交通費・体験費を確認してください。</span></p>
     <div class="rail"><div class="cards cards--rail reveal" id="destination-grid"></div></div>
     <div class="rail__bar" aria-hidden="true"><span id="rail-dot"></span></div>
+    <p><a class="btn btn--ghost btn--sm" href="guides.html"><span class="en">Browse all free travel guides →</span><span class="ja">無料旅行ガイド一覧 →</span></a></p>
 
     <!-- Passport map -->
     <div class="reveal worldmap" id="map">
       <span class="label">
-        <span class="en">The passport — <span data-count="countries">17</span> countries, <span data-count="solo">16</span> of them solo</span>
-        <span class="ja">パスポート — <span data-count="countries">17</span>か国、うち<span data-count="solo">16</span>か国は一人旅</span>
+        <span class="en">The passport — <span data-count="countries">17</span> countries abroad, <span data-count="solo">16</span> solo; Japan is home</span>
+        <span class="ja">パスポート — <span data-count="countries">17</span>か国（海外）、うち<span data-count="solo">16</span>か国は一人旅。日本は地元</span>
       </span>
       <h3 class="display display--m worldmap__title">
         <span class="en">Everywhere I've <em>actually</em> been</span>
@@ -633,9 +634,9 @@ if(r&&d&&r.parentElement)r.parentElement.addEventListener('scroll',function(){va
         <h3 class="footer__h"><span class="en">Plan</span><span class="ja">計画する</span></h3>
         <ul>
           <li><a href="#finder"><span class="en">Destination Finder</span><span class="ja">行き先診断</span></a></li>
-          <li><a href="#destinations"><span class="en">Destination guides</span><span class="ja">行き先ガイド</span></a></li>
-          <li><a href="#pricing"><span class="en">Budget calculators</span><span class="ja">予算計算</span></a></li>
-          <li><a href="#pricing"><span class="en">Accommodation picks</span><span class="ja">宿の推薦</span></a></li>
+          <li><a href="guides.html"><span class="en">Destination guides</span><span class="ja">行き先ガイド</span></a></li>
+          <li><a href="guides.html"><span class="en">Budget references &amp; guides</span><span class="ja">予算目安・旅行ガイド</span></a></li>
+          <li><a href="stays.html"><span class="en">Accommodation picks</span><span class="ja">宿の推薦</span></a></li>
         </ul>
       </div>
 
@@ -662,7 +663,7 @@ if(r&&d&&r.parentElement)r.parentElement.addEventListener('scroll',function(){va
 
     <div class="footer__bottom">
       <span>© <span id="year">2026</span> Shiyou.
-        <span class="en">All rights reserved.</span><span class="ja">All rights reserved.</span>
+        <span class="en">All rights reserved.</span><span class="ja">無断転載を禁じます。</span>
       </span> <a href="privacy.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px"><span class="en">Privacy</span><span class="ja">プライバシー</span></a>
       <span>
         <span class="en">Made for travelers who stopped waiting!</span>
@@ -678,9 +679,9 @@ if(r&&d&&r.parentElement)r.parentElement.addEventListener('scroll',function(){va
 <script src="assets/js/photos.js?v=20260914e"></script>
 <script src="assets/js/gallery.js?v=20260914e"></script>
 <script src="assets/js/passport.js?v=20261101a"></script>
-<script src="assets/js/main.js?v=20261216a"></script>
+<script src="assets/js/main.js?v=20261216b"></script>
 <script src="assets/js/short.js" defer></script>
 <script src="assets/js/search.js" defer></script>
-<script defer src="assets/js/qlinks.js?v=20261104a"></script>
+<script defer src="assets/js/qlinks.js?v=20261216b"></script>
 </body>
 </html>
