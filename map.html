@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Map — Shiyou</title>
-<meta name="description" content="Every place Shiyou has saved while travelling — 350 visited and recommended, plus a wishlist. Filter by country, city and type, and open any of them in Google Maps.">
+<meta name="description" content="Every place Shiyou has saved while travelling — visited and recommended places, plus a wishlist. Filter by country, city and type, and open any of them in Google Maps.">
 <link rel="canonical" href="https://shiyou-otake.netlify.app/map.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shiyou Travel">
 <meta property="og:title" content="The Map — Shiyou">
-<meta property="og:description" content="Every place Shiyou has saved while travelling — 350 visited and recommended, plus a wishlist. Filter by country, city and type, and open any of them in Google Maps.">
+<meta property="og:description" content="Every place Shiyou has saved while travelling — visited and recommended places, plus a wishlist. Filter by country, city and type, and open any of them in Google Maps.">
 <meta property="og:url" content="https://shiyou-otake.netlify.app/map.html">
 <meta property="og:image" content="https://shiyou-otake.netlify.app/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,7 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Shippori+Mincho+B1:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="assets/css/style.css?v=20261104c">
-<link rel="stylesheet" href="assets/css/map.css?v=20261101a">
+<link rel="stylesheet" href="assets/css/map.css?v=20261216b">
 <link rel="stylesheet" href="assets/css/stickers.css?v=20260914e">
 <link rel="stylesheet" href="assets/css/gallery.css?v=20260914e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23A03E57'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%23FAF6EE' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
@@ -122,7 +122,7 @@
       <text class="stamp2__arc"><textPath href="#ring" startOffset="0">
         SAVED BY HAND · ONE TRIP AT A TIME ·
       </textPath></text>
-      <text class="stamp2__n" x="60" y="66" text-anchor="middle">586</text>
+      <text class="stamp2__n" x="60" y="66" text-anchor="middle">596</text>
       <text class="stamp2__cap" x="60" y="79" text-anchor="middle">PLACES</text>
     </svg>
   </div>
@@ -149,6 +149,7 @@
       </label>
 
 
+    <label class="map-list-kind"><span class="en">Saved list</span><span class="ja">保存リスト</span> <select id="map-list-kind" aria-label="Saved list type"><option value="" data-en="All saved places" data-ja="すべての保存場所">All saved places</option><option value="been" data-en="Visited / recommended" data-ja="訪問・おすすめ">Visited / recommended</option><option value="want" data-en="Wishlist" data-ja="行きたい場所">Wishlist</option></select></label>
     <nav class="map-crumbs" id="crumbs" aria-label="Map location"></nav>
 
     <div class="map-guide" id="guidelink"></div>
@@ -172,7 +173,7 @@
       <aside class="map-side">
         <div class="map-panel" id="mpanel" aria-live="polite"></div>
         <div class="map-places">
-          <p class="map-count" id="mcount"></p>
+          <p class="map-count" id="mcount" role="status" aria-live="polite"></p>
           <div class="map-list" id="mlist"></div>
         </div>
       </aside>
@@ -222,7 +223,7 @@
 <script src="assets/js/mapdata.js?v=20260914e"></script>
 <script src="assets/js/photos.js?v=20260914e"></script>
 <script src="assets/js/gallery.js?v=20260914e"></script>
-<script src="assets/js/map.js?v=20260914e"></script>
+<script src="assets/js/map.js?v=20261216b"></script>
 <script src="assets/js/short.js" defer></script>
 <script src="assets/js/search.js" defer></script>
 <script defer src="assets/js/qlinks.js?v=20261104a"></script>
