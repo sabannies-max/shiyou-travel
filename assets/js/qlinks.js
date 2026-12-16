@@ -9,6 +9,8 @@
     ['recommend.html', 'My picks', '私のおすすめ'],
     ['shop.html', 'Get ready', '準備する'],
     ['stays.html', 'Stays', '宿'],
+    ['guides.html', 'Free guides', '無料旅行ガイド'],
+    ['safety.html', 'Safety & emergencies', '安全・緊急情報'],
     ['notes.html', 'The Notebook', 'ノート']
   ];
   var q = document.createElement('div');
