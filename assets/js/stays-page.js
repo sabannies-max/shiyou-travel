@@ -25,7 +25,7 @@ const lang = () => document.documentElement.getAttribute('data-lang') || 'en';
 /* Only entries with real coordinates get a pin. Mama's Homestay has none on
    purpose — its location is unconfirmed — so it lives in the list alone. */
 /* Only places she has actually stayed get a pin (2026-10-30): the places on her list stay in the list, off the map. */
-const pinnable = s => s.stayed === true && typeof s.lat === 'number' && typeof s.lon === 'number';
+const pinnable = s => s.stayed === true && Number.isFinite(s.lat) && Number.isFinite(s.lon);
 
 /* Where each stay is, in the four regions she travels: Japan, USA, Southeast Asia, Europe. */
 const REGIONS = [
@@ -250,6 +250,7 @@ function card(s) {
     '</p>' +
     (bits.length ? '<p class="stay-bits">' + bits.join('') + '</p>' : '') +
     note +
+    (!pinnable(s) ? '<p class="stay-note">' + (s.stayed ? (L === 'ja' ? '地図の位置は確認中です。施設名をご確認ください。' : 'Map location not yet confirmed; verify the property name.') : (L === 'ja' ? '未宿泊のためサイト内地図のピン対象外です。' : 'Not stayed yet; excluded from this map.')) + '</p>' : '') +
     '<p class="stay-links">' + links.join('') + '</p>' +
   '</article>';
 }
@@ -266,10 +267,10 @@ function renderList() {
                   (L === 'ja' ? '該当する宿がありません。'
                               : 'Nothing matches that filter yet.') + '</p>';
 
-  const n = list.length, pins = list.filter(pinnable).length;
+  const n = list.length, pins = list.filter(pinnable).length, stayed = list.filter(s => s.stayed === true).length;
   document.getElementById('stay-count').textContent = L === 'ja'
-    ? n + ' 軒（地図上 ' + pins + ' 軒）'
-    : n + (n === 1 ? ' place' : ' places') + ' · ' + pins + ' on the map';
+    ? n + '軒（宿泊済み ' + stayed + '／未宿泊 ' + (n-stayed) + '／地図上 ' + pins + '）'
+    : n + ' places · ' + stayed + ' stayed · ' + (n-stayed) + ' wishlist · ' + pins + ' mapped';
 }
 
 function renderFilters() {
@@ -290,8 +291,8 @@ function renderLegend() {
       esc(STAY_KINDS[k][L]) + '</span>'
     ).join('') +
     '<span class="stay-key stay-key--note">' +
-    (L === 'ja' ? '塗りつぶし＝泊まった宿'
-                : 'Filled pin = stayed there') + '</span>';
+    (L === 'ja' ? 'ピン＝宿泊済みで位置を確認できた宿のみ'
+                : 'Pins = stayed properties with recorded coordinates only') + '</span>';
 }
 
 function refresh() { renderFilters(); renderList(); renderLegend(); pinsDirty = true; schedule(); }
@@ -314,7 +315,9 @@ function select(idx) {
 /* --- Language ------------------------------------------------------------ */
 
 function setLang(l) {
+  l = l === 'ja' ? 'ja' : 'en';
   document.documentElement.setAttribute('data-lang', l);
+  document.documentElement.setAttribute('lang', l);
   try { localStorage.setItem('shiyou-lang', l); } catch (e) {}
   document.querySelectorAll('.lang__btn').forEach(b =>
     b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
