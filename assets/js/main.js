@@ -512,9 +512,10 @@ function setLang(lang) {
   renderDestinations();
   renderPassport();
   renderHomeReviews();
-  renderWorldMap();
   const sel = document.querySelector('#world-svg .is-active');
-  selectMapCountry(sel ? sel.getAttribute('data-country') : 'Japan');
+  const selectedCountry = sel ? sel.getAttribute('data-country') : 'Japan';
+  renderWorldMap();
+  selectMapCountry(selectedCountry);
   if (quiz.finished) showResult(); else renderQuestion();
 }
 
@@ -962,7 +963,7 @@ function selectMapCountry(nameEn) {
     : '';
 
   panel.innerHTML =
-    '<span class="label">' + (L === 'ja' ? '訪問した国' : 'Visited') + '</span>' +
+    '<span class="label">' + (p.en === 'Japan' ? (L === 'ja' ? '地元・国内旅行' : 'Home & domestic travel') : (L === 'ja' ? '訪問した国' : 'Visited abroad')) + '</span>' +
     '<h3 class="map-panel__name">' + escapeHtml(p[L]) + '</h3>' +
     places + links;
 }
