@@ -490,8 +490,9 @@ function mapsUrl(p) {
 }
 
 function select(i) {
-  state.sel = i;
   const p = MAP_PLACES[i];
+  if (!p || !visible().some(x => x.i === i)) return;
+  state.sel = i;
   const L = lang();
   const t = TYPES.filter(function (x) { return x.k === p.type; })[0];
   const where = [p.city, L === 'ja' ? (COUNTRY_JA[p.country] || p.country) : p.country]
@@ -562,6 +563,11 @@ function renderShots() {
 /* --- Wiring --------------------------------------------------------------- */
 
 function refresh(refit) {
+  const matches = visible();
+  if (state.sel !== null && !matches.some(p => p.i === state.sel)) state.sel = null;
+  if (state.sel === null) {
+    document.querySelector('#mpanel').innerHTML = '<p class="m-empty">' + (lang() === 'ja' ? '地図または一覧から場所を選んでください。' : 'Select a place on the map or in the list.') + '</p>';
+  }
   renderCrumbs();
   renderTypes();
   renderGuideLink();
