@@ -1,15 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://shiyou-otake.netlify.app/</loc><lastmod>2026-11-01</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://shiyou-otake.netlify.app/about</loc><lastmod>2026-11-01</lastmod></url>
   <url><loc>https://shiyou-otake.netlify.app/checklist.html</loc><lastmod>2026-11-01</lastmod></url>
   <url><loc>https://shiyou-otake.netlify.app/inspire.html</loc><lastmod>2026-11-01</lastmod></url>
-  <url><loc>https://shiyou-otake.netlify.app/map.html</loc><lastmod>2026-11-01</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/map.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://shiyou-otake.netlify.app/notes.html</loc><lastmod>2026-11-01</lastmod></url>
   <url><loc>https://shiyou-otake.netlify.app/plan.html</loc><lastmod>2026-11-01</lastmod></url>
   <url><loc>https://shiyou-otake.netlify.app/recommend.html</loc><lastmod>2026-11-01</lastmod></url>
   <url><loc>https://shiyou-otake.netlify.app/shop.html</loc><lastmod>2026-11-01</lastmod></url>
-  <url><loc>https://shiyou-otake.netlify.app/stays.html</loc><lastmod>2026-11-01</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/stays.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://shiyou-otake.netlify.app/tours.html</loc><lastmod>2026-11-01</lastmod></url>
   <url><loc>https://shiyou-otake.netlify.app/privacy.html</loc><lastmod>2026-11-01</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/guides.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/safety.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/place.html?id=alsace</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/place.html?id=dolomites</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/place.html?id=balkans</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/place.html?id=turkiye</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/place.html?id=ireland</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/place.html?id=riviera</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/place.html?id=north-thailand</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/place.html?id=vietnam-north</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/place.html?id=vietnam-central</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/place.html?id=laos-slow</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/place.html?id=thai-islands</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/place.html?id=bali-islands</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/place.html?id=cambodia</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/place.html?id=kyoto</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/place.html?id=tokyo</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/place.html?id=osaka</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/place.html?id=kobe</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/place.html?id=nara</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/place.html?id=ise-shima</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/place.html?id=hakone</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/place.html?id=kanazawa</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/place.html?id=hiroshima</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/place.html?id=takayama</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/place.html?id=nagano</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/place.html?id=okinawa</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/place.html?id=hokkaido</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/place.html?id=jp-backpack</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/place.html?id=albisola</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/place.html?id=chicago</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/place.html?id=siargao</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://shiyou-otake.netlify.app/place.html?id=east-java</loc><lastmod>2026-12-16</lastmod></url>
 </urlset>
