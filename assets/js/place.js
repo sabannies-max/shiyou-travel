@@ -22,7 +22,7 @@
       typeof ASIA_ROUTES !== 'undefined' ? ASIA_ROUTES : [],
       typeof JAPAN_PLACES !== 'undefined' ? JAPAN_PLACES : [],
       typeof JAPAN_ITINERARIES !== 'undefined' ? JAPAN_ITINERARIES : []);
-    return lists.find(x => x.id === id);
+    return lists.find(x => x.id === id) || (typeof EXISTING_FAVOURITE_GUIDES !== 'undefined' && Object.prototype.hasOwnProperty.call(EXISTING_FAVOURITE_GUIDES,id) ? EXISTING_FAVOURITE_GUIDES[id] : null);
   }
   const maps = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
   const tripadv = q => 'https://www.tripadvisor.com/Search?q=' + encodeURIComponent(q);
@@ -31,6 +31,32 @@
   const trip = 'https://www.trip.com/hotels/?Allianceid=10931222&SID=332915878&trip_sub1=place-' + encodeURIComponent(id);
 
   const btn = (href, label, sponsored) => '<a class="btn btn--ghost btn--sm" href="' + esc(href) + '" target="_blank" rel="' + (sponsored ? 'noopener sponsored' : 'noopener') + '">' + label + '</a>';
+
+  /* Editorial planning info is separate from personal notes. */
+  function freeGuide(p, l) {
+    const d = typeof FREE_GUIDE_NOTES !== 'undefined' && FREE_GUIDE_NOTES[id];
+    if (!d) return '';
+    const ja = l === 'ja', ix = ja ? 1 : 0, t = (en,j) => ja ? j : en;
+    const b = typeof EXISTING_BUDGET_ESTIMATES !== 'undefined' && EXISTING_BUDGET_ESTIMATES[id];
+    const japan = typeof JAPAN_FREE_GUIDES !== 'undefined' && JAPAN_FREE_GUIDES.includes(id);
+    const fact = (label, value) => value ? '<li class="pitem"><h3 class="pitem__t">' + esc(label) + '</h3><p class="pitem__d">' + esc(value) + '</p></li>' : '';
+    const route = p[l].line || (p.stops && p.stops.join(' → ')) || '';
+    const daily = b ? b[ix] + ': ' + b[2] + t(' / person / day (existing estimate; date and inclusions not confirmed). Not a quote for the full route.', '／人・日（既存の概算。調査時期・含有費用は未確認）。ルート全体の価格ではありません。') : t('No verified daily estimate yet. Check actual prices for your dates.', '確認済みの1日予算はまだありません。希望日程の実際の料金を確認してください。');
+    const notes = [
+      fact(t('Suggested duration','目安の日数'), p.days ? p.days + t(' days (existing guide)','日（既存ガイド）') : t('Choose according to your dates and activities.','旅行日程・体験内容に合わせて決めましょう。')),
+      fact(t('Season','おすすめの時期'), p.season ? p.season[l] : t('Check local weather and operating dates.','現地の天候・営業日を確認してください。')),
+      fact(t('Existing route','既存の旅行ルート'),route),
+      fact(t('Getting around','交通・移動'),d[ix]),
+      fact(t('Daily budget reference','1日の予算の参考'),daily),
+      fact(t('What to price separately','別途確認する費用'),d[ix+2]+t('. Also allow for meals, insurance and a contingency fund where relevant.','。必要に応じて食事・保険・予備費も確保してください。'))
+    ].join('');
+    return '<section class="free-guide"><h2 class="pgroup">'+t('Free planning basics','無料の旅行準備情報')+'</h2><p class="pitem__d">'+t('Editorial guidance for places already on this site; not a record of Shiyou’s spending or a current quote. Confirm dates and prices before booking.','既存掲載地についての編集上の参考情報です。Shiyouの実際の支出記録や現在の見積額ではありません。予約前に日程・費用をご確認ください。')+'</p><ul class="pitems">'+notes+'</ul><div class="pitem__btns">'+
+      (d[4]?btn(d[4],t('Official transport / tourism information','公式交通・観光情報')):'')+
+      (japan?btn('https://www.japan.travel/en/guide/japan-on-a-budget/',t('Japan budget guide (JNTO)','日本の予算ガイド（JNTO）')):'')+
+      btn('https://www.anzen.mofa.go.jp/',t('MOFA travel advice (Japanese)','外務省海外安全情報'))+
+      btn('https://www.gov.uk/foreign-travel-advice',t('FCDO travel advice (English)','英国政府渡航情報（英語）'))+
+      '<a class="btn btn--ghost btn--sm" href="safety.html">'+t('Free safety guides','無料の安全ガイド')+'</a><a class="btn btn--ghost btn--sm" href="shop.html">'+t('Travel checklist','旅行準備チェックリスト')+'</a><a class="btn btn--ghost btn--sm" href="stays.html">'+t('Stays','宿泊施設')+'</a><a class="btn btn--ghost btn--sm" href="tours.html">'+t('Tours','ツアー')+'</a></div></section>';
+  }
 
   function render() {
     const l = L(), p = findPlace(), body = document.getElementById('place-body');
@@ -52,7 +78,7 @@
     const skip = (g.skip && g.skip[l]) ? '<h2 class="pgroup">' + H.skip + '</h2><p class="pitem__d">' + esc(g.skip[l]) + '</p>' : '';
     body.innerHTML =
       '<h1 class="display display--xl">' + esc(name) + '</h1>' +
-      (g.photos && g.photos.length ? img(g.photos) : '') + picks + note + skip +
+      (g.photos && g.photos.length ? img(g.photos) : p.img ? img([p.img]) : '') + (p.note ? '<h2 class="pgroup">' + (l === 'ja' ? '既存サイトの紹介文' : 'From the existing site') + '</h2><p class="pitem__d">' + esc(p.note[l]) + '</p>' : '') + picks + note + skip + freeGuide(p, l) +
       (g.gallery && g.gallery.length ? '<h2 class="pgroup">' + H.pics + '</h2>' + img(g.gallery) : '') +
       '<h2 class="pgroup">' + H.book + '</h2><div class="pitem__btns">' +
         btn(maps(name), H.maps) + btn(gyg(name), H.tours, true) + btn(hw(name), H.stay, true) + btn(trip, H.hotel, true) + btn(tripadv(name), H.ta, false) + ((id === 'jp-backpack') ? btn('https://www.taiheiyo-ferry.co.jp/', l === 'ja' ? '太平洋フェリー公式サイト' : 'Taiheiyo Ferry (official)', false) : '') +
