@@ -688,7 +688,9 @@ const GUIDE_FOR = {
   'chiang-mai': 'north-thailand', 'ha-giang': 'vietnam-north', 'hoi-an': 'vietnam-central',
   'luang-prabang': 'laos-slow', 'koh-tao': 'thai-islands', 'cappadocia': 'turkiye',
   'istanbul': 'turkiye', 'izmit': 'turkiye', 'venice': 'dolomites', 'nusa-penida': 'bali-islands',
-  'colmar': 'alsace', 'dublin': 'ireland', 'siem-reap': 'cambodia'
+  'colmar': 'alsace', 'dublin': 'ireland', 'siem-reap': 'cambodia',
+  'albisola': 'albisola', 'chicago': 'chicago', 'strasbourg': 'alsace', 'siargao': 'siargao',
+  'hanoi': 'vietnam-north', 'east-java': 'east-java', 'lombok': 'bali-islands'
 };
 function guideHref(d) {
   return GUIDE_FOR[d.id] ? 'place.html?id=' + GUIDE_FOR[d.id] : '';
@@ -799,6 +801,7 @@ function renderDestinations() {
 
   grid.innerHTML = homeFavourites().map(function (d) {
     const c = d[L];
+    const guide = guideHref(d);
     const sp = splitShortHome(c.blurb);
     const T = L === 'ja'
       ? { tip: '私からひとこと', route: 'ルート', best: 'おすすめの時期', accom: '泊まるなら' }
@@ -815,7 +818,7 @@ function renderDestinations() {
        the tags that exist. A null img gets a gradient "photo coming" tile. */
     const tags =
       (d.days ? '<span class="tag">' + d.days[0] + '–' + d.days[1] + ' ' + labels.days + '</span>' : '') +
-      (c.daily ? '<span class="tag">' + c.daily + '</span>' : '') +
+      (c.daily ? '<span class="tag">' + c.daily + ' ' + labels.budget + '</span>' : '') +
       (c.transport ? '<span class="tag tag--moss">' + c.transport + '</span>' : '');
     return '<article class="card" id="dest-' + d.id + '"' +
       (album ? ' data-album="' + album + '"' : '') + '>' +
@@ -831,6 +834,7 @@ function renderDestinations() {
         '<p class="card__desc">' + sp.head + '</p>' +
         (tags ? '<div class="tags">' + tags + '</div>' : '') +
         (moreHtml ? '<details class="more"><summary>' + (L === 'ja' ? '詳しく見る' : 'See the details') + '</summary>' + moreHtml + '</details>' : '') +
+         (guide ? '<p><a class="btn btn--ghost btn--sm" href="' + guide + '" data-umami-event="guide-click" data-umami-event-id="' + GUIDE_FOR[d.id] + '" data-umami-event-from="favourite">' + (L === 'ja' ? '無料ガイドを見る' : 'Read free guide') + ' →</a></p>' : '') +
       '</div>' +
     '</article>';
   }).join('');
@@ -952,7 +956,7 @@ function selectMapCountry(nameEn) {
 
   const links = guides.length
     ? '<div class="map-panel__links">' + guides.map(function (d) {
-        return '<a class="btn btn--ghost btn--sm" href="#dest-' + d.id + '">' +
+        return '<a class="btn btn--ghost btn--sm" href="' + (guideHref(d) || '#dest-' + d.id) + '">' +
                escapeHtml(d[L].name) + ' →</a>';
       }).join('') + '</div>'
     : '';
