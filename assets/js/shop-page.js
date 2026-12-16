@@ -77,11 +77,13 @@ function renderShopItems() {
   const buyLabel  = L === 'ja' ? 'サイトを見る' : 'Visit site';
   const draftLabel = L === 'ja' ? 'リンク未設定' : 'Needs your link';
   const checkLabel = L === 'ja' ? '要確認' : 'Needs your check';
-  const tagLabel   = L === 'ja' ? 'アフィリエイトタグ未設定' : 'Add your affiliate tag';
+  const affiliateLabel = L === 'ja' ? '広告・紹介リンク' : 'Referral link';
 
   grid.innerHTML = list.map(function (t) {
     const c = t[L];
     const href = c.url || t.url;
+    const tracked = !!(href && window.ShiyouAffiliate && window.ShiyouAffiliate.classify(href));
+    const sponsored = tracked || t.affiliate === true || !!(href && /^https:\/\/(?:link\.amazon|amzn\.to)\//i.test(href));
     const flag = t.check ? checkLabel
       : (!href ? draftLabel : '');
     return '<article class="tour" data-region="' + t.category + '">' +
@@ -94,9 +96,10 @@ function renderShopItems() {
         '<span class="tour__why-label">' + whyLabel + '</span>' +
         '<p>' + sEsc(c.why) + '</p>' +
       '</div>' +
+      (sponsored ? '<p class="aff-note">' + affiliateLabel + '</p>' : '') +
       (href
         ? '<a class="btn btn--ghost btn--sm tour__link" href="' + sEsc(href) +
-          '" target="_blank" rel="' + (t.affiliate === false ? 'noopener' : 'noopener sponsored') + '">' +
+          '" target="_blank" rel="' + (sponsored ? 'noopener sponsored' : 'noopener') + '">' +
           buyLabel + ' →</a>'
         : '<span class="btn btn--ghost btn--sm tour__link" aria-disabled="true" style="opacity:.45;pointer-events:none">' +
           buyLabel + ' →</span>') +
