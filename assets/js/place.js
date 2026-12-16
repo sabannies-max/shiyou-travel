@@ -65,7 +65,10 @@
       const robots = document.createElement('meta'); robots.name = 'robots'; robots.content = 'noindex'; if (!document.querySelector('meta[name="robots"]')) document.head.appendChild(robots);
       body.innerHTML = '<p>' + (l === 'ja' ? '場所が見つかりませんでした。' : 'Place not found.') + '</p><a class="btn btn--ghost" href="guides.html">' + (l === 'ja' ? '無料ガイド一覧に戻る' : 'Browse all free guides') + '</a>'; return;
     }
-    const name = p[l].name, g = (typeof PLACE_GUIDE !== 'undefined' && PLACE_GUIDE[id]) || { todo: [], note: {}, skip: {} };
+    const name = p[l].name;
+    // Search using an existing route stop or city, not a translated route title.
+    const bookingQuery = (p.stops && p.stops[0]) || p.mapCity || p.en.name;
+    const g = (typeof PLACE_GUIDE !== 'undefined' && PLACE_GUIDE[id]) || { todo: [], note: {}, skip: {} };
     document.title = name + (l === 'ja' ? '｜無料旅行ガイド・移動・予算 — Shiyou Travel' : ' | Free travel guide, transport & budget — Shiyou Travel');
     const desc = name + (l === 'ja' ? 'の無料旅行ガイド。既存のおすすめ、写真、交通、予算の参考、安全情報を掲載。' : ': free bilingual travel guide with existing recommendations, photos, transport, budget references and safety information.');
     const meta = (key, val, attr) => { let node = document.querySelector('meta[' + attr + '="' + key + '"]'); if (!node) { node = document.createElement('meta'); node.setAttribute(attr,key); document.head.appendChild(node); } node.content = val; };
@@ -86,13 +89,13 @@
     const note = (g.note && g.note[l]) ? '<h2 class="pgroup">' + H.say + '</h2><p class="pitem__d">' + esc(g.note[l]) + '</p>' : '';
     const skip = (g.skip && g.skip[l]) ? '<h2 class="pgroup">' + H.skip + '</h2><p class="pitem__d">' + esc(g.skip[l]) + '</p>' : '';
     body.innerHTML =
-      '<h1 class="display display--xl">' + esc(name) + '</h1>' +
+      '<h1 class="display display--xl">' + esc(name) + '</h1><p class="label">' + (l === 'ja' ? '無料ガイド・登録不要' : 'Free guide · No account needed') + '</p><p><a class="btn btn--ghost btn--sm" href="#find-book">' + (l === 'ja' ? '予約・料金を探す ↓' : 'Find & book ↓') + '</a></p>' +
       (g.photos && g.photos.length ? img(g.photos) : p.img ? img([p.img]) : '') + (p.note ? '<h2 class="pgroup">' + (l === 'ja' ? '既存サイトの紹介文' : 'From the existing site') + '</h2><p class="pitem__d">' + esc(p.note[l]) + '</p>' : '') + picks + note + skip + freeGuide(p, l) +
       (g.gallery && g.gallery.length ? '<h2 class="pgroup">' + H.pics + '</h2>' + img(g.gallery) : '') +
-      '<h2 class="pgroup">' + H.book + '</h2><div class="pitem__btns">' +
-        btn(maps(name), H.maps) + btn(gyg(name), H.tours, true) + btn(hw(name), H.stay, true) + btn(trip, H.hotel, true) + btn(tripadv(name), H.ta, false) + ((id === 'jp-backpack') ? btn('https://www.taiheiyo-ferry.co.jp/', l === 'ja' ? '太平洋フェリー公式サイト' : 'Taiheiyo Ferry (official)', false) : '') +
+      '<section id="find-book"><h2 class="pgroup">' + H.book + '</h2><p class="aff-note">' + H.aff + '</p><p class="pitem__d">' + (l === 'ja' ? '旅行ガイドは無料です。予約・購入は外部サイトで行い、料金・空き状況は各サービスで確認してください。' : 'The guide is free. Book or buy directly with each provider and confirm its current prices and availability.') + '</p><div class="pitem__btns">' +
+        btn(maps(name), H.maps) + btn(gyg(bookingQuery), H.tours, true) + btn(hw(bookingQuery), H.stay, true) + btn(trip, H.hotel, true) + btn(tripadv(name), H.ta, false) + ((id === 'jp-backpack') ? btn('https://www.taiheiyo-ferry.co.jp/', l === 'ja' ? '太平洋フェリー公式サイト' : 'Taiheiyo Ferry (official)', false) : '') +
       '</div>' +
-      '<p class="aff-note">' + H.aff + '</p>';
+      '<p class="pitem__d">' + (l === 'ja' ? '宿泊施設のおすすめ・ツアー・航空券などの準備情報も無料で確認できます。' : 'Browse the existing stay recommendations, tour picks and trip preparation resources for free.') + '</p><div class="pitem__btns"><a class="btn btn--ghost btn--sm" href="stays.html">' + (l === 'ja' ? '宿泊施設' : 'Stays') + '</a><a class="btn btn--ghost btn--sm" href="tours.html">' + (l === 'ja' ? 'ツアー' : 'Tours') + '</a><a class="btn btn--ghost btn--sm" href="shop.html#step-2">' + (l === 'ja' ? '航空券・旅行準備' : 'Flights & travel preparation') + '</a></div></section>';
   }
   render();
 })();
