@@ -14,6 +14,7 @@ const state = {
   country: '',
   city: '',
   type: '',
+  list: '',
   q: '',
   sel: null,
   view: WORLD.slice()
@@ -37,7 +38,7 @@ const COUNTRY_JA = {
   Japan: '日本', Thailand: 'タイ', USA: 'アメリカ', Italy: 'イタリア', France: 'フランス',
   'Türkiye': 'トルコ', Vietnam: 'ベトナム', Croatia: 'クロアチア', Serbia: 'セルビア',
   Laos: 'ラオス', Indonesia: 'インドネシア', Ireland: 'アイルランド', Switzerland: 'スイス',
-  Bulgaria: 'ブルガリア', Cambodia: 'カンボジア', Germany: 'ドイツ', Australia: 'オーストラリア'
+  Bulgaria: 'ブルガリア', Cambodia: 'カンボジア', Germany: 'ドイツ', Australia: 'オーストラリア', Canada: 'カナダ', Philippines: 'フィリピン', Monaco: 'モナコ'
 };
 
 const lang = () => (root.getAttribute('data-lang') === 'ja' ? 'ja' : 'en');
@@ -52,8 +53,9 @@ function visible() {
     if (state.country && p.country !== state.country) return false;
     if (state.city && p.city !== state.city) return false;
     if (state.type && p.type !== state.type) return false;
+    if (state.list && p.list !== state.list) return false;
     if (!q) return true;
-    return (p.name + ' ' + p.cat + ' ' + p.city + ' ' + p.country).toLowerCase().indexOf(q) > -1;
+    return (p.name + ' ' + p.cat + ' ' + p.city + ' ' + p.country + ' ' + (COUNTRY_JA[p.country] || '') + ' ' + ((TYPES.find(t => t.k === p.type) || {}).ja || '')).toLowerCase().indexOf(q) > -1;
   });
 }
 
@@ -74,6 +76,7 @@ function worldView() {
 }
 
 function fitTo(list) {
+  list = list.filter(p => Number.isFinite(p.lat) && Number.isFinite(p.lon));
   if (!list.length) return worldView();
   let x1 = 1e9, y1 = 1e9, x2 = -1e9, y2 = -1e9;
   list.forEach(function (p) {
@@ -344,7 +347,7 @@ function draw() {
   const r = pinRadius();
 
   document.querySelector('#pins').innerHTML = list.map(function (p) {
-    if (isNaN(p.lat)) return '';
+    if (!Number.isFinite(p.lat) || !Number.isFinite(p.lon)) return '';
     const xy = project(p.lon, p.lat);
     const on = state.sel === p.i;
     return '<circle class="m-pin' + (on ? ' is-on' : '') + '"' +
@@ -362,7 +365,7 @@ function draw() {
 function drawAll() {
   draw();
   const list = visible();
-  renderCount(list.length);
+  renderCount(list);
   renderList(list);
 }
 
@@ -422,7 +425,9 @@ function renderCrumbs() {
 const CITY_GUIDE = {
   Kyoto: 'kyoto', Osaka: 'osaka', Tokyo: 'tokyo', Nara: 'nara', Kobe: 'kobe', Ise: 'ise-shima',
   Hiroshima: 'hiroshima', Takayama: 'takayama', Okinawa: 'okinawa',
-  Sapporo: 'hokkaido'
+  Sapporo: 'hokkaido', Hakuba: 'nagano', Nagano: 'nagano', Shima: 'ise-shima', Kanazawa: 'kanazawa',
+  Strasbourg: 'alsace', Colmar: 'alsace', Venice: 'dolomites', Istanbul: 'turkiye', Cappadocia: 'turkiye', Dublin: 'ireland', Nice: 'riviera', Cannes: 'riviera', Monaco: 'riviera',
+  'Chiang Mai': 'north-thailand', 'Chiang Rai': 'north-thailand', Hanoi: 'vietnam-north', 'Ha Giang': 'vietnam-north', Sapa: 'vietnam-north', 'Hoi An': 'vietnam-central', 'Da Nang': 'vietnam-central', 'Luang Prabang': 'laos-slow', 'Vang Vieng': 'laos-slow', 'Koh Tao': 'thai-islands', Bali: 'bali-islands', 'Gili & Lombok': 'bali-islands', 'Siem Reap': 'cambodia', Chicago: 'chicago', Albisola: 'albisola', Malang: 'east-java', Zagreb: 'balkans', Belgrade: 'balkans', Sofia: 'balkans'
 };
 
 function renderGuideLink() {
@@ -432,14 +437,14 @@ function renderGuideLink() {
   const id = state.city && CITY_GUIDE[state.city];
 
   if (id) {
-    el.innerHTML = '<a class="btn btn--primary btn--sm" href="plan.html#jp-' + id + '">' +
-      (L === 'ja' ? state.city + 'で実際に行くべき場所 →'
-                  : 'Where to actually go in ' + esc(state.city) + ' →') + '</a>';
+    el.innerHTML = '<a class="btn btn--primary btn--sm" href="place.html?id=' + encodeURIComponent(id) + '">' +
+      (L === 'ja' ? '無料旅行ガイドを見る →'
+                  : 'Read the free travel guide →') + '</a>';
   } else if (state.country === 'Japan') {
     el.innerHTML = '<a class="btn btn--ghost btn--sm" href="plan.html#japan">' +
       (L === 'ja' ? '日本で実際に行くべき場所 →' : 'Where to actually go in Japan →') + '</a>';
   } else {
-    el.innerHTML = '<a class="btn btn--ghost btn--sm" href="plan.html">' +
+    el.innerHTML = '<a class="btn btn--ghost btn--sm" href="guides.html">' +
       (L === 'ja' ? 'ルートと旅程を見る →' : 'See the routes &amp; itineraries →') + '</a>';
   }
 }
@@ -473,10 +478,10 @@ function renderTypes() {
 
 /* --- Panel + list --------------------------------------------------------- */
 
-function renderCount(n) {
-  const L = lang();
-  document.querySelector('#mcount').textContent =
-    L === 'ja' ? n + ' 件' : n + (n === 1 ? ' place' : ' places');
+function renderCount(list) {
+  const L = lang(), n = list.length, been = list.filter(p => p.list === 'been').length, want = list.filter(p => p.list === 'want').length;
+  document.querySelector('#mcount').textContent = L === 'ja' ? n + '件（訪問・おすすめ ' + been + '／行きたい ' + want + '）' : n + ' saved places (' + been + ' visited / recommended · ' + want + ' wishlist)';
+  document.querySelector('#legend').textContent = L === 'ja' ? n + ' 件を表示中' : n + ' places shown';
 }
 
 function mapsUrl(p) {
@@ -499,7 +504,7 @@ function select(i) {
       (t ? '<span class="m-dot" style="background:' + t.c + '"></span>' + esc(t[L]) : '') +
       (p.rating ? ' <span class="m-rating">' + esc(p.rating) + ' ★</span>' : '') +
     '</p>' +
-    (p.cat ? '<p class="m-panel-cat">' + esc(p.cat) + '</p>' : '') +
+    (p.cat ? '<p class="m-panel-cat">' + esc(p.cat) + '</p>' : '') + '<p class="m-panel-meta">' + (p.list === 'want' ? (L === 'ja' ? 'ウィッシュリスト（訪問済みとは限りません）' : 'Wishlist — not necessarily visited') : (L === 'ja' ? '訪問・おすすめリスト' : 'Visited / recommended list')) + '</p>' +
     '<a class="btn btn--primary btn--sm m-panel-link" href="' + mapsUrl(p) + '" target="_blank" rel="noopener">' +
       (L === 'ja' ? 'Google マップで開く' : 'Open in Google Maps') +
     '</a>';
@@ -515,13 +520,13 @@ function select(i) {
 
 function renderList(list) {
   const L = lang();
-  document.querySelector('#mlist').innerHTML = list.slice(0, 300).map(function (p) {
+  document.querySelector('#mlist').innerHTML = list.map(function (p) {
     const t = TYPES.filter(function (x) { return x.k === p.type; })[0];
     return '<button type="button" class="m-item" data-i="' + p.i +
       '" aria-pressed="' + (state.sel === p.i) + '">' +
       '<span class="m-dot" style="background:' + (t ? t.c : '#999') + '"></span>' +
       '<span class="m-item-name">' + esc(p.name) + '</span>' +
-      '<span class="m-item-sub">' + esc(p.city || p.country) +
+      '<span class="m-item-sub">' + esc(p.city || p.country) + ' · ' + (p.list === 'want' ? (L === 'ja' ? '行きたい' : 'Wishlist') : (L === 'ja' ? '訪問・おすすめ' : 'Visited / recommended')) +
         (p.rating ? ' · ' + esc(p.rating) : '') + '</span>' +
     '</button>';
   }).join('') || '<p class="m-empty">' +
@@ -668,6 +673,8 @@ function initMap() {
     refresh(false);
   });
 
+  const kind = document.querySelector('#map-list-kind');
+  if (kind) kind.addEventListener('change', function () { state.list = kind.value; state.sel = null; refresh(true); });
   let t;
   document.querySelector('#mq').addEventListener('input', function (e) {
     clearTimeout(t);
@@ -678,6 +685,8 @@ function initMap() {
 function setLang(l) {
   root.setAttribute('data-lang', l);
   root.setAttribute('lang', l === 'ja' ? 'ja' : 'en');
+  const mq = document.querySelector('#mq'); if (mq) mq.placeholder = l === 'ja' ? 'ラーメン、ビーチ、祇園…' : 'ramen, beach, Gion…';
+  const selectKind = document.querySelector('#map-list-kind'); if (selectKind) { selectKind.setAttribute('aria-label', l === 'ja' ? '保存リストの種類' : 'Saved list type'); Array.from(selectKind.options).forEach(o => { o.textContent = l === 'ja' ? o.dataset.ja : o.dataset.en; }); }
   try { localStorage.setItem('shiyou-lang', l); } catch (e) { /* private mode */ }
   document.querySelectorAll('.lang__btn').forEach(function (b) {
     b.setAttribute('aria-pressed', String(b.dataset.lang === l));
@@ -716,8 +725,9 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   } catch (e) { /* no URLSearchParams, no deep link */ }
 
+  const stamp = document.querySelector('.stamp2__n'); if (stamp) stamp.textContent = MAP_PLACES.length;
   initMap();
-  setLang(saved);
+  setLang(saved === 'ja' ? 'ja' : 'en');
   state.view = (state.country || state.city) ? fitTo(visible()) : worldView();
   applyView();
   applyPinSize();
