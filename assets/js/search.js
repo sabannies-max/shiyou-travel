@@ -3,7 +3,7 @@
    by the page scripts are included), collects the text in both languages and
    searches that in the browser. Nothing is sent anywhere. */
 (function () {
-  var PAGES = ['index.html','shop.html','checklist.html','plan.html','map.html','stays.html','tours.html','notes.html','about.html'];
+  var PAGES = ['index.html','shop.html','checklist.html','plan.html','map.html','stays.html','tours.html','notes.html','about.html','safety.html','guides.html','recommend.html'];
   var BLOCKS = 'h1,h2,h3,h4,p,li,td,summary,dt,dd,figcaption,.stay-card__name';
   var SKIP = 'header,nav,footer,script,style,.inspire-bar,.skip-link,.sitesearch,svg';
   var root = document.documentElement;
@@ -29,7 +29,10 @@
 
   var input = bar.querySelector('input'), panel = bar.querySelector('.sitesearch__panel'), clear = bar.querySelector('.sitesearch__clear');
   function setPlaceholder() {
-    input.placeholder = lang() === 'ja' ? 'サイト内を検索（例：eSIM、ホステル、京都）' : 'Search the site (e.g. eSIM, hostel, Kyoto)';
+    const ja = lang() === 'ja';
+    input.placeholder = ja ? 'サイト内を検索（例：eSIM、ホステル、京都）' : 'Search the site (e.g. eSIM, hostel, Kyoto)';
+    input.setAttribute('aria-label', ja ? 'サイト内を検索' : 'Search the site');
+    clear.setAttribute('aria-label', ja ? '検索をクリア' : 'Clear search');
   }
   setPlaceholder();
   new MutationObserver(function () { setPlaceholder(); run(); }).observe(root, { attributes: true, attributeFilter: ['data-lang'] });
