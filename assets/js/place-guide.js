@@ -282,8 +282,8 @@ const PLACE_GUIDE = {
    },
    {
     "t": {
-     "ja": "世界格安のオーダーメイド洋服と小物",
-     "en": "Made-to-order clothes and small goods, the cheapest in the world"
+     "ja": "オーダーメイドの洋服と小物（お店ごとに料金を比較）",
+     "en": "Made-to-order clothes and small goods — compare prices with individual tailors"
     },
     "q": "Hoi An tailor"
    },

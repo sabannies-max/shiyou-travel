@@ -233,13 +233,13 @@ const ASIA_ROUTES = [
     en: {
       name: 'Bali & the islands east',
       country: 'Indonesia',
-      desc: 'If you go to Bali, please go somewhere other than Kuta too! Kuta is the biggest tourist spot, so everything is expensive and it isn\'t very safe. Go without a fixed plan and take the slow boat to where you\'re heading — it\'s the easiest way to travel without worrying about time!',
+      desc: 'If you go to Bali, please go somewhere other than Kuta too! Kuta is a busy tourist area; check prices and current safety advice before your stay. For island transfers, compare boat schedules, operating conditions and travel time.',
       note: 'Penida roads are genuinely rough — hire a driver for the day instead of a scooter.'
     },
     ja: {
       name: 'バリと東の島々',
       country: 'インドネシア',
-      desc: 'バリに行ったらクタ以外の場所にも行ってください！クタは観光客の多いエリアです。料金や安全情報は滞在前に確認してください。予定を立てずに行って、スローボートで目的地に行くのが一番時間を気にせずに行きやすいです！',
+      desc: 'バリに行ったらクタ以外の場所にも行ってください！クタは観光客の多いエリアです。料金や安全情報は滞在前に確認してください。島間の移動は船の時刻・運航状況・所要時間を比較してください。',
       note: 'ペニダの道は本当に悪いので、バイクではなく1日ドライバーを雇うこと。'
     }
   },

@@ -209,15 +209,15 @@ const DESTINATIONS = [
     seasons: ['summer', 'winter'],
     en: {
       name: 'Bali & Nusa Penida', country: 'Indonesia',
-      blurb: 'If you go to Bali, please go somewhere other than Kuta too! Kuta is the biggest tourist spot, so everything is expensive and it isn\'t very safe. Go without a fixed plan and take the slow boat to where you\'re heading — it\'s the easiest way to travel without worrying about time!',
-      daily: '¥8,000–14,000', transport: 'Moderate — fast boat, scooter needed', accom: 'Ubud homestays, Penida guesthouses',
+      blurb: 'If you go to Bali, please go somewhere other than Kuta too! Kuta is a busy tourist area; check prices and current safety advice before your stay. For island transfers, compare boat schedules, operating conditions and travel time.',
+      daily: '¥8,000–14,000', transport: 'Moderate — boat transfers; arrange local transport', accom: 'Ubud homestays, Penida guesthouses',
       route: 'Ubud → Nusa Penida → Lombok', best: 'Apr–Oct (dry season)',
       verdict: 'Penida roads are genuinely rough — hire a driver for the day instead of a scooter.'
     },
     ja: {
       name: 'バリ島＆ヌサペニダ', country: 'インドネシア',
-      blurb: 'バリに行ったらクタ以外の場所にも行ってください！クタは観光客の多いエリアです。料金や安全情報は滞在前に確認してください。予定を立てずに行って、スローボートで目的地に行くのが一番時間を気にせずに行きやすいです！',
-      daily: '8,000〜14,000円', transport: '普通（ファストボート・バイク必須）', accom: 'ウブドのホームステイ、ペニダのゲストハウス',
+      blurb: 'バリに行ったらクタ以外の場所にも行ってください！クタは観光客の多いエリアです。料金や安全情報は滞在前に確認してください。島間の移動は船の時刻・運航状況・所要時間を比較してください。',
+      daily: '8,000〜14,000円', transport: '普通（船での移動・現地交通の手配）', accom: 'ウブドのホームステイ、ペニダのゲストハウス',
       route: 'ウブド → ヌサペニダ → ロンボク', best: '4〜10月（乾季）',
       verdict: 'ペニダの道は本当に悪いので、バイクではなく1日ドライバーを雇うこと。'
     }
