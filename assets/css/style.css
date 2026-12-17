@@ -2932,3 +2932,356 @@ body.page-home .hero, .hero { text-align: center; }
 .pgallery img { flex: 0 0 min(60vw, 200px); width: auto; height: 240px; aspect-ratio: auto; scroll-snap-align: start; border: 1px dashed var(--border); border-radius: 16px; }
 .pitem { border: 1px dashed var(--border); box-shadow: none; border-radius: 16px; }
 .pgroup { border-bottom: 1px solid var(--border); font-size: 1.4rem; }
+
+
+
+/* Phase 6: responsive text layout. Shared style.css extension, scoped to outrank page-specific defaults.
+   Keep original colours, font families, photographs, content and scroll rails. */
+:root { --type-small: .875rem; --type-ui: .875rem; }
+html:root body { font-size: 1rem; line-height: 1.65; }
+html:root[data-lang="ja"] body { line-height: 1.85; }
+html:root .container,
+html:root main,
+html:root .hero__grid > *,
+html:root .sec-head > *,
+html:root .band__head > *,
+html:root .card__body,
+html:root .plan,
+html:root .tour,
+html:root .route,
+html:root .itin,
+html:root .jp-place,
+html:root .pitem,
+html:root .stay-card,
+html:root .gstep__body,
+html:root .cl-block,
+html:root .appmap__txt,
+html:root .pf-id > *,
+html:root .pf-tour > *,
+html:root .map-grid > *,
+html:root .map-side,
+html:root .map-search,
+html:root .map-search input,
+html:root .map-list,
+html:root .nbq__pair > *,
+html:root .qcol,
+html:root .guide-directory__list > *,
+html:root .quick__grid > *,
+html:root .footer__grid > *,
+html:root .finder,
+html:root .result__hero > *,
+html:root .result__facts > *,
+html:root .paths > *,
+html:root .intel__item,
+html:root .rcard,
+html:root .note,
+html:root .quote { min-width: 0; }
+/* Display type and heading rhythm */
+html:root .display { line-height: 1.13; text-wrap: balance; overflow-wrap: break-word; }
+html:root .display--xl { font-size: clamp(2.35rem, 5.8vw, 5rem); }
+html:root .display--l { font-size: clamp(1.75rem, 4.2vw, 3.55rem); line-height: 1.16; }
+html:root .display--m { font-size: clamp(1.45rem, 3.2vw, 2.65rem); line-height: 1.23; }
+html:root .display--s { font-size: clamp(1.2rem, 2.3vw, 1.7rem); line-height: 1.3; }
+html:root .hero__title { font-size: clamp(2.25rem,5.8vw,5rem); line-height: 1.14; max-width: 100%; }
+html:root .hero .hero__grid { grid-template-columns: minmax(0,1fr); }
+html:root .hero__grid > div { max-width: 100%; }
+html:root .hero__title .line { text-wrap: balance; overflow-wrap: break-word; }
+html:root .hero .lede { max-width: 44rem; }
+html:root .lede { font-size: clamp(1rem,1.45vw,1.2rem); line-height: 1.65; }
+html:root .band__head { flex-wrap: wrap; align-items: baseline; gap: .65rem 1rem; }
+html:root .band__title { line-height: 1.25; text-wrap: balance; }
+html:root .sec-head__aside { overflow-wrap: break-word; }
+html:root #place-body > h1.display { text-align: center; margin-bottom: .65rem; }
+html:root #place-body > .label,
+html:root #place-body > p:has(> a[href="#find-book"]) { text-align: center; }
+html:root .pgroup { font-size: clamp(1.25rem,2.5vw,1.6rem); line-height: 1.35; }
+html:root .pitem__t { font-size: clamp(1.1rem,1.8vw,1.3rem); line-height: 1.4; margin-bottom: .45rem; }
+html:root .pitem__d { font-size: 1rem; line-height: 1.7; }
+html:root .pitem__d:last-child { margin-bottom: 0; }
+html:root :is(.card__title,.plan__name,.tour__name,.route__name,.jp-place__name,
+  .itin__name,.path__t,.gstep__title,.appmap__h,.stay-name,.m-panel-name,
+  .pf-name,.pf-role-title,.pf-tour h3,.rcard__t,.pitem__t,.sg h1,.sg h2) {
+  overflow-wrap: break-word; text-wrap: balance; line-height: 1.3;
+}
+html:root .card__title { font-size: clamp(1.25rem,2vw,1.5rem); }
+html:root .plan__name,
+html:root .tour__name { font-size: clamp(1.3rem,2.2vw,1.75rem); }
+html:root .path__t,
+html:root .gstep__title { font-size: clamp(1.25rem,2.2vw,1.55rem); }
+html:root .stay-name,
+html:root .rcard__t { font-size: 1.15rem; }
+html:root .stay-where { font-size: .9rem; line-height: 1.5; }
+html:root .stay-badge { font-size: .78rem; line-height: 1.4; }
+html:root .pf-contact a { overflow-wrap: anywhere; }
+html:root .card__desc,
+html:root .plan__desc,
+html:root .plan__features li,
+html:root .tour__what,
+html:root .tour__why p,
+html:root .path__d,
+html:root .stay-note,
+html:root .rcard__d,
+html:root .route__note p,
+html:root .itin__desc,
+html:root .itin__note,
+html:root .jp-do li,
+html:root .jp-skip p,
+html:root .gstep__why ul,
+html:root .gstep__desc,
+html:root .option__sub,
+html:root .m-item-name,
+html:root .m-panel-cat,
+html:root .pf-tour p,
+html:root .pf-visa__row { font-size: .95rem; line-height: 1.65; overflow-wrap: break-word; }
+html:root .label,
+html:root .stat__label,
+html:root .card__country,
+html:root .fact__k,
+html:root .finder__count,
+html:root .tour__why-label,
+html:root .route__stop,
+html:root .route__note-label,
+html:root .jp-place__season,
+html:root .jp-label,
+html:root .map-count,
+html:root .m-item-sub,
+html:root .m-panel-meta,
+html:root .stay-kind,
+html:root .stay-bits,
+html:root .stay-count,
+html:root .stay-legend,
+html:root .note__by,
+html:root .qorig__label,
+html:root .qcol__label,
+html:root .tally dt,
+html:root .pf-fact__k,
+html:root .pf-rating__meta,
+html:root .pf-role-when,
+html:root .pf-visa__h,
+html:root .shot__where,
+html:root .aff-note,
+html:root .result__disclaimer,
+html:root .sg-source,
+html:root .cl-hint,
+html:root .gstep__why-note,
+html:root .sitesearch__where {
+  font-size: var(--type-small); line-height: 1.5; letter-spacing: .025em;
+}
+html:root .card__badge,
+html:root .plan__flag,
+html:root .plan__soon,
+html:root .tour__draft,
+html:root .tag {
+  font-size: .78rem; line-height: 1.4; letter-spacing: .025em;
+}
+html:root .aff-note { max-width: 55ch; line-height: 1.6; }
+html:root .plan__price { line-height: 1.15; }
+html:root .plan__price small { line-height: 1.5; }
+html:root .plan__features li > :not(svg),
+html:root .gstep__checks label > :not(input),
+html:root .cl-list label > :not(input),
+html:root .guide-directory__list a > :not([aria-hidden]),
+html:root .quick__btn > :not(.quick__icon) { min-width: 0; }
+html:root .plan__features li { flex-wrap: nowrap; }
+html:root .plan__features li > span:not(.plan__soon) { flex: 1 1 0; }
+html:root .plan__soon { white-space: normal; max-width: 100%; }
+html:root .plan__flag,
+html:root .tour__draft,
+html:root .card__badge { max-width: calc(100% - 1.5rem); white-space: normal; overflow-wrap: break-word; }
+html:root .card__body { gap: .65rem; }
+html:root .card__body .tags { margin-top: .35rem; }
+html:root .card__body > p:last-child:has(> a.btn) { margin: auto 0 0; padding-top: .4rem; }
+html:root .card__body > .btn:last-child { margin-top: auto; }
+html:root .tour__why { margin-top: auto; }
+html:root .stay-card__top,
+html:root .stay-bits,
+html:root .stay-links,
+html:root .m-panel-meta { flex-wrap: wrap; }
+html:root .stay-links { gap: .55rem .9rem; align-items: center; }
+html:root .stay-links a { font-size: var(--type-ui); line-height: 1.45; max-width: 100%; overflow-wrap: break-word; }
+html:root :is(.card,.tour,.plan,.route,.itin,.jp-place,.pitem,.stay-card,.cl-block,.gstep__body,.rcard)
+  :is(p,h2,h3,h4,li,span,a) { overflow-wrap: break-word; }
+html:root .tags .tag { white-space: normal; max-width: 100%; line-height: 1.4; }
+/* Text controls and labels */
+html:root .btn,
+html:root .btn--sm,
+html:root .tour-chip,
+html:root .stay-filter,
+html:root .m-type,
+html:root .crumb,
+html:root .mt-btn,
+html:root .pl-chip,
+html:root .pl-type,
+html:root .shop-nav__btn,
+html:root .guide-chip,
+html:root .rc-chip {
+  font-size: var(--type-ui); line-height: 1.45; max-width: 100%;
+  white-space: normal; overflow-wrap: break-word;
+}
+html:root .btn,
+html:root .btn--sm { text-align: center; letter-spacing: .025em; }
+html:root .btn > span,
+html:root .shop-nav__btn > span,
+html:root .guide-chip > span { min-width: 0; }
+html:root .btn > svg,
+html:root .shop-nav__n { flex: none; }
+html:root .nav__link { font-size: .875rem; line-height: 1.4; letter-spacing: .035em; }
+html:root .nav,
+html:root .nav__list { min-width: 0; flex-wrap: wrap; }
+html:root .inspire-bar__btn,
+html:root .inspire-bar__btn--sub { font-size: .875rem; line-height: 1.4; max-width: 100%; }
+html:root .inspire-bar__list > li { min-width: 0; flex: none; max-width: 90vw; }
+html:root .inspire-bar__btn { white-space: normal; }
+html:root .inspire-bar__btn > span { min-width: 0; overflow-wrap: break-word; }
+html:root .guide-directory__list a { justify-content: space-between; font-size: .95rem; line-height: 1.5; text-align: left; overflow-wrap: break-word; }
+html:root .guide-directory__list a > [aria-hidden] { flex: none; }
+html:root .pitem__btns { gap: .5rem; align-items: stretch; }
+html:root .pitem__btns > a { min-width: 0; max-width: 100%; }
+html:root .sg-nav a { line-height: 1.45; max-width: 100%; }
+html:root .sg-country { min-width: 0; overflow-wrap: break-word; }
+html:root .free-guide .pitem__d,
+html:root .map-panel,
+html:root .m-item-name,
+html:root .m-item-sub,
+html:root .sitesearch__where,
+html:root .sitesearch__text,
+html:root .qlinks__panel a,
+html:root .qcol__text,
+html:root .qorig__text { overflow-wrap: anywhere; }
+html:root .sitesearch__text { line-height: 1.6; }
+html:root .sitesearch__panel { left: 12px; right: 12px; }
+html:root .legal p,
+html:root .legal li { line-height: 1.75; overflow-wrap: anywhere; }
+html:root .qcol--ja .qcol__text { line-height: 1.9; }
+html:root .cl-film__tile { width: 128px; min-width: 0; align-content: start; }
+html:root .cl-film__main { min-width: 0; width: 100%; }
+html:root .cl-film__name { font-size: .9rem; line-height: 1.4; overflow-wrap: break-word; }
+html:root .cl-film__sub { font-size: .82rem; line-height: 1.45; overflow-wrap: break-word; }
+html:root .cl-film__links { width: 100%; min-width: 0; }
+html:root .cl-film__links a { font-size: .82rem; line-height: 1.45; padding: .25rem .45rem; min-height: 32px; }
+html:root .appmap__txt .en,
+html:root .appmap__txt .ja { font-size: .875rem; line-height: 1.55; }
+html:root .gstep__photo figcaption { max-width: calc(100% - 1.6rem); overflow-wrap: break-word; }
+html:root .map-search input { width: 100%; }
+html:root .map-legend { max-width: calc(100% - 2 * var(--s-2)); flex-wrap: wrap; border-radius: 16px; }
+html:root .pf-tour__meta { white-space: normal; overflow-wrap: break-word; }
+/* Flexible grids: keep original columns where they fit. */
+html:root .cards:not(.cards--rail),
+html:root .quotes { grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); }
+html:root .plans { grid-template-columns: repeat(auto-fit,minmax(min(100%,290px),1fr)); }
+html:root .tours { grid-template-columns: repeat(auto-fit,minmax(min(100%,310px),1fr)); }
+html:root .routes { grid-template-columns: repeat(auto-fit,minmax(min(100%,320px),1fr)); }
+html:root .intel,
+html:root .rt__list,
+html:root .appmap__grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); }
+html:root .itins { grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)); }
+html:root .cl-cols { grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)); }
+html:root .cl-types { grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); }
+html:root .paths { grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr)); }
+html:root .options { grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); }
+html:root .result__facts { grid-template-columns: repeat(auto-fit,minmax(min(100%,140px),1fr)); }
+html:root .notes,
+html:root .pl-grid { grid-template-columns: repeat(auto-fill,minmax(min(100%,240px),1fr)); }
+html:root .sealed-grid { grid-template-columns: repeat(auto-fill,minmax(min(100%,215px),1fr)); }
+html:root .shots { grid-template-columns: repeat(auto-fill,minmax(min(100%,200px),1fr)); }
+html:root .quick__grid--lg { grid-template-columns: repeat(auto-fill,minmax(min(100%,260px),1fr)); }
+html:root .pf-facts { grid-template-columns: repeat(auto-fit,minmax(min(100%,150px),1fr)); }
+html:root .gstep { grid-template-columns: 54px minmax(0,1fr); }
+html:root .gstep__checks--rich > li { grid-template-columns: minmax(0,1fr) auto; }
+/* Japanese: retain Mincho/Gothic faces, with natural Japanese line breaks. */
+html:root[data-lang="ja"] .display { line-height: 1.32; letter-spacing: .01em; }
+html:root[data-lang="ja"] .display--xl { font-size: clamp(2.05rem,4.9vw,4.5rem); }
+html:root[data-lang="ja"] .display--l { font-size: clamp(1.65rem,3.6vw,3.05rem); }
+html:root[data-lang="ja"] .display--m { font-size: clamp(1.4rem,3vw,2.35rem); }
+html:root[data-lang="ja"] .hero__title { font-size: clamp(2rem,5vw,4.5rem); line-height: 1.3; }
+html:root[data-lang="ja"] :is(.display em,.btn,.inspire-bar__btn,.quick__btn,
+  .tour-chip,.pl-chip,.pgroup,.nav__link,.label,.stat__label,.tag,
+  .card__country,.plan__flag,.plan__soon,.qorig__label,.qcol__label,
+  .m-type,.stay-filter,.crumb,.shop-nav__btn,.pf-role,.pf-fact__k) {
+  font-style: normal; letter-spacing: .01em;
+}
+html:root[data-lang="ja"] :is(.card__desc,.plan__desc,.plan__features li,.tour__what,
+  .tour__why p,.path__d,.stay-note,.rcard__d,.pitem__d,.lede,.gstep__desc,
+  .gstep__why ul,.option__sub,.legal p,.legal li,.sitesearch__text) {
+  line-height: 1.8; line-break: strict;
+}
+html:root[data-lang="ja"] :is(.card__title,.plan__name,.tour__name,.pitem__t,
+  .path__t,.gstep__title,.stay-name,.rcard__t,.jp-place__name,.pgroup) {
+  line-height: 1.45; line-break: strict;
+}
+html:root[data-lang="ja"] :is(.btn,.inspire-bar__btn,.tour-chip,.m-type,.stay-filter,
+  .guide-directory__list a,.guide-chip) { line-height: 1.55; line-break: strict; }
+
+@media (max-width: 1024px) {
+html:root .band__head { align-items: flex-start; }
+html:root .pf-hero__grid { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 760px) {
+html:root .display--xl { font-size: clamp(2.15rem,6.5vw,2.65rem); }
+html:root .display--l { font-size: clamp(1.6rem,5vw,2rem); }
+html:root .display--m { font-size: clamp(1.35rem,4.4vw,1.75rem); }
+html:root .hero__title { font-size: clamp(2rem,6.5vw,2.6rem); line-height: 1.16; }
+html:root[data-lang="ja"] .hero__title { font-size: clamp(1.9rem,5.9vw,2.5rem); line-height: 1.3; }
+html:root[data-lang="ja"] .display--xl { font-size: clamp(1.9rem,5.9vw,2.5rem); }
+html:root[data-lang="ja"] .display--l { font-size: clamp(1.55rem,4.8vw,1.95rem); }
+html:root[data-lang="ja"] .display--m { font-size: clamp(1.3rem,4.3vw,1.7rem); }
+html:root .container { padding-inline: clamp(14px,4vw,24px); }
+html:root .hero .lede { max-width: 34rem; }
+html:root .card__body,
+html:root .tour,
+html:root .route,
+html:root .plan,
+html:root .pitem,
+html:root .jp-place { padding: clamp(14px,3.5vw,20px); }
+html:root .card__desc,
+html:root .plan__desc,
+html:root .tour__what,
+html:root .tour__why p,
+html:root .path__d,
+html:root .stay-note,
+html:root .rcard__d,
+html:root .pitem__d { font-size: .95rem; }
+html:root .pitem__btns > a { flex: 1 1 11rem; }
+html:root .btn,
+html:root .btn--sm,
+html:root .tour-chip,
+html:root .stay-filter,
+html:root .m-type,
+html:root .crumb,
+html:root .mt-btn,
+html:root .guide-chip,
+html:root .cl-film__links a,
+html:root .stay-links a { min-height: 44px; }
+html:root .stay-links a { display: inline-flex; align-items: center; }
+html:root .finder__nav { flex-wrap: wrap; }
+html:root .guide-directory__list { gap: .6rem; }
+html:root .sg-nav a { flex: 1 1 9rem; }
+html:root .gstep__checks--rich > li { grid-template-columns: minmax(0,1fr); }
+html:root .map-legend { font-size: .8rem; gap: .45rem; }
+html:root .stay-bits,
+html:root .stay-links { gap: .5rem .8rem; }
+html:root .pf-role-item,
+html:root .pf-tour { grid-template-columns: minmax(0,1fr); }
+html:root .pf-tour__meta { text-align: left; }
+html:root .quick__grid:not(.quick__grid--lg) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+html:root .qlinks { top: auto; bottom: max(14px,env(safe-area-inset-bottom)); }
+html:root .qlinks__btn { font-size: .8rem; letter-spacing: .035em; }
+}
+@media (max-width: 600px) {
+html:root .gstep { grid-template-columns: 40px minmax(0,1fr); }
+html:root .gstep__body { padding-inline: var(--s-3); }
+html:root .hero .stats { gap: .75rem 1.25rem; }
+html:root .stat { min-width: 0; }
+html:root .stat__num { font-size: 1.85rem; }
+html:root .stat__label { font-size: .8rem; }
+html:root .pf-id { flex-wrap: wrap; }
+html:root .nbq__pair { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 380px) {
+html:root .quick__grid:not(.quick__grid--lg) { grid-template-columns: minmax(0,1fr); }
+html:root .pitem__btns > a { flex-basis: 100%; }
+html:root .btn { padding-inline: 1rem; }
+html:root .hero__title { font-size: 2rem; }
+html:root[data-lang="ja"] .hero__title { font-size: 1.9rem; }
+}
+
