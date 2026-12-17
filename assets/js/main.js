@@ -434,6 +434,909 @@ function homeFavourites() {
 
 /* PASSPORT and paintPassportCounts() live in passport.js (loaded first). */
 
+/* Existing site guides and favourites only. Editorial matching tags are derived from their descriptions; unknown travel costs, solo difficulty, dates and images are not guessed. */
+const ADDITIONAL_FINDER_DESTINATIONS = [
+  {
+    "id": "kyoto",
+    "img": null,
+    "guideId": "kyoto",
+    "vibes": [
+      "culture",
+      "chill"
+    ],
+    "beginner": null,
+    "budget": null,
+    "days": [
+      3,
+      5
+    ],
+    "seasons": [
+      "spring",
+      "autumn"
+    ],
+    "editorial": true,
+    "en": {
+      "name": "Kyoto",
+      "country": "Japan",
+      "blurb": "My hometown, and the city I love and guide in — Kyoto! A thousand years of history, great food and nature, all packed in together.",
+      "daily": "Not yet verified — compare actual costs for your dates.",
+      "transport": "Group the existing picks by area; compare rail and bus routes. Check weather and trail conditions before the Kurama–Kibune walk.",
+      "accom": "Not yet verified",
+      "route": "",
+      "best": "Apr, or Nov for maples",
+      "verdict": "Explore the existing free guide for recommendations and transport information. Check dates, costs and current safety advice before booking."
+    },
+    "ja": {
+      "name": "京都",
+      "country": "日本",
+      "blurb": "私の地元で、ガイドをしている大好きな街、京都！千年の歴史も、おいしいごはんも、自然もぎゅっと詰まっています。",
+      "daily": "未確認：希望日程の実際の料金を比較してください。",
+      "transport": "既存のおすすめをエリア別にまとめ、鉄道・バスを比較。鞍馬〜貴船は天候と歩道状況を確認。",
+      "accom": "未確認",
+      "route": "",
+      "best": "4月、紅葉なら11月",
+      "verdict": "既存の無料ガイドで見どころや交通情報を確認し、日程・予算・安全情報は予約前に確かめてください。"
+    }
+  },
+  {
+    "id": "tokyo",
+    "img": null,
+    "guideId": "tokyo",
+    "vibes": [
+      "culture",
+      "social"
+    ],
+    "beginner": null,
+    "budget": null,
+    "days": [
+      4,
+      6
+    ],
+    "seasons": [
+      "spring",
+      "autumn"
+    ],
+    "editorial": true,
+    "en": {
+      "name": "Tokyo",
+      "country": "Japan",
+      "blurb": "Tokyo is a huge city made of neighbourhoods that each have their own personality. Don't try to see it all — pick three that catch your eye and really enjoy them!",
+      "daily": "Not yet verified — compare actual costs for your dates.",
+      "transport": "Group the existing neighbourhoods rather than crossing the city repeatedly. Check airport access and the last train for evening plans.",
+      "accom": "Not yet verified",
+      "route": "",
+      "best": "Mar–May, Oct–Nov",
+      "verdict": "Explore the existing free guide for recommendations and transport information. Check dates, costs and current safety advice before booking."
+    },
+    "ja": {
+      "name": "東京",
+      "country": "日本",
+      "blurb": "東京は、個性の違う街が集まった巨大な街。全部回ろうとせず、気になる3つの街をじっくり楽しもう！",
+      "daily": "未確認：希望日程の実際の料金を比較してください。",
+      "transport": "既存の街をエリアごとにまとめ、何度も横断しないように。空港アクセスと夜の最終電車を確認。",
+      "accom": "未確認",
+      "route": "",
+      "best": "3〜5月・10〜11月",
+      "verdict": "既存の無料ガイドで見どころや交通情報を確認し、日程・予算・安全情報は予約前に確かめてください。"
+    }
+  },
+  {
+    "id": "osaka",
+    "img": null,
+    "guideId": "osaka",
+    "vibes": [
+      "culture",
+      "social"
+    ],
+    "beginner": null,
+    "budget": null,
+    "days": [
+      2,
+      3
+    ],
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "editorial": true,
+    "en": {
+      "name": "Osaka",
+      "country": "Japan",
+      "blurb": "About thirty minutes from Kyoto, and the vibe is a whole different world! Lively, down-to-earth, and worth going just to eat until you drop — that's Osaka.",
+      "daily": "Not yet verified — compare actual costs for your dates.",
+      "transport": "Compare a day trip from Kyoto with a night in Osaka; check the last train if staying out in Namba.",
+      "accom": "Not yet verified",
+      "route": "",
+      "best": "Any — indoors-heavy city",
+      "verdict": "Explore the existing free guide for recommendations and transport information. Check dates, costs and current safety advice before booking."
+    },
+    "ja": {
+      "name": "大阪",
+      "country": "日本",
+      "blurb": "京都から約30分、雰囲気はまるで別世界！にぎやかで、気取らなくて、食い倒れるためだけに行く価値がある街、大阪。",
+      "daily": "未確認：希望日程の実際の料金を比較してください。",
+      "transport": "京都からの日帰りと大阪宿泊を比較。難波で夜まで過ごす場合は最終電車を確認。",
+      "accom": "未確認",
+      "route": "",
+      "best": "通年（屋内が多い街）",
+      "verdict": "既存の無料ガイドで見どころや交通情報を確認し、日程・予算・安全情報は予約前に確かめてください。"
+    }
+  },
+  {
+    "id": "kobe",
+    "img": null,
+    "guideId": "kobe",
+    "vibes": [
+      "culture",
+      "chill"
+    ],
+    "beginner": null,
+    "budget": null,
+    "days": [
+      1,
+      1
+    ],
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "editorial": true,
+    "en": {
+      "name": "Kobe",
+      "country": "Japan",
+      "blurb": "A harbour city half an hour from Osaka, with its own Chinatown and old-fashioned cafés.",
+      "daily": "Not yet verified — compare actual costs for your dates.",
+      "transport": "Plan the existing Chinatown and cafe stops around their current opening hours; compare train fares from your base.",
+      "accom": "Not yet verified",
+      "route": "",
+      "best": "Year-round",
+      "verdict": "Explore the existing free guide for recommendations and transport information. Check dates, costs and current safety advice before booking."
+    },
+    "ja": {
+      "name": "神戸",
+      "country": "日本",
+      "blurb": "大阪から30分の港町。中華街と、昔ながらのカフェがある街です。",
+      "daily": "未確認：希望日程の実際の料金を比較してください。",
+      "transport": "既存の中華街・カフェの営業時間を確認し、拠点からの鉄道運賃を比較。",
+      "accom": "未確認",
+      "route": "",
+      "best": "通年",
+      "verdict": "既存の無料ガイドで見どころや交通情報を確認し、日程・予算・安全情報は予約前に確かめてください。"
+    }
+  },
+  {
+    "id": "nara",
+    "img": null,
+    "guideId": "nara",
+    "vibes": [
+      "culture",
+      "chill"
+    ],
+    "beginner": null,
+    "budget": null,
+    "days": [
+      1,
+      1
+    ],
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "editorial": true,
+    "en": {
+      "name": "Nara",
+      "country": "Japan",
+      "blurb": "About forty minutes from Kyoto. An ancient capital of Japan where deer roam free — a town for enjoying nature and history together!",
+      "daily": "Not yet verified — compare actual costs for your dates.",
+      "transport": "Check train connections from your base and allow time to walk between the existing temple and shrine stops.",
+      "accom": "Not yet verified",
+      "route": "",
+      "best": "Any",
+      "verdict": "Explore the existing free guide for recommendations and transport information. Check dates, costs and current safety advice before booking."
+    },
+    "ja": {
+      "name": "奈良",
+      "country": "日本",
+      "blurb": "京都から約40分。日本の古都で、鹿たちが自由に歩き回る、自然と歴史が楽しめる街！",
+      "daily": "未確認：希望日程の実際の料金を比較してください。",
+      "transport": "拠点からの鉄道を確認し、既存の寺社間を徒歩で移動する時間を確保。",
+      "accom": "未確認",
+      "route": "",
+      "best": "通年",
+      "verdict": "既存の無料ガイドで見どころや交通情報を確認し、日程・予算・安全情報は予約前に確かめてください。"
+    }
+  },
+  {
+    "id": "ise-shima",
+    "img": null,
+    "guideId": "ise-shima",
+    "vibes": [
+      "culture",
+      "chill"
+    ],
+    "beginner": null,
+    "budget": null,
+    "days": [
+      2,
+      2
+    ],
+    "seasons": [
+      "summer"
+    ],
+    "editorial": true,
+    "en": {
+      "name": "Mie — Ise & Shima",
+      "country": "Japan",
+      "blurb": "Ise Jingu and the old street in front of it, then the calm bays and islands of Shima. Reachable by Kintetsu train from Kyoto or Osaka.",
+      "daily": "Not yet verified — compare actual costs for your dates.",
+      "transport": "Compare Kintetsu fares and confirm the transfer to the chosen accommodation; check the boat operator's schedule.",
+      "accom": "Not yet verified",
+      "route": "",
+      "best": "Summer, for the pool and the sea",
+      "verdict": "Explore the existing free guide for recommendations and transport information. Check dates, costs and current safety advice before booking."
+    },
+    "ja": {
+      "name": "三重 — 伊勢と志摩",
+      "country": "日本",
+      "blurb": "伊勢神宮と門前町、そして穏やかな湾と島々の志摩。京都・大阪から近鉄電車で行けます。",
+      "daily": "未確認：希望日程の実際の料金を比較してください。",
+      "transport": "近鉄の運賃と宿への移動を確認し、ボートの運航予定も調べる。",
+      "accom": "未確認",
+      "route": "",
+      "best": "夏（プールと海）",
+      "verdict": "既存の無料ガイドで見どころや交通情報を確認し、日程・予算・安全情報は予約前に確かめてください。"
+    }
+  },
+  {
+    "id": "hakone",
+    "img": null,
+    "guideId": "hakone",
+    "vibes": [
+      "chill"
+    ],
+    "beginner": null,
+    "budget": null,
+    "days": [
+      2,
+      2
+    ],
+    "seasons": [
+      "autumn",
+      "winter"
+    ],
+    "editorial": true,
+    "en": {
+      "name": "Hakone & Fuji",
+      "country": "Japan",
+      "blurb": "A little break from Tokyo. Soak in the onsen, gaze at the lake, and if you're lucky, even see Mt Fuji — that's Hakone!",
+      "daily": "Not yet verified — compare actual costs for your dates.",
+      "transport": "Compare public transport with any pass covering your planned route. Confirm the ryokan meal plan and private-bath conditions before booking.",
+      "accom": "Not yet verified",
+      "route": "",
+      "best": "Oct–Nov, or clear winter days",
+      "verdict": "Explore the existing free guide for recommendations and transport information. Check dates, costs and current safety advice before booking."
+    },
+    "ja": {
+      "name": "箱根と富士",
+      "country": "日本",
+      "blurb": "東京からちょっとひと休み。温泉に癒やされて、湖を眺めて、運がよければ富士山にも会える箱根！",
+      "daily": "未確認：希望日程の実際の料金を比較してください。",
+      "transport": "予定ルートに合う交通パスと個別運賃を比較。旅館の食事条件と貸切・客室風呂の条件を予約前に確認。",
+      "accom": "未確認",
+      "route": "",
+      "best": "10〜11月、または冬の晴れた日",
+      "verdict": "既存の無料ガイドで見どころや交通情報を確認し、日程・予算・安全情報は予約前に確かめてください。"
+    }
+  },
+  {
+    "id": "kanazawa",
+    "img": null,
+    "guideId": "kanazawa",
+    "vibes": [
+      "culture",
+      "chill"
+    ],
+    "beginner": null,
+    "budget": null,
+    "days": [
+      2,
+      3
+    ],
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "editorial": true,
+    "en": {
+      "name": "Kanazawa",
+      "country": "Japan",
+      "blurb": "If you want historic streets like Kyoto's but a little calmer, go to Kanazawa! Samurai houses, teahouse districts and beautiful gardens are waiting for you.",
+      "daily": "Not yet verified — compare actual costs for your dates.",
+      "transport": "Plan the existing market, tea district and garden stops using walking and local buses; check current opening hours.",
+      "accom": "Not yet verified",
+      "route": "",
+      "best": "Apr–Jun, Sep–Nov",
+      "verdict": "Explore the existing free guide for recommendations and transport information. Check dates, costs and current safety advice before booking."
+    },
+    "ja": {
+      "name": "金沢",
+      "country": "日本",
+      "blurb": "京都のような歴史ある街並みを、もう少し落ち着いて楽しみたいなら金沢へ！武家屋敷や茶屋街、美しい庭園が待っています。",
+      "daily": "未確認：希望日程の実際の料金を比較してください。",
+      "transport": "既存の市場・茶屋街・庭園を徒歩やバスで巡る計画にし、営業時間を確認。",
+      "accom": "未確認",
+      "route": "",
+      "best": "4〜6月・9〜11月",
+      "verdict": "既存の無料ガイドで見どころや交通情報を確認し、日程・予算・安全情報は予約前に確かめてください。"
+    }
+  },
+  {
+    "id": "hiroshima",
+    "img": null,
+    "guideId": "hiroshima",
+    "vibes": [
+      "culture",
+      "chill"
+    ],
+    "beginner": null,
+    "budget": null,
+    "days": [
+      2,
+      2
+    ],
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "editorial": true,
+    "en": {
+      "name": "Hiroshima & Miyajima",
+      "country": "Japan",
+      "blurb": "In Hiroshima you face how precious peace is, and on Miyajima you're soothed by nature and quiet. A pairing I recommend for anyone who wants a trip that stays with them.",
+      "daily": "Not yet verified — compare actual costs for your dates.",
+      "transport": "Compare rail to Hiroshima and ferry arrangements for Miyajima; confirm the last ferry if not staying on the island.",
+      "accom": "Not yet verified",
+      "route": "",
+      "best": "Any",
+      "verdict": "Explore the existing free guide for recommendations and transport information. Check dates, costs and current safety advice before booking."
+    },
+    "ja": {
+      "name": "広島と宮島",
+      "country": "日本",
+      "blurb": "広島では平和の大切さに向き合い、宮島では自然と静けさに癒やされる。心に残る旅をしたい人におすすめの組み合わせです。",
+      "daily": "未確認：希望日程の実際の料金を比較してください。",
+      "transport": "広島までの鉄道と宮島へのフェリーを比較。島に泊まらない場合は最終便を確認。",
+      "accom": "未確認",
+      "route": "",
+      "best": "通年",
+      "verdict": "既存の無料ガイドで見どころや交通情報を確認し、日程・予算・安全情報は予約前に確かめてください。"
+    }
+  },
+  {
+    "id": "takayama",
+    "img": null,
+    "guideId": "takayama",
+    "vibes": [
+      "culture",
+      "chill"
+    ],
+    "beginner": null,
+    "budget": null,
+    "days": [
+      2,
+      3
+    ],
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "editorial": true,
+    "en": {
+      "name": "Takayama & Shirakawa-go",
+      "country": "Japan",
+      "blurb": "Mountain town with an intact Edo-period street, and an hour away, thatched farmhouses that look impossible in snow.",
+      "daily": "Not yet verified — compare actual costs for your dates.",
+      "transport": "Compare bus reservations for Shirakawa-go with a car rental; check winter road conditions if driving.",
+      "accom": "Not yet verified",
+      "route": "",
+      "best": "Apr–Oct; Shirakawa-go in Jan for snow",
+      "verdict": "Explore the existing free guide for recommendations and transport information. Check dates, costs and current safety advice before booking."
+    },
+    "ja": {
+      "name": "高山と白川郷",
+      "country": "日本",
+      "blurb": "江戸の町並みがそのまま残る山あいの町。そこから1時間、雪の中では現実離れして見える合掌造りの集落があります。",
+      "daily": "未確認：希望日程の実際の料金を比較してください。",
+      "transport": "白川郷へのバス予約とレンタカーを比較。運転する場合は冬季の道路状況を確認。",
+      "accom": "未確認",
+      "route": "",
+      "best": "4〜10月。白川郷は1月の雪景色",
+      "verdict": "既存の無料ガイドで見どころや交通情報を確認し、日程・予算・安全情報は予約前に確かめてください。"
+    }
+  },
+  {
+    "id": "nagano",
+    "img": null,
+    "guideId": "nagano",
+    "vibes": [
+      "adventure",
+      "chill"
+    ],
+    "beginner": null,
+    "budget": null,
+    "days": [
+      2,
+      3
+    ],
+    "seasons": [
+      "winter",
+      "spring"
+    ],
+    "editorial": true,
+    "en": {
+      "name": "Nagano — Hakuba & Lake Nojiri",
+      "country": "Japan",
+      "blurb": "Where the snow is. Hakuba sits right under the Northern Alps, and further north Lake Nojiri freezes over with Mt Myoko standing behind it.",
+      "daily": "Not yet verified — compare actual costs for your dates.",
+      "transport": "Plan separate transfers for Hakuba and Lake Nojiri; check seasonal bus availability and winter road conditions. Never assume lake ice is safe.",
+      "accom": "Not yet verified",
+      "route": "",
+      "best": "Jan–Mar for snow",
+      "verdict": "Explore the existing free guide for recommendations and transport information. Check dates, costs and current safety advice before booking."
+    },
+    "ja": {
+      "name": "長野 — 白馬と野尻湖",
+      "country": "日本",
+      "blurb": "雪ならここ。白馬は北アルプスの真下にあり、さらに北の野尻湖は冬になると凍り、背後に妙高山がそびえます。",
+      "daily": "未確認：希望日程の実際の料金を比較してください。",
+      "transport": "白馬と野尻湖の移動を個別に計画。季節運行のバスと冬の道路状況を確認し、湖の氷が安全だと判断しない。",
+      "accom": "未確認",
+      "route": "",
+      "best": "雪なら1〜3月",
+      "verdict": "既存の無料ガイドで見どころや交通情報を確認し、日程・予算・安全情報は予約前に確かめてください。"
+    }
+  },
+  {
+    "id": "okinawa",
+    "img": null,
+    "guideId": "okinawa",
+    "vibes": [
+      "adventure",
+      "culture",
+      "chill"
+    ],
+    "beginner": null,
+    "budget": null,
+    "days": [
+      4,
+      7
+    ],
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "editorial": true,
+    "en": {
+      "name": "Okinawa",
+      "country": "Japan",
+      "blurb": "Okinawa — a side of Japan that feels different from the mainland. Its own culture and language, delicious local food, and breathtakingly beautiful seas are waiting for you!",
+      "daily": "Not yet verified — compare actual costs for your dates.",
+      "transport": "Check flights and ferry schedules for the islands already planned; allow a weather buffer and confirm marine activity conditions.",
+      "accom": "Not yet verified",
+      "route": "",
+      "best": "Apr–Jun, Oct (avoid typhoons)",
+      "verdict": "Explore the existing free guide for recommendations and transport information. Check dates, costs and current safety advice before booking."
+    },
+    "ja": {
+      "name": "沖縄",
+      "country": "日本",
+      "blurb": "本土とはひと味違う日本、沖縄。独自の文化や言葉、おいしい郷土料理、そして息をのむほど美しい海が待っています！",
+      "daily": "未確認：希望日程の実際の料金を比較してください。",
+      "transport": "予定している島への航空便・フェリーを確認。天候に備え余裕を持ち、海の体験の実施条件を確認。",
+      "accom": "未確認",
+      "route": "",
+      "best": "4〜6月・10月（台風を避けて）",
+      "verdict": "既存の無料ガイドで見どころや交通情報を確認し、日程・予算・安全情報は予約前に確かめてください。"
+    }
+  },
+  {
+    "id": "hokkaido",
+    "img": "assets/img/route/p22.jpg",
+    "guideId": "hokkaido",
+    "vibes": [
+      "adventure",
+      "chill"
+    ],
+    "beginner": null,
+    "budget": null,
+    "days": [
+      5,
+      8
+    ],
+    "seasons": [
+      "winter",
+      "summer"
+    ],
+    "editorial": true,
+    "en": {
+      "name": "Hokkaido",
+      "country": "Japan",
+      "blurb": "Hokkaido — all about wide-open land and big nature! Top-quality powder snow in winter, and cool weather and beautiful flower fields in summer.",
+      "daily": "Not yet verified — compare actual costs for your dates.",
+      "transport": "Compare rail and a rental car for the existing Sapporo, Furano, Biei and Niseko plans; check winter driving requirements.",
+      "accom": "Not yet verified",
+      "route": "",
+      "best": "Feb for snow, Jun–Aug for hiking",
+      "verdict": "Explore the existing free guide for recommendations and transport information. Check dates, costs and current safety advice before booking."
+    },
+    "ja": {
+      "name": "北海道",
+      "country": "日本",
+      "blurb": "広大な大地と大自然が魅力の北海道！冬は極上のパウダースノー、夏は涼しい気候と美しい花畑を楽しめます。",
+      "daily": "未確認：希望日程の実際の料金を比較してください。",
+      "transport": "札幌・富良野・美瑛・ニセコの既存の計画に合わせて鉄道とレンタカーを比較。冬の運転条件を確認。",
+      "accom": "未確認",
+      "route": "",
+      "best": "2月は雪、6〜8月は登山",
+      "verdict": "既存の無料ガイドで見どころや交通情報を確認し、日程・予算・安全情報は予約前に確かめてください。"
+    }
+  },
+  {
+    "id": "balkans",
+    "img": null,
+    "guideId": "balkans",
+    "vibes": [
+      "adventure",
+      "culture"
+    ],
+    "beginner": 1,
+    "budget": null,
+    "days": [
+      12,
+      16
+    ],
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "editorial": true,
+    "en": {
+      "name": "Balkans overland",
+      "country": "Croatia · Serbia · Bulgaria",
+      "blurb": "Three countries by bus and train, at a fraction of Western European prices. The least touristed route on this list and the one that changes how people think about Europe.",
+      "daily": "Not yet verified — compare actual costs for your dates.",
+      "transport": "Compare each international bus leg and confirm border and entry rules for your passport. Leave time between separately booked tickets.",
+      "accom": "Not yet verified",
+      "route": "Croatia → Serbia → Bulgaria",
+      "best": "May–Jun, Sep",
+      "verdict": "Explore the existing free guide for recommendations and transport information. Check dates, costs and current safety advice before booking."
+    },
+    "ja": {
+      "name": "バルカン陸路",
+      "country": "クロアチア・セルビア・ブルガリア",
+      "blurb": "バスと鉄道で3か国を、西欧の何分の一かの費用で。このリストで最も観光地化されておらず、ヨーロッパの見方が変わるルートです。",
+      "daily": "未確認：希望日程の実際の料金を比較してください。",
+      "transport": "国境を越えるバスを区間ごとに比較し、自分の国籍に適用される入国条件を確認。別々に買った乗車券の間には余裕を。",
+      "accom": "未確認",
+      "route": "Croatia → Serbia → Bulgaria",
+      "best": "5〜6月、9月",
+      "verdict": "既存の無料ガイドで見どころや交通情報を確認し、日程・予算・安全情報は予約前に確かめてください。"
+    }
+  },
+  {
+    "id": "riviera",
+    "img": null,
+    "guideId": "riviera",
+    "vibes": [
+      "chill",
+      "culture"
+    ],
+    "beginner": 3,
+    "budget": null,
+    "days": [
+      4,
+      6
+    ],
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "editorial": true,
+    "en": {
+      "name": "French Riviera by train",
+      "country": "France · Monaco",
+      "blurb": "Three towns on one coastal train line, each fifteen minutes from the next — a really easy stretch to get around!",
+      "daily": "Not yet verified — compare actual costs for your dates.",
+      "transport": "Compare train fares for the existing Nice, Monaco and Cannes route. Check the last return train if staying in one base.",
+      "accom": "Not yet verified",
+      "route": "Nice → Monaco → Cannes",
+      "best": "May–Jun, Sep",
+      "verdict": "Explore the existing free guide for recommendations and transport information. Check dates, costs and current safety advice before booking."
+    },
+    "ja": {
+      "name": "鉄道でめぐる南仏",
+      "country": "フランス・モナコ",
+      "blurb": "海沿いの1本の路線に3つの町、それぞれ15分間隔で移動がとても簡単な区間です！",
+      "daily": "未確認：希望日程の実際の料金を比較してください。",
+      "transport": "ニース・モナコ・カンヌの鉄道運賃を比較。一か所を拠点にする場合は帰りの最終列車を確認。",
+      "accom": "未確認",
+      "route": "Nice → Monaco → Cannes",
+      "best": "5〜6月、9月",
+      "verdict": "既存の無料ガイドで見どころや交通情報を確認し、日程・予算・安全情報は予約前に確かめてください。"
+    }
+  },
+  {
+    "id": "jp-backpack",
+    "img": "assets/img/route/p14.jpg",
+    "guideId": "jp-backpack",
+    "vibes": [
+      "adventure",
+      "culture"
+    ],
+    "beginner": null,
+    "budget": null,
+    "days": [
+      9,
+      9
+    ],
+    "seasons": [],
+    "editorial": true,
+    "en": {
+      "name": "The route I actually did",
+      "country": "Japan",
+      "blurb": "The route I really travelled in March 2023. A ferry from Nagoya up to Hokkaido and horse riding in Sapporo, then a ferry back down to Sendai, south through Tokyo, Yokohama and Atami, and a night bus home to Kyoto.",
+      "daily": "Not yet verified — compare actual costs for your dates.",
+      "transport": "This is the existing 2023 route, not a current timetable. Recheck each ferry, rail and night-bus leg, particularly overnight cabin arrangements and connections.",
+      "accom": "Not yet verified",
+      "route": "Kyoto → Nagoya → ferry to Hokkaido (Sapporo) → ferry to Sendai → Utsunomiya → Tokyo & Disney → Yokohama → Shonan → Atami → night bus to Kyoto",
+      "best": "Not yet verified",
+      "verdict": "Explore the existing free guide for recommendations and transport information. Check dates, costs and current safety advice before booking."
+    },
+    "ja": {
+      "name": "私が実際に回ったルート",
+      "country": "日本",
+      "blurb": "2023年3月に実際に回ったルートです。名古屋からフェリーで北海道へ渡り、札幌で乗馬。帰りもフェリーで仙台へ、そこから東京・横浜・熱海と南下して、最後は夜行バスで京都に戻りました。",
+      "daily": "未確認：希望日程の実際の料金を比較してください。",
+      "transport": "既存の2023年の旅程であり現在の時刻表ではありません。フェリー・鉄道・夜行バスを再確認し、船室と乗継に注意。",
+      "accom": "未確認",
+      "route": "京都 → 名古屋 → フェリーで北海道（札幌） → フェリーで仙台 → 宇都宮 → 東京・ディズニー → 横浜 → 湘南 → 熱海 → 夜行バスで京都",
+      "best": "未確認",
+      "verdict": "既存の無料ガイドで見どころや交通情報を確認し、日程・予算・安全情報は予約前に確かめてください。"
+    }
+  },
+  {
+    "id": "albisola",
+    "img": "assets/img/shots/albisola-2.jpg",
+    "guideId": "albisola",
+    "vibes": [
+      "chill",
+      "social"
+    ],
+    "beginner": null,
+    "budget": null,
+    "days": null,
+    "seasons": [],
+    "editorial": true,
+    "en": {
+      "name": "Albisola",
+      "country": "Italy",
+      "blurb": "A Worldpackers stay: I volunteered at a dog hotel near Albisola, on the Ligurian coast, looking after the dogs in exchange for a place to stay and meals.",
+      "daily": "Not yet verified — compare actual costs for your dates.",
+      "transport": "Check rail access to Albisola and arrange the final transfer with the existing host. Work exchange terms, dates and legal permission must be confirmed directly; do not assume a free stay.",
+      "accom": "Not yet verified",
+      "route": "",
+      "best": "Not yet verified",
+      "verdict": "Explore the existing free guide for recommendations and transport information. Check dates, costs and current safety advice before booking."
+    },
+    "ja": {
+      "name": "アルビソーラ",
+      "country": "イタリア",
+      "blurb": "Worldpackersで、リグーリア海岸のアルビソーラ近くにあるドッグホテルのボランティアをしました。犬たちのお世話をして、かわりに泊まる場所とご飯をもらう暮らしです。",
+      "daily": "未確認：希望日程の実際の料金を比較してください。",
+      "transport": "アルビソーラへの鉄道とホストへの最終移動を確認。ワークエクスチェンジの条件・日程・法的要件は直接確認し、無料宿泊を前提にしない。",
+      "accom": "未確認",
+      "route": "",
+      "best": "未確認",
+      "verdict": "既存の無料ガイドで見どころや交通情報を確認し、日程・予算・安全情報は予約前に確かめてください。"
+    }
+  },
+  {
+    "id": "chicago",
+    "img": "assets/img/shots/chicago-4.jpg",
+    "guideId": "chicago",
+    "vibes": [
+      "culture",
+      "chill"
+    ],
+    "beginner": null,
+    "budget": null,
+    "days": null,
+    "seasons": [],
+    "editorial": true,
+    "en": {
+      "name": "Chicago",
+      "country": "USA",
+      "blurb": "The architecture river cruise, deep-dish pizza, and a lakefront path that makes walking the city easy!",
+      "daily": "Not yet verified — compare actual costs for your dates.",
+      "transport": "Use the CTA rail and bus network to plan transport between the existing recommendations; check the river cruise schedule separately.",
+      "accom": "Not yet verified",
+      "route": "",
+      "best": "Not yet verified",
+      "verdict": "Explore the existing free guide for recommendations and transport information. Check dates, costs and current safety advice before booking."
+    },
+    "ja": {
+      "name": "シカゴ",
+      "country": "アメリカ",
+      "blurb": "建築を見るリバークルーズ、ディープディッシュピザ、湖沿いを歩ける遊歩道が楽しめます！",
+      "daily": "未確認：希望日程の実際の料金を比較してください。",
+      "transport": "既存のおすすめを巡る交通はCTAの鉄道・バスで計画し、リバークルーズの運航時間は別途確認。",
+      "accom": "未確認",
+      "route": "",
+      "best": "未確認",
+      "verdict": "既存の無料ガイドで見どころや交通情報を確認し、日程・予算・安全情報は予約前に確かめてください。"
+    }
+  },
+  {
+    "id": "siargao",
+    "img": "assets/img/shots/siargao-p1.jpg",
+    "guideId": "siargao",
+    "vibes": [
+      "adventure",
+      "chill"
+    ],
+    "beginner": null,
+    "budget": null,
+    "days": null,
+    "seasons": [],
+    "editorial": true,
+    "en": {
+      "name": "Siargao",
+      "country": "Philippines",
+      "blurb": "A surf island in the Philippines. Waves at Cloud 9, rock pools and lagoons for swimming.",
+      "daily": "Not yet verified — compare actual costs for your dates.",
+      "transport": "Compare domestic flights to Siargao and arrange a reliable airport transfer. Check surf and swimming conditions and avoid riding without the required licence and insurance.",
+      "accom": "Not yet verified",
+      "route": "",
+      "best": "Not yet verified",
+      "verdict": "Explore the existing free guide for recommendations and transport information. Check dates, costs and current safety advice before booking."
+    },
+    "ja": {
+      "name": "シアルガオ島",
+      "country": "フィリピン",
+      "blurb": "フィリピンのサーフィンの島。クラウド9の波、泳げる岩のプールやラグーン。",
+      "daily": "未確認：希望日程の実際の料金を比較してください。",
+      "transport": "シアルガオへの国内線を比較し、信頼できる空港移動を手配。波・遊泳状況を確認し、必要な免許・保険なしでバイクを運転しない。",
+      "accom": "未確認",
+      "route": "",
+      "best": "未確認",
+      "verdict": "既存の無料ガイドで見どころや交通情報を確認し、日程・予算・安全情報は予約前に確かめてください。"
+    }
+  },
+  {
+    "id": "hanoi",
+    "img": "assets/img/shots/hanoi-a07.jpg",
+    "guideId": "vietnam-north",
+    "vibes": [
+      "culture",
+      "social"
+    ],
+    "beginner": null,
+    "budget": null,
+    "days": null,
+    "seasons": [],
+    "editorial": true,
+    "en": {
+      "name": "Hanoi",
+      "country": "Vietnam",
+      "blurb": "Street food and egg coffee. The starting point for the Ha Giang Loop, Sapa and Ninh Binh!",
+      "daily": "Not yet verified — compare actual costs for your dates.",
+      "transport": "Use Hanoi as the existing route hub. Check each bus or train leg independently; confirm the Ha Giang operator, protective gear, licence requirements and insurance.",
+      "accom": "Not yet verified",
+      "route": "",
+      "best": "Not yet verified",
+      "verdict": "Explore the existing free guide for recommendations and transport information. Check dates, costs and current safety advice before booking."
+    },
+    "ja": {
+      "name": "ハノイ",
+      "country": "ベトナム",
+      "blurb": "屋台の食べ物、エッグコーヒー。ハザンループ、サパ、ニンビンへの出発点です！",
+      "daily": "未確認：希望日程の実際の料金を比較してください。",
+      "transport": "既存ルートの拠点はハノイ。バス・鉄道を区間ごとに確認し、ハザンでは運行会社・防具・免許要件・保険を確認。",
+      "accom": "未確認",
+      "route": "",
+      "best": "未確認",
+      "verdict": "既存の無料ガイドで見どころや交通情報を確認し、日程・予算・安全情報は予約前に確かめてください。"
+    }
+  },
+  {
+    "id": "east-java",
+    "img": "assets/img/shots/east-java-6.jpg",
+    "guideId": "east-java",
+    "vibes": [
+      "adventure"
+    ],
+    "beginner": null,
+    "budget": null,
+    "days": null,
+    "seasons": [],
+    "editorial": true,
+    "en": {
+      "name": "East Java",
+      "country": "Indonesia",
+      "blurb": "Sunrise over Mount Bromo and the blue flames of Ijen crater — the most incredible views you can see!",
+      "daily": "Not yet verified — compare actual costs for your dates.",
+      "transport": "Check access to the existing Bromo and Ijen trips from Malang and confirm park openings, weather, tour operator and volcanic alerts before departure. Do not assume blue fire is visible.",
+      "accom": "Not yet verified",
+      "route": "",
+      "best": "Not yet verified",
+      "verdict": "Explore the existing free guide for recommendations and transport information. Check dates, costs and current safety advice before booking."
+    },
+    "ja": {
+      "name": "東ジャワ",
+      "country": "インドネシア",
+      "blurb": "ブロモ山の日の出と、イジェン火山の青い炎、最高の絶景を見ることができます！",
+      "daily": "未確認：希望日程の実際の料金を比較してください。",
+      "transport": "既存のマランからブロモ山・イジェンへの移動を確認。出発前に公園の開放状況・天候・ツアー会社・火山情報を確認し、青い炎が見られるとは限らない。",
+      "accom": "未確認",
+      "route": "",
+      "best": "未確認",
+      "verdict": "既存の無料ガイドで見どころや交通情報を確認し、日程・予算・安全情報は予約前に確かめてください。"
+    }
+  },
+  {
+    "id": "lombok",
+    "img": "assets/img/shots/lombok-a08.jpg",
+    "guideId": "bali-islands",
+    "vibes": [
+      "adventure",
+      "chill",
+      "social"
+    ],
+    "beginner": null,
+    "budget": null,
+    "days": null,
+    "seasons": [],
+    "editorial": true,
+    "en": {
+      "name": "Lombok",
+      "country": "Indonesia",
+      "blurb": "Long empty beaches in the south, surf at Kuta Lombok and Mount Rinjani. The Gili islands, a short boat ride away, are the best place to party!",
+      "daily": "Not yet verified — compare actual costs for your dates.",
+      "transport": "Check the boat departure port and each island connection before booking rooms. Consider a licensed driver rather than assuming a scooter is required.",
+      "accom": "Not yet verified",
+      "route": "",
+      "best": "Not yet verified",
+      "verdict": "Explore the existing free guide for recommendations and transport information. Check dates, costs and current safety advice before booking."
+    },
+    "ja": {
+      "name": "ロンボク島",
+      "country": "インドネシア",
+      "blurb": "南部の人の少ない長いビーチ、クタ・ロンボクのサーフィン、リンジャニ山。船ですぐのギリ諸島はパーティに最高の場所です！",
+      "daily": "未確認：希望日程の実際の料金を比較してください。",
+      "transport": "宿を予約する前に船の出発港と島間の乗継を確認。バイク必須とは考えず、正規のドライバーも検討。",
+      "accom": "未確認",
+      "route": "",
+      "best": "未確認",
+      "verdict": "既存の無料ガイドで見どころや交通情報を確認し、日程・予算・安全情報は予約前に確かめてください。"
+    }
+  }
+];
+const FINDER_DESTINATIONS = DESTINATIONS.concat(ADDITIONAL_FINDER_DESTINATIONS);
+
 const QUESTIONS = [
   {
     key: 'vibe',
@@ -656,30 +1559,33 @@ function renderQuestion() {
 
 function score(dest) {
   const a = quiz.answers;
-  let s = 0;
+  let s = dest.vibes.includes(a.vibe) ? 4 : 0;
+  // Unknown fields contribute neutral evidence, never a confirmed match.
+  if (dest.beginner == null) s += 2;
+  else if (a.level === 'first') s += dest.beginner * 2;
+  else if (a.level === 'some') s += 2;
+  else s += (4 - dest.beginner) * 1.5;
 
-  if (dest.vibes.indexOf(a.vibe) > -1) s += 4;
-
-  if (a.level === 'first')       s += dest.beginner * 2;
-  else if (a.level === 'some')   s += 2;
-  else                           s += (4 - dest.beginner) * 1.5;
-
-  const gap = Math.abs(BUDGET_ORDER.indexOf(dest.budget) - BUDGET_ORDER.indexOf(a.budget));
-  s += gap === 0 ? 3 : gap === 1 ? 1 : -1;
-
+  if (dest.budget == null) s += 1;
+  else {
+    const gap = BUDGET_ORDER.indexOf(dest.budget) - BUDGET_ORDER.indexOf(a.budget);
+    s += gap <= 0 ? 3 : gap === 1 ? -1 : -4;
+  }
   const want = LENGTH_RANGE[a.length];
-  if (want && dest.days[0] <= want[1] && dest.days[1] >= want[0]) s += 3;
-
-  if (dest.seasons.indexOf(a.season) > -1) s += 3;
-
-  return s;
+  if (!dest.days) s += 1;
+  else if (want && dest.days[0] <= want[1] && dest.days[1] >= want[0]) s += 3;
+  else if (dest.days[1] < 3) s -= 1; // short add-ons, not full trips
+  if (!dest.seasons.length) s += 1;
+  else if (dest.seasons.includes(a.season)) s += 3;
+  // Prefer a relevant candidate with supported facts when scores tie.
+  return s + (dest.budget != null ? .02 : 0) + (dest.days ? .01 : 0);
 }
 
 function finish() {
   cancelQuizAdvance();
   if (quiz.finished) return;
   /* drafts (check: true) still have "[Add …]" placeholders — keep them out of results */
-  quiz.results = DESTINATIONS
+  quiz.results = FINDER_DESTINATIONS
     .filter(function (d) { return !d.check; })
     .map(function (d) { return { d: d, s: score(d) }; })
     .sort(function (x, y) { return y.s - x.s; });
@@ -709,7 +1615,8 @@ const GUIDE_FOR = {
   'hanoi': 'vietnam-north', 'east-java': 'east-java', 'lombok': 'bali-islands'
 };
 function guideHref(d) {
-  return GUIDE_FOR[d.id] ? 'place.html?id=' + GUIDE_FOR[d.id] : '';
+  const id = d.guideId || GUIDE_FOR[d.id];
+  return id ? 'guide-' + id + '.html' : '';
 }
 
 function showResult() {
@@ -730,26 +1637,37 @@ function showResult() {
         accom: 'Accommodation', also: 'Also worth considering', cta: 'Ask Shiyou about this trip', again: 'Start over' };
   const gTop = guideHref(top);
 
+  function runner(r) {
+    const g = guideHref(r.d);
+    const country = r.d[L].country;
+    const budget = r.d.editorial ? (L === 'ja' ? '予算要確認' : 'Budget to check') : r.d[L].daily;
+    const sideTrip = r.d.days && r.d.days[1] < 3 ? (L === 'ja' ? ' · 旅の途中に' : ' · Side trip') : '';
+    const inner = '<strong>' + escapeHtml(r.d[L].name) + '</strong>' +
+      '<span>' + escapeHtml(country + ' · ' + budget + sideTrip) + '</span>' +
+      (g ? '<span class="runner__go">' + t.more + ' →</span>' : '');
+    return g ? '<a class="runner runner--link" href="' + g + '" data-umami-event="guide-click" data-umami-event-id="' + (r.d.guideId || GUIDE_FOR[r.d.id]) + '" data-umami-event-from="finder-runner">' + inner + '</a>' : '<div class="runner">' + inner + '</div>';
+  }
+
   els.result.innerHTML =
     '<span class="label">' + t.head + '</span>' +
-    '<div class="result__hero">' +
-      '<div class="result__photo"><img src="' + top.img + '" alt=""></div>' +
+    '<div class="result__hero"' + (top.img ? '' : ' style="grid-template-columns:minmax(0,1fr)"') + '>' +
+      (top.img ? '<div class="result__photo"><img src="' + top.img + '" alt=""></div>' : '') +
       '<div>' +
         '<h3 class="display display--l">' + c.name + '</h3>' +
         '<span class="card__country">' + c.country + '</span>' +
         '<p style="margin-top:.9rem">' + c.blurb + '</p>' +
         '<div class="result__facts">' +
-          fact(t.days,  c.route ? top.days[0] + '–' + top.days[1] : '') +
-          fact(t.daily, c.daily) +
+          fact(t.days, top.days ? (top.days[0] === top.days[1] ? String(top.days[0]) : top.days[0] + '–' + top.days[1]) + (L === 'ja' ? '日' : ' days') + (top.days[1] < 3 ? (L === 'ja' ? '（旅の途中に）' : ' (side trip)') : '') : (L === 'ja' ? '未確認' : 'Not yet verified')) +
+          fact(t.daily, c.daily + (top.editorial ? '' : (L === 'ja' ? '（既存の概算）' : ' (existing estimate)'))) +
           fact(t.trans, c.transport) +
           fact(t.best,  c.best) +
           fact(t.accom, c.accom) +
         '</div>' +
         '<div class="result__notes">' +
-          '<span class="label">' + t.notes + '</span>' +
+          '<span class="label">' + (top.editorial ? (L === 'ja' ? '旅行計画の参考情報' : 'Planning information') : t.notes) + '</span>' +
           '<p style="font-family:var(--font-display);font-size:1.15rem;line-height:1.45;font-variation-settings:var(--wonk-on)">' +
-            '“' + c.verdict + '”</p>' +
-          '<p class="result__disclaimer">' + t.disclaimer + '</p>' +
+            (top.editorial ? c.verdict : '“' + c.verdict + '”') + '</p>' +
+          '<p class="result__disclaimer">' + (top.editorial ? (L === 'ja' ? '既存掲載地から旅の好みに基づき選定しています。未確認項目は一致を保証しません。' : 'Matched by travel preferences using existing site information. Unverified fields are not confirmed matches.') : t.disclaimer) + '</p>' +
         '</div>' +
         '<div class="result__official">' +
           '<span class="label">' + t.official + '</span>' +
@@ -758,23 +1676,19 @@ function showResult() {
           }).join('') + '</ul>' +
         '</div>' +
         '<div class="result__ctas">' +
-          (gTop ? '<a class="btn btn--primary" href="' + gTop + '" data-umami-event="guide-click" data-umami-event-id="' + GUIDE_FOR[top.id] + '" data-umami-event-from="finder-top">' + t.guide + '</a>' : '') +
+          (gTop ? '<a class="btn btn--primary" href="' + gTop + '" data-umami-event="guide-click" data-umami-event-id="' + (top.guideId || GUIDE_FOR[top.id]) + '" data-umami-event-from="finder-top">' + t.guide + '</a>' : '') +
           '<a class="btn btn--ghost" href="#contact">' + t.cta + '</a>' +
         '</div>' +
       '</div>' +
     '</div>' +
     '<span class="label">' + t.also + '</span>' +
-    '<div class="runners">' +
-      quiz.results.slice(1, 5).map(function (r) {
-        const g = guideHref(r.d);
-        const inner = '<strong>' + r.d[L].name + '</strong>' +
-               '<span>' + r.d[L].country + ' · ' + r.d[L].daily + '</span>' +
-               (g ? '<span class="runner__go">' + t.more + ' →</span>' : '');
-        return g
-          ? '<a class="runner runner--link" href="' + g + '" data-umami-event="guide-click" data-umami-event-id="' + GUIDE_FOR[r.d.id] + '" data-umami-event-from="finder-runner">' + inner + '</a>'
-          : '<div class="runner">' + inner + '</div>';
-      }).join('') +
-    '</div>' +
+    '<div class="runners">' + quiz.results.slice(1, 5).map(runner).join('') + '</div>' +
+    '<details class="more" style="margin-top:1.25rem"><summary>' +
+      (L === 'ja' ? 'ほかの候補もすべて見る（' : 'See all remaining options (') +
+      Math.max(0, quiz.results.length - 5) + (L === 'ja' ? '件）' : ')') +
+      '</summary><p class="result__disclaimer">' +
+      (L === 'ja' ? '診断順位の順に表示しています。1〜2日の行き先は旅の途中に組み合わせる候補です。予算・時期・滞在日数が未確認の場合があります。' : 'Shown in match order. One- or two-day destinations are side-trip ideas. Some budgets, seasons and durations are not yet verified.') +
+      '</p><div class="runners">' + quiz.results.slice(5).map(runner).join('') + '</div></details>' +
     '<div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border)">' +
       '<button type="button" class="btn btn--ghost btn--sm" id="finder-restart">' + t.again + '</button>' +
     '</div>';
