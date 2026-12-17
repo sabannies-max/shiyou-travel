@@ -549,7 +549,12 @@ function initNav() {
    3. DESTINATION FINDER
    -------------------------------------------------------------------------- */
 
-const quiz = { step: 0, answers: {}, finished: false, results: [] };
+const quiz = { step: 0, answers: {}, finished: false, results: [], advanceTimer: null };
+
+function cancelQuizAdvance() {
+  if (quiz.advanceTimer !== null) window.clearTimeout(quiz.advanceTimer);
+  quiz.advanceTimer = null;
+}
 
 const els = {};
 
@@ -566,10 +571,14 @@ function initFinder() {
   if (!els.question) return;
 
   els.back.addEventListener('click', function () {
+    cancelQuizAdvance();
+    if (quiz.finished) return;
     if (quiz.step > 0) { quiz.step--; renderQuestion(); }
   });
 
   els.next.addEventListener('click', function () {
+    cancelQuizAdvance();
+    if (quiz.finished) return;
     const key = QUESTIONS[quiz.step].key;
     if (!quiz.answers[key]) return;
     if (quiz.step < QUESTIONS.length - 1) { quiz.step++; renderQuestion(); }
@@ -578,7 +587,8 @@ function initFinder() {
 
   els.options.addEventListener('click', function (e) {
     const btn = e.target.closest('.option');
-    if (!btn) return;
+    if (!btn || quiz.finished) return;
+    cancelQuizAdvance();
     if (quiz.step === 0 && !quiz.answers[QUESTIONS[0].key] && window.umami) window.umami.track('finder-start');
     if (!quiz.answers[QUESTIONS[quiz.step].key] && window.umami) window.umami.track('finder-step', { step: quiz.step + 1 });
     quiz.answers[QUESTIONS[quiz.step].key] = btn.dataset.value;
@@ -587,8 +597,10 @@ function initFinder() {
     });
     els.next.disabled = false;
     // Auto-advance after a beat so the selection is visible
-    window.setTimeout(function () {
-      if (quiz.answers[QUESTIONS[quiz.step].key] !== btn.dataset.value) return;
+    const selectedStep = quiz.step;
+    quiz.advanceTimer = window.setTimeout(function () {
+      quiz.advanceTimer = null;
+      if (quiz.finished || quiz.step !== selectedStep || quiz.answers[QUESTIONS[selectedStep].key] !== btn.dataset.value) return;
       if (quiz.step < QUESTIONS.length - 1) { quiz.step++; renderQuestion(); }
       else { finish(); }
     }, 340);
@@ -597,6 +609,7 @@ function initFinder() {
   const restart = document.querySelector('#finder-restart');
   if (restart) {
     restart.addEventListener('click', function () {
+      cancelQuizAdvance();
       quiz.step = 0; quiz.answers = {}; quiz.finished = false;
       els.result.classList.remove('is-visible');
       els.form.style.display = '';
@@ -663,6 +676,8 @@ function score(dest) {
 }
 
 function finish() {
+  cancelQuizAdvance();
+  if (quiz.finished) return;
   /* drafts (check: true) still have "[Add …]" placeholders — keep them out of results */
   quiz.results = DESTINATIONS
     .filter(function (d) { return !d.check; })
@@ -769,7 +784,8 @@ function showResult() {
   els.count.textContent = QUESTIONS.length + ' / ' + QUESTIONS.length;
 
   els.result.querySelector('#finder-restart').addEventListener('click', function () {
-    quiz.step = 0; quiz.answers = {}; quiz.finished = false;
+    cancelQuizAdvance();
+      quiz.step = 0; quiz.answers = {}; quiz.finished = false;
     els.result.classList.remove('is-visible');
     els.form.style.display = '';
     renderQuestion();
