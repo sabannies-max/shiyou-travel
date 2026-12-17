@@ -71,14 +71,14 @@ const DESTINATIONS = [
     seasons: ['spring', 'summer'],
     en: {
       name: 'Hoi An', country: 'Vietnam',
-      blurb: 'Lantern-lit old town, a beach fifteen minutes away, and the best food-per-yen in Southeast Asia. You can have made-to-order clothes and accessories for less than anywhere in the world.',
+      blurb: 'Lantern-lit old town, a nearby beach, and plenty of good-value food. You can also shop for made-to-order clothes and accessories; compare prices with individual tailors.',
       daily: '¥5,000–8,000', transport: 'Easy', accom: 'Family homestays with pools',
       route: 'Da Nang → Hoi An → Hue', best: 'Feb–May (before the rain)',
       verdict: 'Great for anyone who is tired, too! Rent a bicycle, get clothes made, and even four days of doing nothing is fun.'
     },
     ja: {
       name: 'ホイアン', country: 'ベトナム',
-      blurb: 'ランタンの旧市街、15分でビーチ、東南アジア最高のコスパ飯。世界格安のオーダーメイド洋服と小物が作れちゃいます',
+      blurb: 'ランタンの旧市街、近くのビーチ、コスパのいいごはん。オーダーメイドの洋服や小物も楽しめます。料金はお店ごとに比較してください。',
       daily: '5,000〜8,000円', transport: '簡単', accom: 'プール付き家族経営ホームステイ',
       route: 'ダナン → ホイアン → フエ', best: '2〜5月（雨季の前）',
       verdict: '疲れている人にもオススメ！自転車を借りて、服を仕立てて、4日間何もしなくても楽しめます'
@@ -117,17 +117,17 @@ const DESTINATIONS = [
     seasons: ['summer', 'spring'],
     en: {
       name: 'Koh Tao', country: 'Thailand',
-      blurb: 'The cheapest place in the world to get your diving licence — the island where you suddenly realise you\'ve stayed three weeks!',
+      blurb: 'A place to compare affordable diving certification courses — the island where you suddenly realise you\'ve stayed three weeks!',
       daily: '¥7,000–11,000', transport: 'Moderate — night boat or ferry', accom: 'Dive school dorms',
-      route: 'Bangkok → Chumphon → Koh Tao', best: 'Mar–Sep (best visibility)',
-      verdict: 'The cheapest place in the world to get your diving certification, and an island that competes for the top spot among all the islands I have been to.'
+      route: 'Bangkok → Chumphon → Koh Tao', best: 'Mar–Sep (visibility depends on conditions)',
+      verdict: 'A destination worth comparing for diving certification prices, and an island that competes for the top spot among all the islands I have been to.'
     },
     ja: {
       name: 'タオ島', country: 'タイ',
-      blurb: 'ダイビングのライセンスが世界で一番安い場所。気づいたら3週間いる島です！',
+      blurb: 'ダイビングのライセンス取得費用を比較したい場所。気づいたら3週間いる島です！',
       daily: '7,000〜11,000円', transport: '普通（ナイトボート・フェリー）', accom: 'ダイブスクールのドミトリー',
-      route: 'バンコク → チュムポン → タオ島', best: '3〜9月（透明度が最高）',
-      verdict: 'ダイビング資格を取るのが世界で一番安い場所、私が行った島の中でトップを競う島です'
+      route: 'バンコク → チュムポン → タオ島', best: '3〜9月（透明度は天候・海況によって変動）',
+      verdict: 'ダイビング資格の取得費用を比較したい場所、私が行った島の中でトップを競う島です'
     }
   },
   {
@@ -216,7 +216,7 @@ const DESTINATIONS = [
     },
     ja: {
       name: 'バリ島＆ヌサペニダ', country: 'インドネシア',
-      blurb: 'バリに行ったらクタ以外の場所にも行ってください！クタは一番の観光地なので全てが高く治安もあまり良くありません。予定を立てずに行って、スローボートで目的地に行くのが一番時間を気にせずに行きやすいです！',
+      blurb: 'バリに行ったらクタ以外の場所にも行ってください！クタは観光客の多いエリアです。料金や安全情報は滞在前に確認してください。予定を立てずに行って、スローボートで目的地に行くのが一番時間を気にせずに行きやすいです！',
       daily: '8,000〜14,000円', transport: '普通（ファストボート・バイク必須）', accom: 'ウブドのホームステイ、ペニダのゲストハウス',
       route: 'ウブド → ヌサペニダ → ロンボク', best: '4〜10月（乾季）',
       verdict: 'ペニダの道は本当に悪いので、バイクではなく1日ドライバーを雇うこと。'

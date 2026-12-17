@@ -17,13 +17,13 @@ const EUROPE_ROUTES = [
     en: {
       name: 'Alsace & the Rhine',
       country: 'France',
-      desc: 'Storybook villages an hour apart by train, and the single easiest route in Europe to do alone as a woman. Once you get the hang of it, French public transport is really easy.',
+      desc: 'Storybook villages an hour apart by train, and a route I found approachable for solo travel. Once you get the hang of it, French public transport is really easy.',
       note: 'Base yourself in Strasbourg rather than Colmar — Colmar is an easy day trip by train from there.'
     },
     ja: {
       name: 'アルザスとライン',
       country: 'フランス',
-      desc: '絵本のような村々が電車で1時間ずつの距離。ヨーロッパで女性が一人で回るのに最も簡単なルートです。コツさえ掴めばフランスの交通機関はとても簡単です。',
+      desc: '絵本のような村々が電車で1時間ずつの距離。一人旅でも回りやすいと感じたルートです。コツさえ掴めばフランスの交通機関はとても簡単です。',
       note: 'コルマールよりストラスブールを拠点にするのがおすすめ。コルマールへは電車で日帰りできます。'
     }
   },
@@ -176,13 +176,13 @@ const ASIA_ROUTES = [
     en: {
       name: 'Central Vietnam',
       country: 'Vietnam',
-      desc: 'Lantern-lit old town, a beach fifteen minutes away, and the best food-per-yen in Southeast Asia. You can have made-to-order clothes and accessories for less than anywhere in the world.',
+      desc: 'Lantern-lit old town, a nearby beach, and plenty of good-value food. You can also shop for made-to-order clothes and accessories; compare prices with individual tailors.',
       note: 'Great for anyone who is tired, too! Rent a bicycle, get clothes made, and even four days of doing nothing is fun.'
     },
     ja: {
       name: 'ベトナム中部',
       country: 'ベトナム',
-      desc: 'ランタンの旧市街、15分でビーチ、東南アジア最高のコスパ飯。世界格安のオーダーメイド洋服と小物が作れちゃいます',
+      desc: 'ランタンの旧市街、近くのビーチ、コスパのいいごはん。オーダーメイドの洋服や小物も楽しめます。料金はお店ごとに比較してください。',
       note: '疲れている人にもオススメ！自転車を借りて、服を仕立てて、4日間何もしなくても楽しめます'
     }
   },
@@ -209,18 +209,18 @@ const ASIA_ROUTES = [
     id: 'thai-islands',
     days: '7–12',
     level: 'moderate',
-    season: { en: 'Mar–Sep (best visibility)', ja: '3〜9月（透明度が最高）' },
+    season: { en: 'Mar–Sep (visibility depends on conditions)', ja: '3〜9月（透明度は天候・海況によって変動）' },
     stops: ['Bangkok', 'Chumphon', 'Koh Tao'],
     en: {
       name: 'Bangkok to the islands',
       country: 'Thailand',
-      desc: 'The cheapest place in the world to get your diving licence — the island where you suddenly realise you\'ve stayed three weeks!',
+      desc: 'A place to compare affordable diving certification courses — the island where you suddenly realise you\'ve stayed three weeks!',
       note: 'I really recommend doing the Open Water course — it makes it easy to make friends too!'
     },
     ja: {
       name: 'バンコクから島へ',
       country: 'タイ',
-      desc: 'ダイビングのライセンスが世界で一番安い場所。気づいたら3週間いる島です！',
+      desc: 'ダイビングのライセンス取得費用を比較したい場所。気づいたら3週間いる島です！',
       note: 'オープンウォーターを取るのがとてもお勧め、友達も作りやすいです！'
     }
   },
@@ -239,7 +239,7 @@ const ASIA_ROUTES = [
     ja: {
       name: 'バリと東の島々',
       country: 'インドネシア',
-      desc: 'バリに行ったらクタ以外の場所にも行ってください！クタは一番の観光地なので全てが高く治安もあまり良くありません。予定を立てずに行って、スローボートで目的地に行くのが一番時間を気にせずに行きやすいです！',
+      desc: 'バリに行ったらクタ以外の場所にも行ってください！クタは観光客の多いエリアです。料金や安全情報は滞在前に確認してください。予定を立てずに行って、スローボートで目的地に行くのが一番時間を気にせずに行きやすいです！',
       note: 'ペニダの道は本当に悪いので、バイクではなく1日ドライバーを雇うこと。'
     }
   },

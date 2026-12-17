@@ -47,12 +47,12 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
 
 /* --- Selection ------------------------------------------------------------ */
 
-function visible() {
+function visible(ignoreType = false) {
   const q = state.q.trim().toLowerCase();
   return MAP_PLACES.filter(function (p) {
     if (state.country && p.country !== state.country) return false;
     if (state.city && p.city !== state.city) return false;
-    if (state.type && p.type !== state.type) return false;
+    if (!ignoreType && state.type && p.type !== state.type) return false;
     if (state.list && p.list !== state.list) return false;
     if (!q) return true;
     return (p.name + ' ' + p.cat + ' ' + p.city + ' ' + p.country + ' ' + (COUNTRY_JA[p.country] || '') + ' ' + ((TYPES.find(t => t.k === p.type) || {}).ja || '')).toLowerCase().indexOf(q) > -1;
@@ -454,21 +454,17 @@ function renderGuideLink() {
 function renderTypes() {
   const el = document.querySelector('#mtypes');
   const L = lang();
-  const scope = MAP_PLACES.filter(function (p) {
-    if (state.country && p.country !== state.country) return false;
-    if (state.city && p.city !== state.city) return false;
-    return true;
-  });
+  const scope = visible(true);
   const n = {};
   scope.forEach(function (p) { n[p.type] = (n[p.type] || 0) + 1; });
 
   let html = '<button type="button" class="m-type" data-t="" aria-pressed="' + (state.type === '') +
              '">' + (L === 'ja' ? 'すべて' : 'All') + ' (' + scope.length + ')</button>';
   TYPES.forEach(function (t) {
-    if (!n[t.k]) return;
+    if (!n[t.k] && state.type !== t.k) return;
     html += '<button type="button" class="m-type" data-t="' + t.k + '" aria-pressed="' +
       (state.type === t.k) + '"><span class="m-dot" style="background:' + t.c + '"></span>' +
-      esc(t[L]) + ' (' + n[t.k] + ')</button>';
+      esc(t[L]) + ' (' + (n[t.k] || 0) + ')</button>';
   });
   el.innerHTML = html;
 
@@ -666,8 +662,8 @@ function initMap() {
     const b = e.target.closest('button');
     if (!b) return;
     if (b.dataset.level === 'world') { state.country = ''; state.city = ''; state.type = ''; }
-    else if (b.dataset.city) { state.city = state.city === b.dataset.city ? '' : b.dataset.city; }
-    else if (b.dataset.country) { state.country = b.dataset.country; state.city = ''; }
+    else if (b.dataset.city) { state.city = state.city === b.dataset.city ? '' : b.dataset.city; state.type = ''; }
+    else if (b.dataset.country) { state.country = b.dataset.country; state.city = ''; state.type = ''; }
     state.sel = null;
     refresh(true);
   });
