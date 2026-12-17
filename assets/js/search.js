@@ -1,11 +1,6 @@
-/* Site search — sits under the header on every page.
-   On first use it loads each page into a hidden sandboxed frame (so cards drawn
-   by the page scripts are included), collects the text in both languages and
-   searches that in the browser. Nothing is sent anywhere. */
+/* Site search — uses two pre-generated, same-origin JSON indexes. No page iframes, no tracker scripts, no query transmission. Regenerate with node scripts/build-search-index.cjs after content edits. */
 (function () {
-  var PAGES = ['index.html','shop.html','checklist.html','plan.html','map.html','stays.html','tours.html','notes.html','about.html','safety.html','guides.html','recommend.html'];
-  var BLOCKS = 'h1,h2,h3,h4,p,li,td,summary,dt,dd,figcaption,.stay-card__name';
-  var SKIP = 'header,nav,footer,script,style,.inspire-bar,.skip-link,.sitesearch,svg';
+  var INDEX_FILES = ['assets/search-static.json?v=20261217p5','assets/search-dynamic.json?v=20261217p5'];
   var root = document.documentElement;
   var index = null, loading = null;
 
@@ -37,61 +32,20 @@
   setPlaceholder();
   new MutationObserver(function () { setPlaceholder(); run(); }).observe(root, { attributes: true, attributeFilter: ['data-lang'] });
 
-  /* ---- collect text from one rendered page ---- */
-  function langText(node, l) {
-    var spans = node.querySelectorAll('.' + l);
-    if (!spans.length) return node.querySelector('.en,.ja') ? '' : norm(node.textContent);
-    var out = [];
-    spans.forEach(function (s) { if (!s.parentNode.closest('.' + l)) out.push(norm(s.textContent)); });
-    return norm(out.join(' '));
-  }
-  function collect(doc, page) {
-    var title = norm((doc.title || '').split(/ [—-] /)[0]) || page;
-    var out = [], seen = {}, heading = { en: '', ja: '' };
-    doc.querySelectorAll(BLOCKS).forEach(function (n) {
-      if (n.closest(SKIP) || n.querySelector(BLOCKS)) return;
-      var en = langText(n, 'en'), ja = langText(n, 'ja');
-      if (!en && !ja) return;
-      if (!en) en = ja; if (!ja) ja = en;
-      var isHead = /^H[1-4]$/.test(n.tagName);
-      if (isHead) heading = { en: en, ja: ja };
-      var sec = n.closest('[id]');
-      var key = page + '|' + en + '|' + ja;
-      if (seen[key]) return; seen[key] = 1;
-      out.push({ page: page, title: title, id: sec ? sec.id : '', head: isHead, h: { en: heading.en, ja: heading.ja }, en: en, ja: ja, low: (en + ' ' + ja).toLowerCase() });
-    });
-    return out;
-  }
-  function loadPage(page) {
-    return fetch(page, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (html) {
-      if (!html) return [];
-      html = html.replace(/<script[^>]*(emrldtp|travelpayouts|search\.js|nowprocket)[^>]*>[\s\S]*?<\/script>/gi, '')
-                 .replace(/<img[^>]*>/gi, '').replace(/<link[^>]*>/gi, '');
-      html = html.replace(/<head([^>]*)>/i, '<head$1><base href="' + new URL('.', location.href).href + '">');
-      return new Promise(function (resolve) {
-        var f = document.createElement('iframe');
-        f.setAttribute('sandbox', 'allow-same-origin allow-scripts');
-        f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
-        f.style.cssText = 'position:absolute;left:-9999px;width:1000px;height:600px;border:0;visibility:hidden';
-        var done = false;
-        function finish() {
-          if (done) return; done = true;
-          var res = []; try { res = collect(f.contentDocument, page); } catch (e) {}
-          f.remove(); resolve(res);
-        }
-        f.onload = function () { setTimeout(finish, 700); };
-        setTimeout(finish, 6000);
-        f.srcdoc = html;
-        document.body.appendChild(f);
-      });
-    }).catch(function () { return []; });
+  /* ---- fetch inert search records only; no page execution ---- */
+  function unpack(r) {
+    if (!Array.isArray(r) || r.length !== 8 || !/^[a-z0-9-]+\.html$/.test(r[0])) return null;
+    return {page:r[0],title:r[1],id:r[2],head:!!r[3],h:{en:r[4],ja:r[5]},en:r[6],ja:r[7],low:(r[6]+' '+r[7]).toLowerCase()};
   }
   function build() {
     if (index) return Promise.resolve(index);
     if (loading) return loading;
-    loading = Promise.all(PAGES.map(loadPage)).then(function (all) {
-      index = [].concat.apply([], all); return index;
-    });
+    loading = Promise.all(INDEX_FILES.map(function (path) {
+      return fetch(path).then(function (r) { if (!r.ok) throw new Error('Search index unavailable'); return r.json(); });
+    })).then(function (parts) {
+      index = [].concat.apply([], parts).map(unpack).filter(Boolean);
+      loading = null; return index;
+    }).catch(function (e) { loading = null; throw e; });
     return loading;
   }
 
@@ -143,9 +97,8 @@
         a.appendChild(top); a.appendChild(txt); panel.appendChild(a);
       });
       if (hits.length > 24) panel.appendChild(el('p', 'sitesearch__none', (L === 'ja' ? 'ほかにも ' : 'Plus ') + (hits.length - 24) + (L === 'ja' ? ' 件あります。言葉を足して絞ってください。' : ' more — add a word to narrow it down.')));
-    });
+    }).catch(function () { if (input.value.trim().toLowerCase() === q) panel.textContent = lang() === 'ja' ? '検索データを読み込めませんでした。もう一度お試しください。' : 'Could not load search. Please try again.'; });
   }
-  input.addEventListener('focus', function () { build(); });
   input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 150); });
   clear.addEventListener('click', function () { input.value = ''; run(); input.focus(); });
   document.addEventListener('keydown', function (e) {
