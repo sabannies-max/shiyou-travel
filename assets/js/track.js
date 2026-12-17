@@ -24,6 +24,7 @@
   }
   function page() {
     var p = location.pathname.replace(/^\//,'').replace(/\/$/,'') || 'index.html';
+    if (/^guide-[a-z0-9-]+\.html$/.test(p)) return 'place.html';
     return /^(index|shop|stays|tours|place|plan|recommend|map|notes|about|privacy|checklist|guides|safety|inspire)(\.html)?$/.test(p) ? p.replace(/\.html$/,'') + '.html' : 'other';
   }
   document.addEventListener('click', function(e) {

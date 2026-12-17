@@ -4,7 +4,7 @@
   const root = document.documentElement;
   const L = () => (root.getAttribute('data-lang') === 'ja' ? 'ja' : 'en');
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  const id = new URLSearchParams(location.search).get('id') || '';
+  const id = root.getAttribute('data-guide-id') || new URLSearchParams(location.search).get('id') || '';
 
   /* language buttons (this page has no other script that handles them) */
   function setLang(l) {
@@ -72,7 +72,7 @@
     document.title = name + (l === 'ja' ? '｜無料旅行ガイド・移動・予算 — Shiyou Travel' : ' | Free travel guide, transport & budget — Shiyou Travel');
     const desc = name + (l === 'ja' ? 'の無料旅行ガイド。既存のおすすめ、写真、交通、予算の参考、安全情報を掲載。' : ': free bilingual travel guide with existing recommendations, photos, transport, budget references and safety information.');
     const meta = (key, val, attr) => { let node = document.querySelector('meta[' + attr + '="' + key + '"]'); if (!node) { node = document.createElement('meta'); node.setAttribute(attr,key); document.head.appendChild(node); } node.content = val; };
-    const url = 'https://shiyou-otake.netlify.app/place.html?id=' + encodeURIComponent(id);
+    const url = 'https://shiyou-otake.netlify.app/guide-' + encodeURIComponent(id) + '.html';
     let canonical = document.querySelector('link[rel="canonical"]'); if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); } canonical.href = url;
     meta('description',desc,'name'); meta('og:title',document.title,'property'); meta('og:description',desc,'property'); meta('og:url',url,'property');
     const img = list => '<div class="pgallery">' + list.map(s => '<img src="' + esc(s) + '" alt="" loading="lazy">').join('') + '</div>';
