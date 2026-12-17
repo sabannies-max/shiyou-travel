@@ -3299,3 +3299,44 @@ html:root #pricing .sec-head > h2 {
   line-break: auto;
 }
 html:root[data-lang="ja"] #pricing .sec-head > h2 { line-break: strict; }
+
+/* Home: keep the Notebook and founder stories readable, without hidden copy. */
+html:root #notes .sec-head,
+html:root #about .sec-head {
+  grid-template-columns: 2.5rem minmax(0,1fr);
+  align-items: start;
+  margin-bottom: clamp(1rem,2.6vw,2rem);
+}
+html:root #notes .sec-head h2,
+html:root #about .sec-head h2 {
+  grid-column: 2;
+  min-width: 0;
+  text-align: left;
+  text-wrap: balance;
+}
+html:root #notes .sec-head h2 br,
+html:root #about .sec-head h2 br { display: none; }
+html:root #notes .notes-intro {
+  max-width: 64ch;
+  margin: 0 0 clamp(1.5rem,3vw,2.25rem);
+  text-align: left;
+  line-height: 1.75;
+}
+html:root[data-lang="ja"] #notes .notes-intro { max-width: 36em; line-height: 1.9; line-break: strict; }
+html:root #notes .notes__text-link { text-decoration: underline; text-underline-offset: .2em; font-weight: 600; }
+html:root #about .about__grid {
+  grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr);
+  align-items: start;
+  gap: clamp(1.5rem,4vw,3rem);
+}
+html:root #about .about__body { min-width: 0; }
+html:root #about .about__body > p:not(.signature) { font-size: 1rem; line-height: 1.75; margin: 0 0 1rem; overflow-wrap: break-word; }
+html:root[data-lang="ja"] #about .about__body > p:not(.signature) { line-height: 1.9; line-break: strict; }
+html:root #destinations .card__expanded-copy { display: grid; gap: .45rem; margin: .25rem 0 .65rem; }
+html:root #destinations .card__expanded-copy .card__row { line-height: 1.65; overflow-wrap: break-word; }
+@media (max-width: 760px) {
+  html:root #notes .sec-head, html:root #about .sec-head { grid-template-columns: minmax(0,1fr); gap: .4rem; }
+  html:root #notes .sec-head h2, html:root #about .sec-head h2 { grid-column: 1; }
+  html:root #about .about__grid { grid-template-columns: minmax(0,1fr); }
+  html:root #about .arch { margin-inline: auto; }
+}

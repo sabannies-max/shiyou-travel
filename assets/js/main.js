@@ -5536,13 +5536,11 @@ function renderDestinations() {
   grid.innerHTML = homeFavourites().map(function (d) {
     const c = d[L];
     const guide = guideHref(d);
-    const sp = splitShortHome(c.blurb);
     const T = L === 'ja'
       ? { tip: '私からひとこと', route: 'ルート', best: 'おすすめの時期', accom: '泊まるなら' }
       : { tip: 'My tip', route: 'Route', best: 'Best time', accom: 'Where to stay' };
     const row = function (k, v) { return v ? '<p class="card__row"><b>' + k + '</b> ' + v + '</p>' : ''; };
     const moreHtml =
-      (sp.rest ? '<p class="card__desc">' + sp.rest + '</p>' : '') +
       row(T.tip, c.verdict) + row(T.route, c.route) + row(T.best, c.best) + row(T.accom, c.accom);
     /* data-album lets gallery.js hang a "Photos (n)" button on this card
        when Shiyou actually has photos from there. */
@@ -5565,9 +5563,9 @@ function renderDestinations() {
       '<div class="card__body">' +
         '<span class="card__country">' + c.country + '</span>' +
         '<h3 class="card__title">' + c.name + '</h3>' +
-        '<p class="card__desc">' + sp.head + '</p>' +
+        '<p class="card__desc">' + c.blurb + '</p>' +
         (tags ? '<div class="tags">' + tags + '</div>' : '') +
-        (moreHtml ? '<details class="more"><summary>' + (L === 'ja' ? '詳しく見る' : 'See the details') + '</summary>' + moreHtml + '</details>' : '') +
+        (moreHtml ? '<div class="card__expanded-copy">' + moreHtml + '</div>' : '') +
          (guide ? '<p><a class="btn btn--ghost btn--sm" href="' + guide + '" data-umami-event="guide-click" data-umami-event-id="' + GUIDE_FOR[d.id] + '" data-umami-event-from="favourite">' + (L === 'ja' ? '無料ガイドを見る' : 'Read free guide') + ' →</a></p>' : '') +
       '</div>' +
     '</article>';
