@@ -10,6 +10,7 @@
       if (h === 'trip.com' && p.has('Allianceid') && p.has('SID')) provider = 'trip.com';
       else if (h === 'hostelworld.prf.hn' && /camref:/i.test(u.pathname)) provider = 'hostelworld';
       else if (h === 'getyourguide.com' && p.has('partner_id')) provider = 'getyourguide';
+      else if (h === 'link.amazon' && u.pathname === '/B02OrH9bM') provider = 'amazon'; // verified redirect to the existing tagged Amazon product
       else if (/^amazon\.(co\.jp|com|co\.uk|de|fr|it|es|ca|com\.au)$/.test(h) && p.has('tag')) provider = 'amazon';
       else if (/^(airalo|yesim|saily|aviasales)\.tp\.st$/.test(h)) provider = h.split('.')[0];
       else if (h === 'safetywing.com' && p.has('referenceID')) provider = 'safetywing';
