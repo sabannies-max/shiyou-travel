@@ -10,6 +10,7 @@
     ['shop.html', 'Get ready', '準備する'],
     ['stays.html', 'Stays', '宿'],
     ['discounts.html', 'Discounts', '割引情報'],
+    ['safety.html', 'Safety guide', '安全ガイド'],
     ['notes.html', 'The Notebook', 'ノート']
   ];
   var q = document.createElement('div');

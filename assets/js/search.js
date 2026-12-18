@@ -3,7 +3,7 @@
    by the page scripts are included), collects the text in both languages and
    searches that in the browser. Nothing is sent anywhere. */
 (function () {
-  var PAGES = ['index.html','shop.html','checklist.html','plan.html','map.html','stays.html','tours.html','notes.html','about.html','airlines.html','backpacking.html','discounts.html','recommend.html','inspire.html'];
+  var PAGES = ['index.html','shop.html','checklist.html','plan.html','map.html','stays.html','tours.html','notes.html','about.html','airlines.html','backpacking.html','discounts.html','recommend.html','inspire.html','safety.html'];
   var BLOCKS = 'h1,h2,h3,h4,p,li,td,summary,dt,dd,figcaption,.stay-card__name';
   var SKIP = 'header,nav,footer,script,style,.inspire-bar,.skip-link,.sitesearch,svg';
   var root = document.documentElement;
