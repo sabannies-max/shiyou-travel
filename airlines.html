@@ -44,6 +44,16 @@
 html[data-lang="ja"] .page-airlines #main :is(h1.display,h2.display,.airline-card h3){font-family:"Zen Kaku Gothic New",sans-serif;letter-spacing:.01em;line-height:1.45;font-weight:700}
 @media(max-width:480px){.page-airlines #main .airline-intro h1.display{font-size:2.35rem}.page-airlines #main .airline-card{padding:1.2rem}.page-airlines #main .airline-controls>*{min-width:0;width:100%}}
 
+
+/* Black-and-white polka dots, with opaque reading surfaces. */
+.page-airlines #main .airline-dots{height:38px;opacity:1;background-color:#fff;background-image:radial-gradient(circle,#171717 0 3px,transparent 3.6px),radial-gradient(circle,#171717 0 3px,transparent 3.6px);background-position:0 0,11px 11px;background-size:22px 22px;border-block:1px solid #171717}
+.page-airlines #main .section--apricot{background-color:#fff;background-image:radial-gradient(circle,#202020 0 2.5px,transparent 3px),radial-gradient(circle,#202020 0 2.5px,transparent 3px);background-size:28px 28px;background-position:0 0,14px 14px}
+.page-airlines #main .section--apricot>.container{background:#f4e8df;border:1px solid #c9b8b1;border-radius:24px;padding:clamp(1rem,3vw,2.5rem);width:calc(100% - 2rem);box-sizing:border-box}
+.page-airlines #main .airline-card{border:1px solid #382a2e}
+.page-airlines #main .airline-card__top{position:relative;padding-bottom:.65rem}
+.page-airlines #main .airline-card__top:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:5px;background:radial-gradient(circle,#222 1.5px,transparent 1.9px) repeat-x;background-size:10px 5px;opacity:.75}
+@media(max-width:480px){.page-airlines #main .section--apricot>.container{width:calc(100% - 1rem);border-radius:16px;padding:1rem}.page-airlines #main .airline-dots{height:28px}}
+
 </style></head>
 <body class="page-airlines">
 
