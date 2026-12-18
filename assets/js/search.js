@@ -3,7 +3,7 @@
    by the page scripts are included), collects the text in both languages and
    searches that in the browser. Nothing is sent anywhere. */
 (function () {
-  var PAGES = ['index.html','shop.html','checklist.html','plan.html','map.html','stays.html','tours.html','notes.html','about.html'];
+  var PAGES = ['index.html','shop.html','checklist.html','plan.html','map.html','stays.html','tours.html','notes.html','about.html','airlines.html','backpacking.html','discounts.html','recommend.html','inspire.html'];
   var BLOCKS = 'h1,h2,h3,h4,p,li,td,summary,dt,dd,figcaption,.stay-card__name';
   var SKIP = 'header,nav,footer,script,style,.inspire-bar,.skip-link,.sitesearch,svg';
   var root = document.documentElement;
@@ -30,6 +30,8 @@
   var input = bar.querySelector('input'), panel = bar.querySelector('.sitesearch__panel'), clear = bar.querySelector('.sitesearch__clear');
   function setPlaceholder() {
     input.placeholder = lang() === 'ja' ? 'サイト内を検索（例：eSIM、ホステル、京都）' : 'Search the site (e.g. eSIM, hostel, Kyoto)';
+    input.setAttribute('aria-label',lang()==='ja'?'サイト内を検索':'Search the site');
+    clear.setAttribute('aria-label',lang()==='ja'?'検索語を消去':'Clear search');
   }
   setPlaceholder();
   new MutationObserver(function () { setPlaceholder(); run(); }).observe(root, { attributes: true, attributeFilter: ['data-lang'] });
@@ -43,7 +45,8 @@
     return norm(out.join(' '));
   }
   function collect(doc, page) {
-    var title = norm((doc.title || '').split(/ [—-] /)[0]) || page;
+    var titleNode=doc.querySelector('title');
+    var title={en:norm(((titleNode&&titleNode.dataset.titleEn)||doc.title||'').split(/ [—-] /)[0])||page,ja:norm(((titleNode&&titleNode.dataset.titleJa)||doc.title||'').split(/ [—-] /)[0])||page};
     var out = [], seen = {}, heading = { en: '', ja: '' };
     doc.querySelectorAll(BLOCKS).forEach(function (n) {
       if (n.closest(SKIP) || n.querySelector(BLOCKS)) return;
@@ -134,7 +137,7 @@
         var b = h.b;
         var a = el('a', 'sitesearch__hit');
         a.href = b.page + (b.id ? '#' + b.id : '');
-        var top = el('span', 'sitesearch__where', b.title + (b.h[L] && !b.head ? ' › ' + b.h[L] : ''));
+        var top = el('span', 'sitesearch__where', b.title[L] + (b.h[L] && !b.head ? ' › ' + b.h[L] : ''));
         var txt = el('span', 'sitesearch__text');
         highlight(txt, snippet(b[L], terms), terms);
         a.appendChild(top); a.appendChild(txt); panel.appendChild(a);

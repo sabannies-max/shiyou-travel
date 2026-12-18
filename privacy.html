@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy Policy — Shiyou</title>
+<title data-title-en="Privacy Policy — Shiyou" data-title-ja="プライバシーポリシー — Shiyou">Privacy Policy — Shiyou</title>
 <meta name="description" content="How this site handles your data, cookies, and affiliate links.">
 <link rel="canonical" href="https://shiyou-otake.netlify.app/privacy.html">
 <meta property="og:type" content="website">
@@ -47,11 +47,11 @@
       </svg>
       Shiyou
     </a>
-    <nav class="nav" aria-label="Main">
+    <nav class="nav" aria-label="Main" data-aria-en="Main" data-aria-ja="メインナビゲーション">
       <ul class="nav__list" id="nav-list">
         <li><a class="nav__link" href="about.html"><span class="en">About me</span><span class="ja">私について</span></a></li>
       </ul>
-      <div class="lang" role="group" aria-label="Language">
+      <div class="lang" role="group" aria-label="Language" data-aria-en="Language" data-aria-ja="言語選択">
         <button class="lang__btn" data-lang="en" aria-pressed="true">EN</button>
         <button class="lang__btn" data-lang="ja" aria-pressed="false">日本語</button>
       </div>
@@ -59,7 +59,7 @@
   </div>
 </header>
 <!-- GROUP BAR — four paths, the same on every page; the row under it shows only the current path -->
-<nav class="inspire-bar" aria-label="Sections">
+<nav class="inspire-bar" aria-label="Sections" data-aria-en="Sections" data-aria-ja="サイトメニュー">
   <ul class="inspire-bar__list">
     <li><a class="inspire-bar__btn" href="index.html#finder"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg></span><span><span class="en">Find a place</span><span class="ja">行き先を決める</span></span></a></li>
     <li><a class="inspire-bar__btn" href="shop.html"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></svg></span><span><span class="en">Get ready</span><span class="ja">準備する</span></span></a></li>
@@ -87,7 +87,7 @@
     <p class="ja">このサイトは、訪問のたびに設定がリセットされないよう、言語設定（英語／日本語）をブラウザのローカルストレージに保存します。この情報はお使いの端末内にのみ保存され、外部に送信・共有されることはありません。</p>
 
     <h2><span class="en">Affiliate links</span><span class="ja">アフィリエイトリンクについて</span></h2>
-    <p class="en">The <a href="shop.html">Shop</a>, <a href="stays.html">Stays</a> and <a href="tours.html">Tours</a> pages contain affiliate links, including to the Amazon Associates program and Travelpayouts. If you click through and make a purchase or booking, I may earn a commission at no extra cost to you. Being an affiliate does not affect what I choose to recommend — if something stops being good, it comes off the site.</p>
+    <p class="en">The <a href="shop.html">Shop</a>, <a href="stays.html"><span class="en">Stays</span><span class="ja">宿泊先</span></a> and <a href="tours.html"><span class="en">Tours</span><span class="ja">ツアー</span></a> pages contain affiliate links, including to the Amazon Associates program and Travelpayouts. If you click through and make a purchase or booking, I may earn a commission at no extra cost to you. Being an affiliate does not affect what I choose to recommend — if something stops being good, it comes off the site.</p>
     <p class="ja"><a href="shop.html">ショップ</a>・<a href="stays.html">宿</a>・<a href="tours.html">ツアー</a>のページには、Amazonアソシエイト・プログラムやTravelpayoutsを含むアフィリエイトリンクが含まれています。リンク経由で購入・予約された場合、追加費用なしに私が手数料を受け取ることがあります。アフィリエイトであることが、私が何を勧めるかに影響することはありません。良くないと感じたものは、サイトから外します。</p>
 
     <h2><span class="en">Third-party services</span><span class="ja">第三者サービスについて</span></h2>
@@ -129,8 +129,9 @@
   } catch (e) {}
 })();
 </script>
-<script src="assets/js/short.js" defer></script>
-<script src="assets/js/search.js" defer></script>
+
+<script src="assets/js/search.js?v=20261219" defer></script>
 <script defer src="assets/js/qlinks.js?v=20261104a"></script>
+<script defer src="assets/js/site-language.js?v=20261219"></script>
 </body>
 </html>

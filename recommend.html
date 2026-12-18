@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My picks — Shiyou</title>
+<title data-title-en="My picks — Shiyou" data-title-ja="私のおすすめ — Shiyou">My picks — Shiyou</title>
 <meta name="description" content="Places Shiyou recommends from her own trips — her own photos and comments, grouped by country and city.">
 <link rel="canonical" href="https://shiyou-otake.netlify.app/recommend.html">
 <meta property="og:type" content="website">
@@ -55,12 +55,12 @@
       </span>
     </a>
 
-    <nav class="nav" aria-label="Main">
+    <nav class="nav" aria-label="Main" data-aria-en="Main" data-aria-ja="メインナビゲーション">
       <ul class="nav__list" id="nav-list">
         <li><a class="nav__link" href="about.html"><span class="en">About me</span><span class="ja">私について</span></a></li>
       </ul>
 
-      <div class="lang" role="group" aria-label="Language">
+      <div class="lang" role="group" aria-label="Language" data-aria-en="Language" data-aria-ja="言語選択">
         <button class="lang__btn" data-lang="en" aria-pressed="true">EN</button>
         <button class="lang__btn" data-lang="ja" aria-pressed="false">日本語</button>
       </div>
@@ -72,7 +72,7 @@
   </div>
 </header>
 <!-- GROUP BAR — four paths, the same on every page; the row under it shows only the current path -->
-<nav class="inspire-bar" aria-label="Sections">
+<nav class="inspire-bar" aria-label="Sections" data-aria-en="Sections" data-aria-ja="サイトメニュー">
   <ul class="inspire-bar__list">
     <li><a class="inspire-bar__btn" aria-current="page" href="index.html#finder"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg></span><span><span class="en">Find a place</span><span class="ja">行き先を決める</span></span></a></li>
     <li><a class="inspire-bar__btn" href="shop.html"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></svg></span><span><span class="en">Get ready</span><span class="ja">準備する</span></span></a></li>
@@ -94,7 +94,7 @@
   <div class="container place">
     <h1 class="display display--xl"><span class="en">My picks</span><span class="ja">私のおすすめ</span></h1>
     <p class="aff-note"><span class="en">Some links on this page are referral links: if a booking is made through one, I may earn a commission.</span><span class="ja">このページには紹介リンクが含まれます。紹介リンクから予約が成立すると、私が収益を得る場合があります。</span></p>
-    <div class="rchips" id="rec-countries" role="group" aria-label="Country"></div>
+    <div class="rchips" id="rec-countries" role="group" aria-label="Country" data-aria-en="Country" data-aria-ja="国"></div>
     <div id="rec-body"></div>
   </div>
 </section>
@@ -109,7 +109,7 @@
         <a href="https://www.instagram.com/shiyou_1019/" target="_blank" rel="noopener" aria-label="Instagram">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
         </a>
-        <a href="mailto:sabannies@gmail.com" aria-label="Email">
+        <a href="mailto:sabannies@gmail.com" aria-label="Email" data-aria-en="Email" data-aria-ja="メール">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
         </a>
       </span>
@@ -157,8 +157,9 @@
 </script>
 <script src="assets/js/recs.js?v=20260914e"></script>
 <script src="assets/js/recommend.js?v=20261101a"></script>
-<script src="assets/js/short.js" defer></script>
-<script src="assets/js/search.js" defer></script>
+
+<script src="assets/js/search.js?v=20261219" defer></script>
 <script defer src="assets/js/qlinks.js?v=20261104a"></script>
+<script defer src="assets/js/site-language.js?v=20261219"></script>
 </body>
 </html>
