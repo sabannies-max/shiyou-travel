@@ -36,6 +36,79 @@
 </script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="b1d9bcc6-1948-4eeb-9cbe-c217370577b3" data-domains="shiyou-otake.netlify.app"></script>
 <script defer src="assets/js/track.js?v=20261216c"></script>
+<style id="stay-editorial-search">
+/* Phase 8 — vintage travel stationery; scoped to the search block. */
+.page-stays .stay-search-band {
+  --search-ink: #54283b;
+  --search-cream: #fff3d8;
+  position: relative;
+  padding: clamp(2rem,6vw,5rem) clamp(1rem,4vw,2rem);
+  background-color: #d0c3a0;
+  background-image: repeating-linear-gradient(90deg,#c8b99a 0 27px,#dbe5df 27px 43px);
+  border-block: 1px solid #b2a58b;
+}
+.page-stays .stay-search-band::before {
+  content: ''; position: absolute; inset: 0 0 auto; height: 9px;
+  background: repeating-linear-gradient(90deg,#a74b52 0 13px,#fff3d8 13px 26px);
+}
+.page-stays .stay-search-card {
+  box-sizing: border-box; position: relative;
+  width: min(100%, 46rem); margin-inline: auto;
+  padding: clamp(1.3rem,4vw,3rem);
+  background: var(--search-cream); color: var(--search-ink);
+  border: 1px solid #aa9077;
+  box-shadow: 5px 8px 0 rgba(84,40,59,.12),0 12px 30px rgba(84,40,59,.09);
+}
+.page-stays .stay-search-eyebrow {
+  text-align: center; margin: 0 0 .5rem; font: 500 .76rem/1.5 var(--font-label);
+  letter-spacing: .12em; text-transform: uppercase;
+}
+.page-stays .stay-search-title {
+  margin: 0; text-align: center; font-family: var(--font-display);
+  font-size: clamp(1.85rem,5vw,3.1rem); font-weight: 500; line-height: 1.2;
+}
+.page-stays .stay-search-title em { color: #a03e57; }
+.page-stays .stay-search-intro {
+  text-align: center; margin: .7rem auto 1.6rem; max-width: 42ch; line-height: 1.65; font-size: .95rem;
+}
+.page-stays .stay-search-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.1rem 1.4rem; }
+.page-stays .stay-search-field { display: grid; gap: .3rem; min-width: 0; }
+.page-stays .stay-search-field label { font-size: .85rem; font-weight: 600; }
+.page-stays .stay-search-field :is(input,select) {
+  box-sizing: border-box; min-width: 0; width: 100%; min-height: 48px;
+  padding: .55rem .25rem; color: var(--search-ink); background: transparent;
+  border: 0; border-bottom: 1px solid #8b7165; border-radius: 0;
+  font: inherit; font-size: 16px;
+}
+.page-stays .stay-search-field select { padding-right: .55rem; }
+.page-stays .stay-search-field input::placeholder { color: #795d59; opacity: 1; }
+.page-stays .stay-search-card :is(input,select,button):focus-visible { outline: 2px solid #a03e57; outline-offset: 3px; }
+.page-stays .stay-search-actions {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .7rem 1rem; margin-top: 1.7rem;
+}
+.page-stays .stay-search-submit {
+  background: #a03e57; color: #fff9ea; border: 1px solid #54283b;
+  border-radius: 8px 6px 9px 5px; min-height: 48px; padding: .65rem 1.5rem;
+  font-family: inherit; font-size: 1rem; font-weight: 600; line-height: 1.4; cursor: pointer;
+  box-shadow: 2px 3px 0 #54283b;
+}
+.page-stays .stay-search-clear { background: none; border: 0; min-height: 44px; color: var(--search-ink); font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.page-stays .stay-search-foot { margin: 1.2rem 0 0; text-align: center; font-size: .8rem; line-height: 1.6; }
+.page-stays #stay-count { scroll-margin-top: 8rem; }
+html[data-lang="ja"] .stay-search-title { font-family: "Shippori Mincho B1",serif; line-height: 1.45; }
+@media (max-width: 580px) {
+  .page-stays .stay-search-band { background-image: repeating-linear-gradient(90deg,#c8b99a 0 18px,#dbe5df 18px 29px); }
+  .page-stays .stay-search-grid { grid-template-columns: minmax(0,1fr); gap: .85rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes stay-paper-in { from { opacity: .78; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .page-stays .stay-search-card { animation: stay-paper-in .65s ease-out both; }
+  .page-stays .stay-search-submit { transition: transform .2s ease,box-shadow .2s ease; }
+  @media (hover:hover) and (pointer:fine) {
+    .page-stays .stay-search-submit:hover { transform: translateY(-2px); box-shadow: 2px 5px 0 #54283b; }
+  }
+}
+</style>
 </head>
 <body class="page-stays">
 
@@ -120,12 +193,43 @@
   </div>
 </div>
 
+<section class="stay-search-band" aria-labelledby="stay-search-title">
+  <form id="stay-search" class="stay-search-card" role="search" aria-labelledby="stay-search-title">
+    <p class="stay-search-eyebrow"><span class="en">The little stay finder</span><span class="ja">旅の宿さがし</span></p>
+    <h2 class="stay-search-title" id="stay-search-title"><span class="en">Find your <em>perfect stay.</em></span><span class="ja">あなたにぴったりの<em>宿を。</em></span></h2>
+    <p class="stay-search-intro"><span class="en">A little collection of places to call home, wherever you're going.</span><span class="ja">旅先でほっとできる場所を、私の宿リストから見つけよう。</span></p>
+    <div class="stay-search-grid">
+      <div class="stay-search-field">
+        <label for="stay-search-destination"><span class="en">Where are you going?</span><span class="ja">行き先</span></label>
+        <select id="stay-search-destination" name="destination"><option value="">Anywhere / すべて</option></select>
+      </div>
+      <div class="stay-search-field">
+        <label for="stay-search-kind"><span class="en">Type of stay</span><span class="ja">宿のタイプ</span></label>
+        <select id="stay-search-kind" name="kind"><option value="">Any type / すべて</option></select>
+      </div>
+      <div class="stay-search-field">
+        <label for="stay-search-experience"><span class="en">From my travel diary</span><span class="ja">宿泊経験</span></label>
+        <select id="stay-search-experience" name="experience"><option value="">All stays / すべて</option></select>
+      </div>
+      <div class="stay-search-field">
+        <label for="stay-search-keyword"><span class="en">Search by name or keyword</span><span class="ja">宿名・キーワード</span></label>
+        <input id="stay-search-keyword" name="keyword" type="search" maxlength="100" autocomplete="off" placeholder="e.g. Kyoto, Bali, hostel">
+      </div>
+    </div>
+    <div class="stay-search-actions">
+      <button class="stay-search-submit" type="submit"><span class="en">Find my stay →</span><span class="ja">宿を探す →</span></button>
+      <button class="stay-search-clear" type="reset"><span class="en">Clear filters</span><span class="ja">条件をクリア</span></button>
+    </div>
+    <p class="stay-search-foot"><span class="en">Search my curated collection, not live availability. Check current rates and dates with the booking provider.</span><span class="ja">私の宿リスト内を検索します。空室・最新料金は予約サイトでご確認ください。</span></p>
+  </form>
+</section>
+
 <section class="section section--apricot">
   <div class="container">
 
     <div class="stay-controls">
       <div class="stay-filters" id="stay-filters" role="group" aria-label="Filter stays"></div>
-      <p class="stay-count" id="stay-count" role="status" aria-live="polite"></p>
+      <p class="stay-count" id="stay-count" tabindex="-1" role="status" aria-live="polite"></p>
     </div>
 
     <div class="stay-layout">
@@ -200,7 +304,7 @@
 
 <script src="assets/js/worldmap.js?v=20260914e"></script>
 <script src="assets/js/hostels.js?v=20260914e"></script>
-<script src="assets/js/stays-page.js?v=20261216b"></script>
+<script src="assets/js/stays-page.js?v=20261218a"></script>
 <script src="assets/js/short.js" defer></script>
 <script src="assets/js/search.js" defer></script>
 <script defer src="assets/js/qlinks.js?v=20261104a"></script>
