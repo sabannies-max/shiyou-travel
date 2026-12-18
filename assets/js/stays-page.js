@@ -12,6 +12,24 @@ const SV = { w: 1000, h: 394, k: 1000 / 360 };
 const project = (lat, lon) => ({ x: (lon + 180) * SV.k, y: (84 - lat) * SV.k });
 
 let stayFilter = 'all';
+let staySearch = { destination: '', kind: '', experience: '', keyword: '' };
+const stayPlaceJa = {
+  'Japan':'日本','USA':'アメリカ','Türkiye':'トルコ','Switzerland':'スイス',
+  'Vietnam':'ベトナム','Indonesia':'インドネシア','Thailand':'タイ',
+  'Istanbul':'イスタンブール','Osaka':'大阪','Chicago':'シカゴ','Geneva':'ジュネーブ',
+  'Hakuba':'白馬','Shima':'志摩','Nagano':'長野','Tokyo':'東京','Kyoto':'京都',
+  'Ha Giang City':'ハザン市','Ha Giang':'ハザン','Malang':'マラン',
+  'Khao Sok':'カオソック','Bali':'バリ','Gili & Lombok':'ギリ諸島・ロンボク','Kurokawa':'黒川'
+};
+const stayNormalize = value => String(value || '').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+function matchesSearch(s) {
+  const q = staySearch;
+  if (q.destination && q.destination !== 'country:' + s.country && q.destination !== 'city:' + s.country + '|' + s.city) return false;
+  if (q.kind && s.kind !== q.kind) return false;
+  if (q.experience && s.stayed !== (q.experience === 'stayed')) return false;
+  const hay = stayNormalize([s.name,s.city,s.country,stayPlaceJa[s.city],stayPlaceJa[s.country],STAY_KINDS[s.kind]?.en,STAY_KINDS[s.kind]?.ja].join(' '));
+  return !q.keyword || stayNormalize(q.keyword).split(/\s+/).every(term => hay.includes(term));
+}
 let view = { x: 0, y: 0, w: SV.w, h: SV.h };
 let raf = null;
 let selected = -1;          // index into STAYS of the highlighted stay
@@ -56,7 +74,7 @@ function matchesKey(s, key) {
   return true;
 }
 
-const visible = () => STAYS.filter(s => matchesKey(s, stayFilter));
+const visible = () => STAYS.filter(s => matchesSearch(s) && matchesKey(s, stayFilter));
 
 /* --- Map ----------------------------------------------------------------- */
 
@@ -276,8 +294,8 @@ function renderList() {
 function renderFilters() {
   const L = lang();
   document.getElementById('stay-filters').innerHTML = FILTERS.map(f => {
-    const n = STAYS.filter(s => matchesKey(s, f.key)).length;
-    if (!n) return '';
+    const n = STAYS.filter(s => matchesSearch(s) && matchesKey(s, f.key)).length;
+    if (!n && f.key !== 'all' && f.key !== stayFilter) return '';
     return '<button type="button" class="stay-filter" data-key="' + f.key + '" ' +
            'aria-pressed="' + (f.key === stayFilter) + '">' + f[L] + ' (' + n + ')</button>';
   }).join('');
@@ -295,7 +313,54 @@ function renderLegend() {
                 : 'Pins = stayed properties with recorded coordinates only') + '</span>';
 }
 
-function refresh() { renderFilters(); renderList(); renderLegend(); pinsDirty = true; schedule(); }
+function refresh() {
+  if (selected !== -1 && !visible().includes(STAYS[selected])) selected = -1;
+  renderFilters(); renderList(); renderLegend(); pinsDirty = true; schedule();
+}
+function renderStaySearchOptions() {
+  const form = document.getElementById('stay-search');
+  if (!form) return;
+  const L = lang(), ja = L === 'ja';
+  const display = value => ja ? (stayPlaceJa[value] || value) : value;
+  const dest = form.elements.destination, kind = form.elements.kind, exp = form.elements.experience;
+  const prior = [dest.value,kind.value,exp.value];
+  const option = (value,label) => new Option(label,value);
+  dest.replaceChildren(option('', ja ? 'すべての行き先' : 'Anywhere'));
+  const countries = [...new Set(STAYS.map(s=>s.country).filter(Boolean))].sort();
+  for (const country of countries) {
+    const group = document.createElement('optgroup');
+    group.label = display(country);
+    group.append(option('country:'+country, ja ? display(country)+'（すべて）' : 'All of '+country));
+    [...new Set(STAYS.filter(s=>s.country===country).map(s=>s.city).filter(Boolean))].sort().forEach(city=>{
+      group.append(option('city:'+country+'|'+city,display(city)));
+    });
+    dest.append(group);
+  }
+  kind.replaceChildren(option('', ja ? 'すべてのタイプ' : 'Any type'));
+  Object.keys(STAY_KINDS).filter(k=>STAYS.some(s=>s.kind===k)).forEach(k=>kind.append(option(k,STAY_KINDS[k][L])));
+  exp.replaceChildren(option('', ja ? 'すべての宿' : 'All stays'),option('stayed',ja ? '宿泊済み' : "I've stayed here"),option('want',ja ? '泊まりたい宿' : 'On my wishlist'));
+  [dest,kind,exp].forEach((el,i)=>{el.value=prior[i]; if(el.selectedIndex<0)el.selectedIndex=0;});
+  form.elements.keyword.placeholder = ja ? '例：京都、バリ、ホステル' : 'e.g. Kyoto, Bali, hostel';
+}
+function wireStaySearch() {
+  const form = document.getElementById('stay-search');
+  if (!form) return;
+  function apply(scroll) {
+    staySearch = {destination:form.elements.destination.value,kind:form.elements.kind.value,
+      experience:form.elements.experience.value,keyword:form.elements.keyword.value.trim()};
+    stayFilter = 'all';
+    selected = -1;
+    resetView();
+    refresh();
+    if (scroll) {
+      const results = document.getElementById('stay-count');
+      results.focus({preventScroll:true});
+      results.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    }
+  }
+  form.addEventListener('submit',e=>{e.preventDefault();apply(true);});
+  form.addEventListener('reset',()=>{setTimeout(()=>apply(false),0);});
+}
 
 /* --- Selection ----------------------------------------------------------- */
 
@@ -321,6 +386,7 @@ function setLang(l) {
   try { localStorage.setItem('shiyou-lang', l); } catch (e) {}
   document.querySelectorAll('.lang__btn').forEach(b =>
     b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+  renderStaySearchOptions();
   refresh();
 }
 
@@ -420,6 +486,7 @@ document.addEventListener('DOMContentLoaded', function () {
       drag = null;
     }));
 
+  wireStaySearch();
   setLang(saved);
   document.getElementById('year').textContent = new Date().getFullYear();
 });
