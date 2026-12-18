@@ -37,27 +37,27 @@
 <script defer src="https://cloud.umami.is/script.js" data-website-id="b1d9bcc6-1948-4eeb-9cbe-c217370577b3" data-domains="shiyou-otake.netlify.app"></script>
 <script defer src="assets/js/track.js?v=20261216c"></script>
 <style id="stay-editorial-search">
-/* Phase 8 — vintage travel stationery; scoped to the search block. */
+/* Phase 8 — burgundy travel scrapbook; scoped to stay page. */
 .page-stays .stay-search-band {
-  --search-ink: #54283b;
-  --search-cream: #fff3d8;
+  --search-ink: #4d1a20;
+  --search-cream: #fbf3e5;
   position: relative;
   padding: clamp(2rem,6vw,5rem) clamp(1rem,4vw,2rem);
-  background-color: #d0c3a0;
-  background-image: repeating-linear-gradient(90deg,#c8b99a 0 27px,#dbe5df 27px 43px);
-  border-block: 1px solid #b2a58b;
+  background-color: #641c28;
+  background-image: repeating-linear-gradient(90deg,rgba(255,240,219,.10) 0 1px,transparent 1px 8px),linear-gradient(110deg,#59131f,#812735 58%,#57121d);
+  border-block: 1px solid #48111a;
 }
 .page-stays .stay-search-band::before {
   content: ''; position: absolute; inset: 0 0 auto; height: 9px;
-  background: repeating-linear-gradient(90deg,#a74b52 0 13px,#fff3d8 13px 26px);
+  background: repeating-linear-gradient(90deg,#f4e4ce 0 11px,#942c39 11px 22px);
 }
 .page-stays .stay-search-card {
   box-sizing: border-box; position: relative;
-  width: min(100%, 46rem); margin-inline: auto;
+  width: 100%; min-width: 0; margin: 0;
   padding: clamp(1.3rem,4vw,3rem);
   background: var(--search-cream); color: var(--search-ink);
-  border: 1px solid #aa9077;
-  box-shadow: 5px 8px 0 rgba(84,40,59,.12),0 12px 30px rgba(84,40,59,.09);
+  border: 1px solid #d7bfa3;
+  box-shadow: 6px 8px 0 rgba(41,9,14,.22),0 18px 38px rgba(41,9,14,.24);
 }
 .page-stays .stay-search-eyebrow {
   text-align: center; margin: 0 0 .5rem; font: 500 .76rem/1.5 var(--font-label);
@@ -67,7 +67,7 @@
   margin: 0; text-align: center; font-family: var(--font-display);
   font-size: clamp(1.85rem,5vw,3.1rem); font-weight: 500; line-height: 1.2;
 }
-.page-stays .stay-search-title em { color: #a03e57; }
+.page-stays .stay-search-title em { color: #8d2535; }
 .page-stays .stay-search-intro {
   text-align: center; margin: .7rem auto 1.6rem; max-width: 42ch; line-height: 1.65; font-size: .95rem;
 }
@@ -87,8 +87,8 @@
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .7rem 1rem; margin-top: 1.7rem;
 }
 .page-stays .stay-search-submit {
-  background: #a03e57; color: #fff9ea; border: 1px solid #54283b;
-  border-radius: 8px 6px 9px 5px; min-height: 48px; padding: .65rem 1.5rem;
+  background: #801d2e; color: #fff9ea; border: 1px solid #4d1a20;
+  border-radius: 3px; min-height: 48px; padding: .65rem 1.5rem;
   font-family: inherit; font-size: 1rem; font-weight: 600; line-height: 1.4; cursor: pointer;
   box-shadow: 2px 3px 0 #54283b;
 }
@@ -97,7 +97,6 @@
 .page-stays #stay-count { scroll-margin-top: 8rem; }
 html[data-lang="ja"] .stay-search-title { font-family: "Shippori Mincho B1",serif; line-height: 1.45; }
 @media (max-width: 580px) {
-  .page-stays .stay-search-band { background-image: repeating-linear-gradient(90deg,#c8b99a 0 18px,#dbe5df 18px 29px); }
   .page-stays .stay-search-grid { grid-template-columns: minmax(0,1fr); gap: .85rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -106,6 +105,64 @@ html[data-lang="ja"] .stay-search-title { font-family: "Shippori Mincho B1",seri
   .page-stays .stay-search-submit { transition: transform .2s ease,box-shadow .2s ease; }
   @media (hover:hover) and (pointer:fine) {
     .page-stays .stay-search-submit:hover { transform: translateY(-2px); box-shadow: 2px 5px 0 #54283b; }
+  }
+}
+
+/* Original travel photos, arranged as an album rather than accommodation photos. */
+.page-stays .stay-album {
+  width: min(100%, 63rem); margin-inline: auto;
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(150px, .30fr);
+  align-items: center; gap: clamp(1rem,4vw,3rem);
+}
+.page-stays .stay-album-aside {
+  min-width: 0; color: #fff4e5; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: .9rem;
+}
+.page-stays .stay-album-heading {
+  margin: 0; font-family: var(--font-display); font-size: clamp(1.35rem,2.8vw,2rem);
+  line-height: 1.15; font-weight: 400;
+}
+.page-stays .stay-photo-strip {
+  box-sizing: border-box; width: min(100%, 148px); padding: 7px 7px 12px;
+  background: #f9efdd; box-shadow: 4px 7px 13px rgba(32,5,11,.35);
+  transform: rotate(3deg); display: grid; gap: 5px; margin: 0;
+}
+.page-stays .stay-photo-strip img {
+  width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block;
+}
+.page-stays .stay-photo-strip figcaption {
+  color: #641c28; font-family: var(--font-display); font-style: italic; font-size: .85rem; line-height: 1.4; padding-top: 4px;
+}
+.page-stays .stay-album-caption {
+  font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; margin: 0; line-height: 1.6;
+}
+.page-stays .stay-search-card::before {
+  content: ''; position: absolute; width: 52px; height: 20px; top: -10px; left: calc(50% - 26px);
+  background: rgba(231,204,173,.84); transform: rotate(-5deg); pointer-events: none;
+}
+.page-stays .stay-search-eyebrow { color: #8d2535; }
+.page-stays .stay-search-title { letter-spacing: -.025em; }
+.page-stays .stay-search-title em { font-weight: 400; }
+.page-stays .stay-search-card .stay-search-foot { border-top: 1px dashed #bd9f8c; padding-top: .85rem; }
+.page-stays .stay-search-card .stay-search-field :is(input,select) { border-bottom-color: #a67b78; }
+.page-stays .stay-search-band + .section { background: #f4e9d9; }
+.page-stays .stay-search-band + .section .stay-card {
+  background: #fffaf0; border-left-color: var(--kind,#801d2e); box-shadow: 0 2px 5px rgba(77,26,32,.06);
+}
+.page-stays .stay-search-band + .section .stay-region { color: #641c28; font-family: var(--font-display); }
+.page-stays .stay-search-band + .section .stay-filter[aria-pressed="true"] { background: #801d2e; border-color: #801d2e; color: #fffaf0; }
+@media(max-width: 700px) {
+  .page-stays .stay-album { grid-template-columns: minmax(0,1fr); gap: 1.6rem; }
+  .page-stays .stay-album-aside { gap: .5rem; }
+  .page-stays .stay-photo-strip { width: min(100%,290px); grid-template-columns: repeat(3,minmax(0,1fr)); transform: rotate(-2deg); padding: 6px; }
+  .page-stays .stay-photo-strip figcaption { grid-column: 1/-1; }
+  .page-stays .stay-album-heading { font-size: 1.45rem; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .page-stays .stay-album-aside { animation: stay-paper-in .8s .12s ease-out both; }
+  .page-stays .stay-photo-strip { transition: transform .4s ease; }
+  @media(hover:hover) and (pointer:fine) {
+    .page-stays .stay-photo-strip:hover { transform: rotate(0deg) translateY(-3px); }
   }
 }
 </style>
@@ -194,6 +251,7 @@ html[data-lang="ja"] .stay-search-title { font-family: "Shippori Mincho B1",seri
 </div>
 
 <section class="stay-search-band" aria-labelledby="stay-search-title">
+  <div class="stay-album">
   <form id="stay-search" class="stay-search-card" role="search" aria-labelledby="stay-search-title">
     <p class="stay-search-eyebrow"><span class="en">The little stay finder</span><span class="ja">旅の宿さがし</span></p>
     <h2 class="stay-search-title" id="stay-search-title"><span class="en">Find your <em>perfect stay.</em></span><span class="ja">あなたにぴったりの<em>宿を。</em></span></h2>
@@ -222,6 +280,17 @@ html[data-lang="ja"] .stay-search-title { font-family: "Shippori Mincho B1",seri
     </div>
     <p class="stay-search-foot"><span class="en">Search my curated collection, not live availability. Check current rates and dates with the booking provider.</span><span class="ja">私の宿リスト内を検索します。空室・最新料金は予約サイトでご確認ください。</span></p>
   </form>
+  <aside class="stay-album-aside" aria-label="Travel memories">
+    <p class="stay-album-heading"><span class="en">Places we<br>remember.</span><span class="ja">心に残る<br>旅の風景。</span></p>
+    <figure class="stay-photo-strip">
+      <img src="assets/img/cappadocia.jpg" alt="" loading="lazy" width="160" height="120">
+      <img src="assets/img/hoi-an.jpg" alt="" loading="lazy" width="160" height="120">
+      <img src="assets/img/koh-tao.jpg" alt="" loading="lazy" width="160" height="120">
+      <figcaption><span class="en">from my travel diary</span><span class="ja">旅のアルバムより</span></figcaption>
+    </figure>
+    <p class="stay-album-caption"><span class="en">Postcards from the road</span><span class="ja">旅先からの便り</span></p>
+  </aside>
+  </div>
 </section>
 
 <section class="section section--apricot">
