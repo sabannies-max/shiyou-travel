@@ -159,6 +159,75 @@ const STAYS = [
     ja: {"note":""}
   },
 
+  /* ---- Additional confirmed Hostelworld history ---------------------- */
+  {
+    name: "Get Hi Hostel Chiang Rai", city: "Chiang Rai", country: "Thailand",
+    kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
+    en: { note: '' }, ja: { note: '' }
+  },
+  {
+    name: "Rom Casa Hostel Da Nang", city: "Da Nang", country: "Vietnam",
+    kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
+    en: { note: '' }, ja: { note: '' }
+  },
+  {
+    name: "Fuse Old Town Hoi An", city: "Hoi An", country: "Vietnam",
+    kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
+    en: { note: '' }, ja: { note: '' }
+  },
+  {
+    name: "Onederz Siem Reap", city: "Siem Reap", country: "Cambodia",
+    kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
+    en: { note: '' }, ja: { note: '' }
+  },
+  {
+    name: "The Farm Hostel Nusa Penida", city: "Nusa Penida", country: "Indonesia",
+    kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
+    en: { note: '' }, ja: { note: '' }
+  },
+  {
+    name: "Coco Khao Sok Hostel", city: "Khao Sok", country: "Thailand",
+    kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
+    en: { note: '' }, ja: { note: '' }
+  },
+  {
+    name: "Where is hostel - Koh Tao", city: "Koh Tao", country: "Thailand",
+    kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
+    en: { note: '' }, ja: { note: '' }
+  },
+  {
+    name: "Nomads Bangkok Khao San Road Hostel", city: "Bangkok", country: "Thailand",
+    kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
+    en: { note: '' }, ja: { note: '' }
+  },
+  {
+    name: "Latroupe Jacobs Inn", city: "Dublin", country: "Ireland",
+    kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
+    en: { note: '' }, ja: { note: '' }
+  },
+  {
+    name: "St Christopher's Paris - Canal", city: "Paris", country: "France",
+    kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
+    en: { note: '' }, ja: { note: '' }
+  },
+  {
+    name: "Good People Design Hostel", city: "Belgrade", country: "Serbia",
+    kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
+    en: { note: '' }, ja: { note: '' }
+  },
+  {
+    name: "Key Hostel Serdika", city: "Sofia", country: "Bulgaria",
+    kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
+    en: { note: '' }, ja: { note: '' }
+  },
+
+  {
+    name: 'The Farm Hostel', city: 'Canggu', country: 'Indonesia',
+    kind: 'hostel', stayed: true, solo: null, rating: '4.4', price: '', url: '',
+    lat: -8.646, lon: 115.138,
+    en: { note: '' }, ja: { note: '' }
+  },
+
   /* ---- Operator-run stays, carried over from the tours page ------------ */
   {
     trip: 'ha-giang-2-hotel-detail-5708346/bong-hostel-ha-giang-loop/',
@@ -197,12 +266,7 @@ const STAYS = [
     lat: -8.815, lon: 115.112,
     en: { note: '' }, ja: { note: '' }
   },
-  {
-    name: 'The Farm Hostel', city: 'Bali', country: 'Indonesia',
-    kind: 'hostel', stayed: false, solo: null, rating: '4.4', price: '', url: '',
-    lat: -8.646, lon: 115.138,
-    en: { note: '' }, ja: { note: '' }
-  },
+
   {
     name: 'Atlas Gili Trawangan', city: 'Gili & Lombok', country: 'Indonesia',
     kind: 'hostel', stayed: false, solo: null, rating: '4.3', price: '', url: '',
