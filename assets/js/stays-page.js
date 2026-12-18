@@ -21,14 +21,14 @@ const stayPlaceJa = {
   'Ha Giang City':'ハザン市','Ha Giang':'ハザン','Malang':'マラン',
   'Khao Sok':'カオソック','Bali':'バリ','Gili & Lombok':'ギリ諸島・ロンボク','Kurokawa':'黒川',
   'Italy':'イタリア','Croatia':'クロアチア','Genoa':'ジェノヴァ','Venice (Mestre)':'ヴェネツィア（メストレ）','Zagreb':'ザグレブ','Cappadocia (Uçhisar)':'カッパドキア（ウチヒサル）',
-  'Chiang Rai':'チェンライ','Da Nang':'ダナン','Hoi An':'ホイアン','Siem Reap':'シェムリアップ','Cambodia':'カンボジア','Canggu':'チャングー','Nusa Penida':'ペニダ島','Koh Tao':'タオ島','Bangkok':'バンコク','Ireland':'アイルランド','Dublin':'ダブリン','France':'フランス','Paris':'パリ','Serbia':'セルビア','Belgrade':'ベオグラード','Bulgaria':'ブルガリア','Sofia':'ソフィア'
+  'Chiang Rai':'チェンライ','Da Nang':'ダナン','Hoi An':'ホイアン','Siem Reap':'シェムリアップ','Cambodia':'カンボジア','Canggu':'チャングー','Nusa Penida':'ペニダ島','Koh Tao':'タオ島','Bangkok':'バンコク','Ireland':'アイルランド','Dublin':'ダブリン','France':'フランス','Paris':'パリ','Serbia':'セルビア','Belgrade':'ベオグラード','Bulgaria':'ブルガリア','Sofia':'ソフィア','Sapa':'サパ','Vientiane':'ビエンチャン','Laos':'ラオス','Nice':'ニース','Makati':'マカティ','Philippines':'フィリピン'
 };
 const stayNormalize = value => String(value || '').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 function matchesSearch(s) {
   const q = staySearch;
   if (q.destination && q.destination !== 'country:' + s.country && q.destination !== 'city:' + s.country + '|' + s.city) return false;
   if (q.kind && s.kind !== q.kind) return false;
-  if (q.experience && s.stayed !== (q.experience === 'stayed')) return false;
+  if (q.experience === 'unknown' ? s.stayed !== null : q.experience && s.stayed !== (q.experience === 'stayed')) return false;
   const hay = stayNormalize([s.name,s.city,s.country,stayPlaceJa[s.city],stayPlaceJa[s.country],STAY_KINDS[s.kind]?.en,STAY_KINDS[s.kind]?.ja].join(' '));
   return !q.keyword || stayNormalize(q.keyword).split(/\s+/).every(term => hay.includes(term));
 }
@@ -64,6 +64,7 @@ const FILTERS = [
   { key: 'eu',     en: 'Europe',         ja: 'ヨーロッパ' },
   { key: 'stayed', en: "I've stayed",  ja: '泊まった' },
   { key: 'want',   en: 'On my list',   ja: '泊まりたい' },
+  { key: 'unknown', en: 'Stay unconfirmed', ja: '宿泊歴未確認' },
   { key: 'hostel', en: 'Hostels only', ja: 'ホステルのみ' }
 ];
 
@@ -71,6 +72,7 @@ function matchesKey(s, key) {
   if (key === 'all')    return true;
   if (key === 'stayed') return s.stayed === true;
   if (key === 'want')   return s.stayed === false;
+  if (key === 'unknown') return s.stayed === null;
   if (key === 'hostel') return s.kind === 'hostel' || s.kind === 'guesthouse';
   if (key === 'jp' || key === 'us' || key === 'sea' || key === 'eu') return regionOf(s) === key;
   return true;
@@ -239,7 +241,9 @@ function card(s) {
   const maps = 'https://www.google.com/maps/search/?api=1&query=' +
                encodeURIComponent(s.name + ' ' + where);
 
-  const badge = s.stayed
+  const badge = s.stayed === null
+    ? '<span class="stay-badge stay-badge--want">' + (L === 'ja' ? '宿泊歴未確認' : 'Stay unconfirmed') + '</span>'
+    : s.stayed
     ? '<span class="stay-badge stay-badge--been">' +
         (L === 'ja' ? '泊まった' : "I've stayed here") + '</span>'
     : '<span class="stay-badge stay-badge--want">' +
@@ -270,7 +274,7 @@ function card(s) {
     '</p>' +
     (bits.length ? '<p class="stay-bits">' + bits.join('') + '</p>' : '') +
     note +
-    (!pinnable(s) ? '<p class="stay-note">' + (s.stayed ? (L === 'ja' ? '地図の位置は確認中です。施設名をご確認ください。' : 'Map location not yet confirmed; verify the property name.') : (L === 'ja' ? '未宿泊のためサイト内地図のピン対象外です。' : 'Not stayed yet; excluded from this map.')) + '</p>' : '') +
+    (!pinnable(s) ? '<p class="stay-note">' + (s.stayed === null ? (L === 'ja' ? '宿泊歴が未確認のため、サイト内地図には表示していません。' : 'Stay history unconfirmed; not mapped.') : s.stayed ? (L === 'ja' ? '地図の位置は確認中です。施設名をご確認ください。' : 'Map location not yet confirmed; verify the property name.') : (L === 'ja' ? '未宿泊のためサイト内地図のピン対象外です。' : 'Not stayed yet; excluded from this map.')) + '</p>' : '') +
     '<p class="stay-links">' + links.join('') + '</p>' +
   '</article>';
 }
@@ -287,10 +291,10 @@ function renderList() {
                   (L === 'ja' ? '該当する宿がありません。'
                               : 'Nothing matches that filter yet.') + '</p>';
 
-  const n = list.length, pins = list.filter(pinnable).length, stayed = list.filter(s => s.stayed === true).length;
+  const n = list.length, pins = list.filter(pinnable).length, stayed = list.filter(s => s.stayed === true).length, want = list.filter(s => s.stayed === false).length, unknown = list.filter(s => s.stayed === null).length;
   document.getElementById('stay-count').textContent = L === 'ja'
-    ? n + '軒（宿泊済み ' + stayed + '／未宿泊 ' + (n-stayed) + '／地図上 ' + pins + '）'
-    : n + ' places · ' + stayed + ' stayed · ' + (n-stayed) + ' wishlist · ' + pins + ' mapped';
+    ? n + '軒（宿泊済み ' + stayed + '／泊まりたい ' + want + '／宿泊歴未確認 ' + unknown + '／地図上 ' + pins + '）'
+    : n + ' places · ' + stayed + ' stayed · ' + want + ' wishlist · ' + unknown + ' unconfirmed · ' + pins + ' mapped';
 }
 
 function renderFilters() {
@@ -340,7 +344,7 @@ function renderStaySearchOptions() {
   }
   kind.replaceChildren(option('', ja ? 'すべてのタイプ' : 'Any type'));
   Object.keys(STAY_KINDS).filter(k=>STAYS.some(s=>s.kind===k)).forEach(k=>kind.append(option(k,STAY_KINDS[k][L])));
-  exp.replaceChildren(option('', ja ? 'すべての宿' : 'All stays'),option('stayed',ja ? '宿泊済み' : "I've stayed here"),option('want',ja ? '泊まりたい宿' : 'On my wishlist'));
+  exp.replaceChildren(option('', ja ? 'すべての宿' : 'All stays'),option('stayed',ja ? '宿泊済み' : "I've stayed here"),option('want',ja ? '泊まりたい宿' : 'On my wishlist'),option('unknown',ja ? '宿泊歴未確認' : 'Stay unconfirmed'));
   [dest,kind,exp].forEach((el,i)=>{el.value=prior[i]; if(el.selectedIndex<0)el.selectedIndex=0;});
   form.elements.keyword.placeholder = ja ? '例：京都、バリ、ホステル' : 'e.g. Kyoto, Bali, hostel';
 }

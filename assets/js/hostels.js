@@ -38,8 +38,8 @@ const STAYS = [
   },
   {
     /* From her TikTok (2025-12-14): near Umeda / Yodoyabashi, rooftop spa. Confirm which branch. */
-    name: 'Candeo Hotels Osaka', city: 'Osaka', country: 'Japan',
-    kind: 'hotel', stayed: true, solo: null, rating: '', price: '', url: '',
+    name: 'CANDEO HOTELS Osaka The Tower', city: 'Osaka', country: 'Japan',
+    kind: 'hotel', stayed: true, solo: null, rating: '', price: '', url: 'https://www.candeohotels.com/en/osaka-tower/',
     en: { note: '' }, ja: { note: '' }
   },
   {
@@ -259,6 +259,13 @@ const STAYS = [
     en: { note: '' }, ja: { note: '' }
   },
 
+  /* Additional completed stays supplied by Shiyou; booking identifiers and dates omitted. */
+  {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"White Penny Hostel","city":"Bali","country":"Indonesia","kind":"hostel","stayed":true},
+  {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"Glow SaPa Hotel","city":"Sapa","country":"Vietnam","kind":"hotel","stayed":true,"trip":"sapa-hotel-detail-130413469/glow-sapa-hotel/"},
+  {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"WOOD WOOD HOSTEL","city":"Vientiane","country":"Laos","kind":"hostel","stayed":true,"trip":"vientiane-hotel-detail-131740736/wood-wood-hostel/"},
+  {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"J Place Hotel","city":"Bangkok","country":"Thailand","kind":"hotel","stayed":true},
+  {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"Villa Saint Exupéry Beach Hostel","city":"Nice","country":"France","kind":"hostel","stayed":true},
+
   /* ---- On the list ----------------------------------------------------- */
   {
     name: 'Lay Day Uluwatu Surf & Party Hostel', city: 'Bali', country: 'Indonesia',
@@ -300,7 +307,9 @@ const STAYS = [
     lat: 33.077, lon: 131.142,
     en: { note: '' }, ja: { note: '' }
   }
-
+,
+  /* Property supplied as a candidate; stay experience is unconfirmed. */
+  {"solo":null,"rating":"","price":"","url":"https://www.discoveryprimea.com/","en":{"note":""},"ja":{"note":""},"name":"Discovery Primea","city":"Makati","country":"Philippines","kind":"hotel","stayed":null}
 ];
 
 /* Labels for each kind, in both languages. */

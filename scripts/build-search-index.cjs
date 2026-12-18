@@ -46,7 +46,7 @@ function makeIndex(read) {
     const home=get('main.js',['DESTINATIONS','HOME_FAVOURITES','FAVOURITES_EXTRA'],'const root = document.documentElement;');
     for(const p of [...home.DESTINATIONS,...home.FAVOURITES_EXTRA])if(!p.check&&(home.HOME_FAVOURITES.includes(p.id)||home.DESTINATIONS.includes(p)))pair('index.html','Shiyou Travel','destinations',p.en,p.ja);
     const shop=get('shop.js',['SHOP_ITEMS']).SHOP_ITEMS;for(const p of shop)if(!p.check)pair('shop.html','Travel preparation','shop-grid',p.en,p.ja);
-    const stays=get('hostels.js',['STAYS']).STAYS;for(const p of stays)pair('stays.html','Where to stay','stay-list',p.en,p.ja,[p.name,p.city,p.country,p.kind,p.stayed?'Stayed':'Wishlist'].join(' '),[p.name,p.city,p.country,p.kind,p.stayed?'宿泊済み':'行きたい'].join(' '));
+    const stays=get('hostels.js',['STAYS']).STAYS;for(const p of stays)pair('stays.html','Where to stay','stay-list',p.en,p.ja,[p.name,p.city,p.country,p.kind,p.stayed===true?'Stayed':p.stayed===false?'Wishlist':'Stay unconfirmed'].join(' '),[p.name,p.city,p.country,p.kind,p.stayed===true?'宿泊済み':p.stayed===false?'行きたい':'宿泊歴未確認'].join(' '));
     const tours=get('tours.js',['TOURS']).TOURS;for(const p of tours)if(!p.check)pair('tours.html','Tours','tours-grid',p.en,p.ja);
     const notes=get('notes-free.js',['FREE']).FREE;for(const p of notes)for(const n of p.notes||[])pair('notes.html','The notebook','',n.en,n.ja);
     const recs=get('recs.js',['RECS']).RECS;for(const p of recs)for(const n of p.items||[])pair('recommend.html','My picks','',[n.t.en,n.d.en,p.city.en,p.country.en],[n.t.ja,n.d.ja,p.city.ja,p.country.ja]);
