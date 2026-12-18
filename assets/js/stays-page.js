@@ -19,7 +19,8 @@ const stayPlaceJa = {
   'Istanbul':'イスタンブール','Osaka':'大阪','Chicago':'シカゴ','Geneva':'ジュネーブ',
   'Hakuba':'白馬','Shima':'志摩','Nagano':'長野','Tokyo':'東京','Kyoto':'京都',
   'Ha Giang City':'ハザン市','Ha Giang':'ハザン','Malang':'マラン',
-  'Khao Sok':'カオソック','Bali':'バリ','Gili & Lombok':'ギリ諸島・ロンボク','Kurokawa':'黒川'
+  'Khao Sok':'カオソック','Bali':'バリ','Gili & Lombok':'ギリ諸島・ロンボク','Kurokawa':'黒川',
+  'Italy':'イタリア','Croatia':'クロアチア','Genoa':'ジェノヴァ','Venice (Mestre)':'ヴェネツィア（メストレ）','Zagreb':'ザグレブ','Cappadocia (Uçhisar)':'カッパドキア（ウチヒサル）'
 };
 const stayNormalize = value => String(value || '').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 function matchesSearch(s) {
@@ -50,7 +51,7 @@ const REGIONS = [
   { key: 'jp',  en: 'Japan',          ja: '日本',       countries: ['Japan'] },
   { key: 'us',  en: 'USA',            ja: 'アメリカ',   countries: ['USA'] },
   { key: 'sea', en: 'Southeast Asia', ja: '東南アジア', countries: ['Vietnam', 'Thailand', 'Indonesia', 'Philippines', 'Cambodia', 'Laos', 'Malaysia', 'Singapore'] },
-  { key: 'eu',  en: 'Europe',         ja: 'ヨーロッパ', countries: ['Switzerland', 'Türkiye', 'France', 'Italy', 'Ireland', 'Germany', 'Spain', 'UK', 'Netherlands', 'Austria'] }
+  { key: 'eu',  en: 'Europe',         ja: 'ヨーロッパ', countries: ['Switzerland', 'Türkiye', 'France', 'Italy', 'Ireland', 'Germany', 'Spain', 'UK', 'Netherlands', 'Austria', 'Croatia'] }
 ];
 const regionOf = s => { const r = REGIONS.find(x => x.countries.indexOf(s.country) > -1); return r ? r.key : 'other'; };
 
