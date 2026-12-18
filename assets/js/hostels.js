@@ -266,6 +266,8 @@ const STAYS = [
   {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"J Place Hotel","city":"Bangkok","country":"Thailand","kind":"hotel","stayed":true},
   {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"Villa Saint Exupéry Beach Hostel","city":"Nice","country":"France","kind":"hostel","stayed":true},
 
+  {"name":"The Royal Park Hotel Maihama Resort Tokyo-Bay","city":"Maihama","country":"Japan","kind":"hotel","stayed":true,"solo":null,"rating":"","price":"","url":"https://www.royalparkhotels.co.jp/en/the/maihama/","en":{"note":""},"ja":{"note":""}},
+
   /* ---- On the list ----------------------------------------------------- */
   {
     name: 'Lay Day Uluwatu Surf & Party Hostel', city: 'Bali', country: 'Indonesia',

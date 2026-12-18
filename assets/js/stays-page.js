@@ -14,6 +14,7 @@ const project = (lat, lon) => ({ x: (lon + 180) * SV.k, y: (84 - lat) * SV.k });
 let stayFilter = 'all';
 let staySearch = { destination: '', kind: '', experience: '', keyword: '' };
 const stayPlaceJa = {
+  'Maihama':'舞浜',
   'Japan':'日本','USA':'アメリカ','Türkiye':'トルコ','Switzerland':'スイス',
   'Vietnam':'ベトナム','Indonesia':'インドネシア','Thailand':'タイ',
   'Istanbul':'イスタンブール','Osaka':'大阪','Chicago':'シカゴ','Geneva':'ジュネーブ',
