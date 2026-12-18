@@ -101,6 +101,64 @@ const STAYS = [
     en: { note: '' }, ja: { note: '' }
   },
 
+  /* ---- Confirmed by Shiyou's Hostelworld trip history screenshot -------- */
+  {
+    name: "Ostello Bello Genova",
+    city: "Genoa",
+    country: "Italy",
+    url: "https://ostellobello.com/en/hostel/genoa/",
+    kind: "hostel",
+    stayed: true,
+    solo: null,
+    rating: "",
+    price: "",
+    en: {"note":""},
+    ja: {"note":""}
+  },
+  {
+    name: "Anda Venice",
+    city: "Venice (Mestre)",
+    country: "Italy",
+    url: "https://www.andavenice.com/hostel-mestre-station/",
+    kind: "hostel",
+    lat: 45.48335,
+    lon: 12.23321,
+    stayed: true,
+    solo: null,
+    rating: "",
+    price: "",
+    en: {"note":""},
+    ja: {"note":""}
+  },
+  {
+    name: "Whole Wide World Hostel & Bar",
+    city: "Zagreb",
+    country: "Croatia",
+    url: "https://www-hostel.com/",
+    kind: "hostel",
+    lat: 45.81206,
+    lon: 15.96426,
+    stayed: true,
+    solo: null,
+    rating: "",
+    price: "",
+    en: {"note":""},
+    ja: {"note":""}
+  },
+  {
+    name: "Wanderlust Inn",
+    city: "Cappadocia (Uçhisar)",
+    country: "Türkiye",
+    url: "https://www.wanderlustinn.com/",
+    kind: "hostel",
+    stayed: true,
+    solo: null,
+    rating: "",
+    price: "",
+    en: {"note":""},
+    ja: {"note":""}
+  },
+
   /* ---- Operator-run stays, carried over from the tours page ------------ */
   {
     trip: 'ha-giang-2-hotel-detail-5708346/bong-hostel-ha-giang-loop/',
