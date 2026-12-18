@@ -9,6 +9,7 @@
     ['recommend.html', 'My picks', '私のおすすめ'],
     ['shop.html', 'Get ready', '準備する'],
     ['stays.html', 'Stays', '宿'],
+    ['discounts.html', 'Discounts', '割引情報'],
     ['notes.html', 'The Notebook', 'ノート']
   ];
   var q = document.createElement('div');
