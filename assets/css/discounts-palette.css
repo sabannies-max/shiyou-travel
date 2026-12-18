@@ -1,0 +1,32 @@
+/* Reference palette — scoped to the Discounts page. */
+.page-discounts{--discount-cream:#FCF4F0;--discount-pink:#FFD5FB;--discount-blue:#C0D6FF;--discount-orange:#F86C2F;--discount-red:#6D0101;background:var(--discount-cream);color:var(--discount-red)}
+.page-discounts #main .backpacker-social{background:var(--discount-cream);color:var(--discount-red)}
+.page-discounts #main>section:first-child{background:var(--discount-blue)}
+.page-discounts #main>section:first-child .container{padding-block:.3rem}
+.page-discounts #main>section:first-child .discount-heading,.page-discounts #main>section:first-child .discount-heading em{color:var(--discount-red)}
+.page-discounts #main>section:first-child .discount-heading em{display:inline;box-decoration-break:clone;-webkit-box-decoration-break:clone;background:var(--discount-pink);padding:0 .12em}
+.page-discounts #main .display,.page-discounts #main .label,.page-discounts #main .social-card h3,.page-discounts #main .discount-note h3{color:var(--discount-red)}
+.page-discounts #main .lede,.page-discounts #main p{color:var(--discount-red)}
+.page-discounts .social-dots{background-color:#fff;border-color:#111}
+.page-discounts #main .deal-filters{background:var(--discount-pink);border:1px solid var(--discount-red);box-shadow:4px 4px 0 var(--discount-red)}
+.page-discounts #main .deal-filters input,.page-discounts #main .deal-filters select,.page-discounts #main .discount-tools input{background:var(--discount-cream);border-color:var(--discount-red);color:var(--discount-red)}
+.page-discounts #main .deal-advanced{border-color:#6d010144}
+.page-discounts #main .deal-card,.page-discounts #main .discount-tools .social-card,.page-discounts #main .discount-note{background:var(--discount-cream);border:1px solid var(--discount-red);box-shadow:3px 3px 0 #6d010133}
+.page-discounts #main .deal-meta{color:var(--discount-red);border-color:#6d010144}
+.page-discounts #main .deal-saving{background:var(--discount-blue);color:var(--discount-red)}
+.page-discounts #main .deal-card:nth-child(3n+2) .deal-saving{background:var(--discount-pink)}
+.page-discounts #main .deal-card:nth-child(3n) .deal-saving{background:var(--discount-orange)}
+.page-discounts #main .deal-who{background:#fff;border:1px solid #6d010133}
+.page-discounts #main .deal-who strong,.page-discounts #main .deal-who p,.page-discounts #main .deal-note{color:var(--discount-red)}
+.page-discounts #main .deal-status{background:var(--discount-pink);color:var(--discount-red)}
+.page-discounts #main .deal-status.restricted{background:var(--discount-red);color:var(--discount-cream)}
+.page-discounts #main .btn--primary,.page-discounts #main .deal-card .social-links a{background:var(--discount-red);border-color:var(--discount-red);color:var(--discount-cream)}
+.page-discounts #main .btn--ghost:not(.social-links a){background:var(--discount-cream);border-color:var(--discount-red);color:var(--discount-red)}
+.page-discounts #main .btn:hover{background:var(--discount-orange);color:var(--discount-red);border-color:var(--discount-red)}
+.page-discounts #main :is(a,button,input,select,summary):focus-visible{outline:3px solid var(--discount-red);outline-offset:3px}
+.page-discounts #savings-tools{background:var(--discount-blue)}
+.page-discounts #savings-tools .discount-tools output{background:var(--discount-pink);padding:.6rem;border-radius:4px;color:var(--discount-red)}
+.page-discounts .header{background:var(--discount-cream)}
+.page-discounts .header .logo,.page-discounts .header .nav__link{color:var(--discount-red)}
+.page-discounts .header .btn--primary{background:var(--discount-red);color:var(--discount-cream);border-color:var(--discount-red)}
+.page-discounts .inspire-bar__sub [aria-current="page"]{background:var(--discount-red);color:var(--discount-cream)}
