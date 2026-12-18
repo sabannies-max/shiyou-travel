@@ -310,8 +310,8 @@ const STAYS = [
     en: { note: '' }, ja: { note: '' }
   }
 ,
-  /* Property supplied as a candidate; stay experience is unconfirmed. */
-  {"solo":null,"rating":"","price":"","url":"https://www.discoveryprimea.com/","en":{"note":""},"ja":{"note":""},"name":"Discovery Primea","city":"Makati","country":"Philippines","kind":"hotel","stayed":null}
+  /* Stay confirmed by Shiyou. */
+  {"solo":null,"rating":"","price":"","url":"https://www.discoveryprimea.com/","en":{"note":""},"ja":{"note":""},"name":"Discovery Primea","city":"Makati","country":"Philippines","kind":"hotel","stayed":true}
 ];
 
 /* Labels for each kind, in both languages. */
