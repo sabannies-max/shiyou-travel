@@ -1,0 +1,27 @@
+/* Long-trip tools: use existing Shiyou Travel design tokens, no new palette. */
+.trip-tools { min-width:0; }
+.trip-tools .lede { max-width:68ch; }
+.trip-tools .section { padding-block:clamp(1.6rem,4vw,3.5rem); }
+.trip-tools .tool-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:var(--s-3); align-items:stretch; }
+.trip-tools .tool-card { min-width:0; background:var(--paper); border:1.5px solid var(--ink); border-radius:var(--radius-lg); padding:clamp(1rem,2.8vw,1.65rem); display:flex; flex-direction:column; gap:.7rem; overflow-wrap:break-word; }
+.trip-tools .tool-card h2,.trip-tools .tool-card h3 { margin:0; }
+.trip-tools .tool-card p { margin:0; line-height:1.7; }
+.trip-tools .tool-card .pitem__btns { margin-top:auto; }
+.trip-tools .route-legs { list-style:none; margin:.35rem 0; padding:0; display:grid; gap:0; }
+.trip-tools .route-legs li { display:grid; grid-template-columns:5.5rem minmax(0,1fr); gap:.65rem; padding:.6rem 0; border-bottom:1px solid var(--border); align-items:start; }
+.trip-tools .route-legs strong { font-variant-numeric:tabular-nums; }
+.trip-tools .route-legs a { overflow-wrap:break-word; text-decoration:underline; text-underline-offset:.15em; }
+.trip-tools .tool-bar { display:flex; align-items:end; flex-wrap:wrap; gap:1rem; margin:1rem 0; }
+.trip-tools .tool-bar label { flex:1 1 13rem; }
+.trip-tools label { display:flex; flex-direction:column; gap:.3rem; min-width:0; font-size:.95rem; }
+.trip-tools input,.trip-tools select { width:100%; min-width:0; min-height:44px; font:inherit; color:var(--ink); background:var(--paper); border:1px solid var(--border-strong); border-radius:.5rem; padding:.55rem .7rem; }
+.trip-tools .tool-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr)); gap:.9rem; }
+.trip-tools .tool-fieldset { min-width:0; border:1px solid var(--border); border-radius:var(--radius-lg); padding:1rem; margin:0; }
+.trip-tools .tool-fieldset legend { padding:0 .4rem; font-weight:700; }
+.trip-tools .tool-result { margin-top:1rem; padding:1rem; border:1px solid var(--border); border-radius:var(--radius-lg); overflow-wrap:anywhere; }
+.trip-tools .tool-result strong { font-variant-numeric:tabular-nums; }
+.trip-tools .tool-note { font-size:.9rem; line-height:1.65; }
+.trip-tools .tool-actions { display:flex; flex-wrap:wrap; gap:.7rem; margin:1rem 0; }
+.trip-tools [hidden] { display:none !important; }
+html[data-lang="ja"] .trip-tools .tool-card p,html[data-lang="ja"] .trip-tools .tool-note { line-height:1.85; }
+@media(max-width:480px){.trip-tools .route-legs li {grid-template-columns:4.5rem minmax(0,1fr);}.trip-tools .tool-actions .btn {width:100%;}}

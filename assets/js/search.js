@@ -1,6 +1,6 @@
 /* Site search — uses two pre-generated, same-origin JSON indexes. No page iframes, no tracker scripts, no query transmission. Regenerate with node scripts/build-search-index.cjs after content edits. */
 (function () {
-  var INDEX_FILES = ['assets/search-static.json?v=20261217p5','assets/search-dynamic.json?v=20261217p5'];
+  var INDEX_FILES = ['assets/search-static.json?v=20261218travel','assets/search-dynamic.json?v=20261217p5'];
   var root = document.documentElement;
   var index = null, loading = null;
 

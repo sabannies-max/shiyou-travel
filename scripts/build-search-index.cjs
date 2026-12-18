@@ -2,7 +2,7 @@
    Run from the repository root: node scripts/build-search-index.cjs
    Do not index private notebooks, hidden draft data, or external URLs. */
 function makeIndex(read) {
-  const PAGES = ['index.html','shop.html','checklist.html','plan.html','map.html','stays.html','tours.html','notes.html','about.html','safety.html','guides.html','recommend.html'];
+  const PAGES = ['index.html','shop.html','checklist.html','plan.html','map.html','stays.html','tours.html','notes.html','about.html','safety.html','guides.html','recommend.html','backpacking.html','airlines.html'];
   const entities = {amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',mdash:'—',ndash:'–',hellip:'…',rsquo:'’',lsquo:'‘',rdquo:'”',ldquo:'“',copy:'©',reg:'®',trade:'™',hearts:'♥',rarr:'→',middot:'·'};
   const norm = s => String(s || '').replace(/\s+/g,' ').trim();
   function decode(s) { return s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi,(all,key)=>{if(key[0]!=='#')return entities[key.toLowerCase()]||all;const n=key[1].toLowerCase()==='x'?parseInt(key.slice(2),16):Number(key.slice(1));return n>0&&n<=0x10ffff?String.fromCodePoint(n):all;}); }
