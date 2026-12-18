@@ -196,6 +196,39 @@ html[data-lang="ja"] .stay-search-title { font-family: "Shippori Mincho B1",seri
   .page-stays .stay-search-band::after { width: 44px; height: 30px; }
   .page-stays .stay-photo-strip::before { inset: 5px -6px -7px auto; width: 17px; transform: rotate(4deg); }
 }
+
+/* Expanded polka panels — keep pattern outside the interactive paper. */
+.page-stays .stay-search-band {
+  background-image: radial-gradient(circle,#fffdf7 3.8px,transparent 4.2px),repeating-linear-gradient(90deg,rgba(255,240,219,.10) 0 1px,transparent 1px 8px),linear-gradient(110deg,#59131f,#812735 58%,#57121d);
+  background-size: 32px 32px,auto,auto;
+}
+.page-stays .stay-search-band::after {
+  width: clamp(95px,19vw,250px); height: clamp(85px,13vw,165px);
+  background: radial-gradient(circle,#25201d 4px,transparent 4.4px) 0 0/25px 25px,#fffdf7;
+  border: 0;
+}
+.page-stays .stay-album-aside {
+  box-sizing: border-box; position: relative; padding: 1.25rem .8rem;
+  background: radial-gradient(circle,#fffdf7 3.5px,transparent 3.9px) 0 0/25px 25px,#25201d;
+  border: 5px solid #f9efdd;
+  box-shadow: 4px 6px 0 rgba(32,5,11,.18);
+}
+.page-stays .stay-album-heading,.page-stays .stay-album-caption {
+  background: #25201d; padding: .5rem .6rem;
+}
+.page-stays .stay-search-card::before {
+  width: 100px; height: 27px; left: calc(50% - 50px);
+  background: radial-gradient(circle,#25201d 2.2px,transparent 2.6px) 0 0/13px 13px,#fffdf7;
+}
+.page-stays .stay-search-band + .section {
+  border-top: 12px solid transparent;
+  border-image: repeating-linear-gradient(90deg,#25201d 0 9px,#fffdf7 9px 18px) 12;
+}
+@media(max-width:700px) {
+  .page-stays .stay-search-band { background-size: 25px 25px,auto,auto; }
+  .page-stays .stay-search-band::after { width: 85px; height: 65px; }
+  .page-stays .stay-album-aside { width: min(100%,340px); margin-inline:auto; padding: 1rem .75rem; }
+}
 </style>
 </head>
 <body class="page-stays">
