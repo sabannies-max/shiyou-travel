@@ -35,6 +35,75 @@
 </script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="b1d9bcc6-1948-4eeb-9cbe-c217370577b3" data-domains="shiyou-otake.netlify.app"></script>
 <script defer src="assets/js/track.js?v=20261216c"></script>
+<style id="home-editorial-motion">
+/* Phase 7 — gentle editorial motion, homepage only. No new assets or JS. */
+.page-home #top .hstrip img {
+  box-shadow: 0 4px 8px rgba(43,24,29,.10);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes shiyou-editorial-rise {
+    from { opacity: .68; transform: translateY(9px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes shiyou-photo-arrive {
+    from { opacity: .65; transform: translateY(7px) scale(.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .page-home #top .hero__title {
+    animation: shiyou-editorial-rise .65s cubic-bezier(.2,.7,.25,1) both;
+  }
+  .page-home #top .hero__grid > div:first-child > .lede {
+    animation: shiyou-editorial-rise .65s .08s cubic-bezier(.2,.7,.25,1) both;
+  }
+  .page-home #top .hero__actions,
+  .page-home #top .stats {
+    animation: shiyou-editorial-rise .65s .15s cubic-bezier(.2,.7,.25,1) both;
+  }
+  .page-home #top .hstrip img {
+    animation: shiyou-photo-arrive .68s cubic-bezier(.2,.7,.25,1) backwards;
+    transition: transform .45s cubic-bezier(.2,.7,.25,1), box-shadow .45s ease;
+  }
+  .page-home #top .hstrip img:nth-child(3n+1) { animation-delay: .10s; }
+  .page-home #top .hstrip img:nth-child(3n+2) { animation-delay: .16s; }
+  .page-home #top .hstrip img:nth-child(3n) { animation-delay: .22s; }
+  .page-home #main .reveal {
+    transform: translateY(12px);
+    transition: opacity .65s ease, transform .75s cubic-bezier(.2,.7,.25,1);
+  }
+  .page-home #main .reveal.is-in { transform: none; }
+  .page-home #main .reveal:focus-within {
+    opacity: 1;
+    transform: none;
+  }
+  @supports (animation-timeline: view()) {
+    .page-home #videos .band__title,
+    .page-home #paths .paths__title,
+    .page-home #adventures > h2 {
+      animation: shiyou-editorial-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .page-home #top .hstrip img:hover {
+      transform: translateY(-3px) scale(1.025);
+      box-shadow: 0 6px 12px rgba(43,24,29,.16);
+    }
+    .page-home #videos .vfilm__play img {
+      transition: transform .6s cubic-bezier(.2,.7,.25,1);
+    }
+    .page-home #videos .vfilm__play:hover img { transform: scale(1.035); }
+    .page-home #destinations .card__media img {
+      transition: transform .65s cubic-bezier(.2,.7,.25,1);
+    }
+    .page-home #destinations .card:hover .card__media img { transform: scale(1.035); }
+    .page-home #top .hero__actions .btn svg {
+      transition: transform .25s ease;
+    }
+    .page-home #top .hero__actions .btn:hover svg { transform: translateX(3px); }
+  }
+}
+</style>
 </head>
 <body class="page-home">
 
