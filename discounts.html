@@ -50,7 +50,41 @@ html[data-lang="ja"] .social-card h3{font-family:"Zen Kaku Gothic New",sans-seri
 </style>
 <style>.discount-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:.8rem;margin:1.2rem 0;background:#fff;border:1px solid #3e000c;padding:1rem;border-radius:8px}.discount-filters label{display:flex;flex-direction:column;gap:.35rem;font-weight:650;font-size:.9rem}.discount-filters input,.discount-filters select{min-width:0;width:100%;font:inherit;padding:.55rem;border:1px solid #3e000c;border-radius:4px;background:#fff;color:#111;box-sizing:border-box}.social-card[hidden]{display:none!important}.discount-note{padding:1rem;background:#fff;border:1px solid #3e000c;border-radius:8px;margin:1rem 0}.discount-tools{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));margin-top:1.4rem}.discount-tools input{width:100%;box-sizing:border-box;padding:.5rem;margin:.25rem 0 .6rem;border:1px solid #3e000c;border-radius:4px;font:inherit}.discount-tools label{display:block}.discount-tools output{display:block;font-weight:700;margin-top:.75rem}.discount-tools .social-card{background:#fff}.discount-heading{margin:.4rem 0 1rem}.discount-check{font-size:.82rem;font-weight:650;color:#3e000c}.discount-links{display:flex;gap:.6rem;flex-wrap:wrap}</style><style>
 .page-discounts #discount-finder .container{max-width:1220px}.page-discounts .deal-filters{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:end;padding:1rem;gap:.75rem}.deal-advanced{grid-column:1/-1;border-top:1px solid #3e000c22;padding-top:.65rem}.deal-advanced summary{cursor:pointer;font-size:.86rem;font-weight:650}.deal-extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:.7rem;margin-top:.7rem}.deal-filters #d-reset{justify-self:start;grid-column:1/-1}.page-discounts #discount-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:1rem}.deal-card{display:flex;flex-direction:column;gap:.55rem;background:#fff;padding:1.1rem;border-radius:10px}.deal-card[hidden]{display:none!important}.deal-meta{font:600 .72rem/1.4 "DM Mono",monospace;letter-spacing:.04em;color:#6a4249;border-bottom:1px solid #3e000c20;padding-bottom:.5rem}.deal-card h3{font-size:1.35rem;margin:.15rem 0;line-height:1.25;overflow-wrap:anywhere}.deal-saving{background:#C9FBFF;padding:.65rem .7rem;color:#3e000c;font-weight:800;font-size:clamp(1.25rem,2.2vw,1.75rem);line-height:1.2;border-radius:5px;overflow-wrap:anywhere}.deal-who{background:#FAF6EB;border-radius:5px;padding:.6rem .7rem}.deal-who strong{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#6a4249}.deal-who p{margin:.25rem 0 0;font-weight:650;font-size:.9rem;line-height:1.4}.deal-card .deal-status{font-size:.78rem;font-weight:650;line-height:1.4;margin:0;padding:.3rem .5rem;background:#FAF6EB;border-radius:4px}.deal-card .deal-status.restricted{background:#fff0dc;color:#6b3418}.deal-card .deal-note{font-size:.84rem;line-height:1.55;margin:0;color:#44383b}.deal-card .social-links{margin-top:auto;padding-top:.35rem}.deal-card .social-links a{width:100%;text-align:center;border-color:#3e000c;color:#3e000c}.page-discounts .discount-heading{margin-bottom:.6rem}.page-discounts #discount-finder{padding-top:1.4rem}.page-discounts #discount-finder h2{margin-bottom:.35rem}@media(max-width:1020px){.page-discounts #discount-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.page-discounts #discount-grid{grid-template-columns:1fr}.page-discounts .deal-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.deal-card{padding:1rem}.deal-saving{font-size:1.5rem}}
-</style></head>
+</style><style id="discount-reference-palette">
+/* Reference palette — scoped to the Discounts page. */
+.page-discounts{--discount-cream:#FCF4F0;--discount-pink:#FFD5FB;--discount-blue:#C0D6FF;--discount-orange:#F86C2F;--discount-red:#6D0101;background:var(--discount-cream);color:var(--discount-red)}
+.page-discounts #main .backpacker-social{background:var(--discount-cream);color:var(--discount-red)}
+.page-discounts #main>section:first-child{background:var(--discount-blue)}
+.page-discounts #main>section:first-child .container{padding-block:.3rem}
+.page-discounts #main>section:first-child .discount-heading,.page-discounts #main>section:first-child .discount-heading em{color:var(--discount-red)}
+.page-discounts #main>section:first-child .discount-heading em{display:inline;box-decoration-break:clone;-webkit-box-decoration-break:clone;background:var(--discount-pink);padding:0 .12em}
+.page-discounts #main .display,.page-discounts #main .label,.page-discounts #main .social-card h3,.page-discounts #main .discount-note h3{color:var(--discount-red)}
+.page-discounts #main .lede,.page-discounts #main p{color:var(--discount-red)}
+.page-discounts .social-dots{background-color:#fff;border-color:#111}
+.page-discounts #main .deal-filters{background:var(--discount-pink);border:1px solid var(--discount-red);box-shadow:4px 4px 0 var(--discount-red)}
+.page-discounts #main .deal-filters input,.page-discounts #main .deal-filters select,.page-discounts #main .discount-tools input{background:var(--discount-cream);border-color:var(--discount-red);color:var(--discount-red)}
+.page-discounts #main .deal-advanced{border-color:#6d010144}
+.page-discounts #main .deal-card,.page-discounts #main .discount-tools .social-card,.page-discounts #main .discount-note{background:var(--discount-cream);border:1px solid var(--discount-red);box-shadow:3px 3px 0 #6d010133}
+.page-discounts #main .deal-meta{color:var(--discount-red);border-color:#6d010144}
+.page-discounts #main .deal-saving{background:var(--discount-blue);color:var(--discount-red)}
+.page-discounts #main .deal-card:nth-child(3n+2) .deal-saving{background:var(--discount-pink)}
+.page-discounts #main .deal-card:nth-child(3n) .deal-saving{background:var(--discount-orange)}
+.page-discounts #main .deal-who{background:#fff;border:1px solid #6d010133}
+.page-discounts #main .deal-who strong,.page-discounts #main .deal-who p,.page-discounts #main .deal-note{color:var(--discount-red)}
+.page-discounts #main .deal-status{background:var(--discount-pink);color:var(--discount-red)}
+.page-discounts #main .deal-status.restricted{background:var(--discount-red);color:var(--discount-cream)}
+.page-discounts #main .btn--primary,.page-discounts #main .deal-card .social-links a{background:var(--discount-red);border-color:var(--discount-red);color:var(--discount-cream)}
+.page-discounts #main .btn--ghost:not(.social-links a){background:var(--discount-cream);border-color:var(--discount-red);color:var(--discount-red)}
+.page-discounts #main .btn:hover{background:var(--discount-orange);color:var(--discount-red);border-color:var(--discount-red)}
+.page-discounts #main :is(a,button,input,select,summary):focus-visible{outline:3px solid var(--discount-red);outline-offset:3px}
+.page-discounts #savings-tools{background:var(--discount-blue)}
+.page-discounts #savings-tools .discount-tools output{background:var(--discount-pink);padding:.6rem;border-radius:4px;color:var(--discount-red)}
+.page-discounts .header{background:var(--discount-cream)}
+.page-discounts .header .logo,.page-discounts .header .nav__link{color:var(--discount-red)}
+.page-discounts .header .btn--primary{background:var(--discount-red);color:var(--discount-cream);border-color:var(--discount-red)}
+.page-discounts .inspire-bar__sub [aria-current="page"]{background:var(--discount-red);color:var(--discount-cream)}
+</style>
+</head>
 <body class="page-discounts">
 
 <a class="skip-link" href="#main">
