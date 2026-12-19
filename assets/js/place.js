@@ -34,13 +34,13 @@
 
   function render() {
     const l = L(), p = findPlace(), body = document.getElementById('place-body');
-    if (!p) { body.innerHTML = '<p>' + (l === 'ja' ? '場所が見つかりませんでした。' : 'Place not found.') + '</p>'; return; }
+    if (!p) { body.innerHTML = '<p>' + (l === 'ja' ? '場所が見つかりませんでした' : 'Place not found.') + '</p>'; return; }
     const name = p[l].name, g = (typeof PLACE_GUIDE !== 'undefined' && PLACE_GUIDE[id]) || { todo: [], note: {}, skip: {} };
     document.title = name + ' — Shiyou';
     const img = list => '<div class="pgallery">' + list.map(s => '<img src="' + esc(s) + '" alt="" loading="lazy">').join('') + '</div>';
     const H = l === 'ja'
       ? { go: '私のおすすめ', say: '私からひとこと', skip: 'これはやめておいて', pics: '私の写真', book: '探す・予約する', maps: 'Google マップで探す', tours: 'ツアーを探す（GetYourGuide）', stay: 'ホステルを探す（Hostelworld）', hotel: 'ホテルを探す（Trip.com）', ta: 'TripAdvisor で見る',
-          aff: 'GetYourGuide・Hostelworld・Trip.com のボタンは紹介リンクです。紹介リンクから予約が成立すると、私が収益を得る場合があります。' }
+          aff: 'GetYourGuide・Hostelworld・Trip.com のボタンは紹介リンクです\u2028紹介リンクから予約が成立すると、私が収益を得る場合があります' }
       : { go: 'My picks', say: 'What I would tell you', skip: 'Skip this', pics: 'My photos', book: 'Find & book', maps: 'Find on Google Maps', tours: 'Find tours (GetYourGuide)', stay: 'Find hostels (Hostelworld)', hotel: 'Find hotels (Trip.com)', ta: 'See on TripAdvisor',
           aff: 'The GetYourGuide, Hostelworld and Trip.com buttons are referral links: if a booking is made through one, I may earn a commission.' };
     const picks = g.todo.length

@@ -26,7 +26,7 @@ const PLACE_GUIDE = {
   ],
   "note": {
    "en": "Base yourself in Strasbourg rather than Colmar — Colmar is an easy day trip by train from there.",
-   "ja": "コルマールよりストラスブールを拠点にするのがおすすめ。コルマールへは電車で日帰りできます。"
+   "ja": "コルマールよりストラスブールを拠点にするのがおすすめ\u2028コルマールへは電車で日帰りできます"
   },
   "skip": {
    "en": "",
@@ -52,7 +52,7 @@ const PLACE_GUIDE = {
   ],
   "note": {
    "en": "Stay in Cannaregio, not San Marco, and walk out at 7am before the day boats arrive.",
-   "ja": "サンマルコではなくカンナレージョに滞在し、日帰り船が来る前の朝7時に外へ。"
+   "ja": "サンマルコではなくカンナレージョに滞在し、日帰り船が来る前の朝7時に外へ"
   },
   "skip": {
    "en": "",
@@ -78,7 +78,7 @@ const PLACE_GUIDE = {
   ],
   "note": {
    "en": "Buses are better than trains here. Book the long legs a day ahead in person at the station, not online.",
-   "ja": "ここでは鉄道よりバスが便利。長距離区間はオンラインではなく、前日に駅の窓口で押さえるのが確実です。"
+   "ja": "ここでは鉄道よりバスが便利\u2028長距離区間はオンラインではなく、前日に駅の窓口で押さえるのが確実です"
   },
   "skip": {
    "en": "",
@@ -111,7 +111,7 @@ const PLACE_GUIDE = {
   ],
   "note": {
    "en": "Read my scam guide before you land. The carpet, the shoeshine and the taxi meter scams all really happen — but the city is very beautiful. Book the balloon for your first morning! If it is cancelled for wind, you still have a spare day.",
-   "ja": "到着前に詐欺ガイドを読んで。絨毯・靴磨き・タクシーメーターは全部本当に起きますが街はとても綺麗です。気球は初日の朝に予約を！風で欠航しても予備日が残ります。"
+   "ja": "到着前に詐欺ガイドを読んで\u2028絨毯・靴磨き・タクシーメーターは全部本当に起きますが街はとても綺麗です\u2028気球は初日の朝に予約を！風で欠航しても予備日が残ります"
   },
   "skip": {
    "en": "",
@@ -170,7 +170,7 @@ const PLACE_GUIDE = {
   ],
   "note": {
    "en": "I recommend basing yourself in Nice and heading out to different places from there! And I recommend enjoying the sunrise while looking out over the sea!",
-   "ja": "ニースを拠点に色々な場所に行くのがおすすめ！海を見ながら朝日を堪能するのをお勧めします！"
+   "ja": "ニースを拠点に色々な場所に行くのがおすすめ\u2028海を見ながら朝日を堪能するのをお勧めします！"
   },
   "skip": {
    "en": "",
@@ -250,7 +250,7 @@ const PLACE_GUIDE = {
   ],
   "note": {
    "en": "If you are not confident riding, do not drive Ha Giang yourself. The easy riders were very safe — I never felt scared!",
-   "ja": "運転に自信がなければハザンを自分で運転しないこと。イージーライダーはとても安全で怖い思いはしなかったです！"
+   "ja": "運転に自信がなければハザンを自分で運転しないこと\u2028イージーライダーはとても安全で怖い思いはしなかったです！"
   },
   "skip": {
    "en": "",
@@ -330,7 +330,7 @@ const PLACE_GUIDE = {
   ],
   "note": {
    "en": "Take the two-day slow boat in if you have the time. It is not just transport but a trip in itself, and you get to meet lots of people.",
-   "ja": "時間があるなら2日間のスローボートで。移動ではなく、それ自体が旅になり、沢山の人に会うことができます。"
+   "ja": "時間があるなら2日間のスローボートで\u2028移動ではなく、それ自体が旅になり、沢山の人に会うことができます"
   },
   "skip": {
    "en": "",
@@ -389,7 +389,7 @@ const PLACE_GUIDE = {
   ],
   "note": {
    "en": "Penida roads are genuinely rough — hire a driver for the day instead of a scooter.",
-   "ja": "ペニダの道は本当に悪いので、バイクではなく1日ドライバーを雇うこと。"
+   "ja": "ペニダの道は本当に悪いので、バイクではなく1日ドライバーを雇うこと"
   },
   "skip": {
    "en": "",
@@ -487,7 +487,7 @@ const PLACE_GUIDE = {
   },
   "skip": {
    "en": "Kiyomizu-dera in the middle of the day! To avoid the crowds, first thing in the morning is by far the best.",
-   "ja": "昼の清水寺！混雑を避けるなら、朝イチが断然おすすめ。"
+   "ja": "昼の清水寺！混雑を避けるなら、朝イチが断然おすすめ"
   }
  },
  "tokyo": {
@@ -560,7 +560,7 @@ const PLACE_GUIDE = {
   },
   "skip": {
    "en": "If you're staying in Kyoto, you don't need to book a night in Osaka. A day trip is plenty of fun!",
-   "ja": "京都に泊まっているなら、大阪にわざわざ宿泊しなくてもOK。日帰りでも十分楽しめます！"
+   "ja": "京都に泊まっているなら、大阪にわざわざ宿泊しなくてもOK\u2028日帰りでも十分楽しめます！"
   }
  },
  "kobe": {
@@ -641,7 +641,7 @@ const PLACE_GUIDE = {
    {
     "t": {
      "en": "A night at Miyako Resort Shima Bayside Terrace, with the pool above the bay",
-     "ja": "都リゾート 志摩 ベイサイドテラスに一泊。湾を見下ろすプール"
+     "ja": "都リゾート 志摩 ベイサイドテラスに一泊\u2028湾を見下ろすプール"
     },
     "q": "Miyako Resort Shima Bayside Terrace"
    }
@@ -671,7 +671,7 @@ const PLACE_GUIDE = {
   },
   "skip": {
    "en": "Doing it as a day trip. In Hakone you can enjoy the calm, slow pace of Japanese time!",
-   "ja": "日帰りで済ませること。箱根では落ち着いた日本の時間の流れを楽しむことができます！"
+   "ja": "日帰りで済ませること\u2028箱根では落ち着いた日本の時間の流れを楽しむことができます！"
   }
  },
  "kanazawa": {
@@ -730,7 +730,7 @@ const PLACE_GUIDE = {
   },
   "skip": {
    "en": "I don't really recommend doing it as a day trip from Kyoto.",
-   "ja": "京都からの日帰り旅行はあまりお勧めしません。"
+   "ja": "京都からの日帰り旅行はあまりお勧めしません"
   }
  },
  "takayama": {
@@ -756,7 +756,7 @@ const PLACE_GUIDE = {
   },
   "skip": {
    "en": "Going without a car! You'll enjoy it much more if you go by car!",
-   "ja": "車で行かないこと！車で行ったほうがもっと楽しめます！"
+   "ja": "車で行かないこと\u2028車で行ったほうがもっと楽しめます！"
   }
  },
  "nagano": {
@@ -771,14 +771,14 @@ const PLACE_GUIDE = {
    {
     "t": {
      "en": "A night in a glamping dome at From P — the alps turn pink at sunrise",
-     "ja": "From P のグランピングドームに一泊。朝日でアルプスがピンクに染まります"
+     "ja": "From P のグランピングドームに一泊\u2028朝日でアルプスがピンクに染まります"
     },
     "q": "OTTO donuts Hakuba"
    },
    {
     "t": {
      "en": "Lake Nojiri in winter, frozen, with Mt Myoko behind",
-     "ja": "冬の野尻湖。凍った湖の向こうに妙高山"
+     "ja": "冬の野尻湖\u2028凍った湖の向こうに妙高山"
     },
     "q": "From P Hakuba"
    },
@@ -822,7 +822,7 @@ const PLACE_GUIDE = {
   },
   "skip": {
    "en": "If you can adjust your dates, avoid August–September, the typhoon season. Your long-awaited trip can end up at the mercy of the weather.",
-   "ja": "日程を調整できるなら台風シーズンの8〜9月は避けて。せっかくの旅が天候に左右されることも。"
+   "ja": "日程を調整できるなら台風シーズンの8〜9月は避けて\u2028せっかくの旅が天候に左右されることも"
   }
  },
  "hokkaido": {
@@ -848,7 +848,7 @@ const PLACE_GUIDE = {
   },
   "skip": {
    "en": "Trying to cover the whole island by train alone. Depending on where you want to go, a car makes your trip so much more flexible!",
-   "ja": "鉄道だけで全域を回ろうとすること。行きたい場所によっては、車があると旅の自由度がぐっと上がります！"
+   "ja": "鉄道だけで全域を回ろうとすること\u2028行きたい場所によっては、車があると旅の自由度がぐっと上がります！"
   },
   "photos": [
    "assets/img/route/p22.jpg",

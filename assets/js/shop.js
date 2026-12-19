@@ -51,8 +51,8 @@ const SHOP_ITEMS = [
       what: 'The biggest hostel-booking site — strongest for dorms, mixed rooms and reading other solo travellers’ reviews before you commit.',
       why: 'You can check all the reviews and events, and connect with people staying at the same hostel, or in the same city or country. Sometimes you can get a discount on it too!' },
     ja: { name: 'Hostelworld',
-      what: '最大手のホステル予約サイト。ドミトリーや相部屋に強く、他の一人旅行者のレビューを事前に読めます。',
-      why: '口コミもイベントも全部チェックできて、同じホステルや同じ街・同じ国に泊まっている人ともつながれます。割引になることもあります！' }
+      what: '最大手のホステル予約サイト\u2028ドミトリーや相部屋に強く、他の一人旅行者のレビューを事前に読めます',
+      why: '口コミもイベントも全部チェックできて、同じホステルや同じ街・同じ国に泊まっている人ともつながれます\u2028割引になることもあります！' }
   },
   {
     id: 'agoda', icon: 'hotel', img: 'assets/img/brands/agoda.png', category: 'stay', price: '', url: 'https://www.agoda.com/', affiliate: false,
@@ -60,8 +60,8 @@ const SHOP_ITEMS = [
       what: 'Hotel and hostel booking that’s usually cheapest specifically in Asia, with same-day and last-minute deals.',
       why: 'It’s often cheaper. I recommend it for booking hotels rather than hostels!' },
     ja: { name: 'Agoda',
-      what: 'ホテル・ホステル予約サイト。特にアジアで最安値になることが多く、当日・直前予約にも強いです。',
-      why: '安くなっていることが多いです。ホステルより、ホテルの予約におすすめです！' }
+      what: 'ホテル・ホステル予約サイト\u2028特にアジアで最安値になることが多く、当日・直前予約にも強いです',
+      why: '安くなっていることが多いです\u2028ホステルより、ホテルの予約におすすめです！' }
   },
   {
     id: 'triptcom', icon: 'hotel', img: 'assets/img/brands/triptcom.png', category: 'stay', price: '', url: 'https://www.trip.com/?Allianceid=10931222&SID=332915878&trip_sub1=shop',
@@ -69,8 +69,8 @@ const SHOP_ITEMS = [
       what: 'Flights, hotels and trains in one app — particularly strong for booking trains and flights within Asia.',
       why: 'When it’s cheap, it’s really cheap. I especially recommend it for flights!' },
     ja: { name: 'Trip.com',
-      what: '航空券・ホテル・鉄道をまとめて予約できるアプリ。特にアジア域内の鉄道・航空券予約に強いです。',
-      why: '安いときは、とても安いです。特に航空券におすすめです！' }
+      what: '航空券・ホテル・鉄道をまとめて予約できるアプリ\u2028特にアジア域内の鉄道・航空券予約に強いです',
+      why: '安いときは、とても安いです\u2028特に航空券におすすめです！' }
   },
 
   /* --- Flights --- */
@@ -80,7 +80,7 @@ const SHOP_ITEMS = [
       what: 'Flight search and price-tracking — it doesn’t sell tickets itself, it points you to the airline or agent with the fare.',
       why: 'You can see when and where is cheap, and the cheapest options show up first!' },
     ja: { name: 'Google Flights',
-      what: '航空券の検索・価格追跡ツール。予約自体は行わず、航空会社や代理店のページへ案内します。',
+      what: '航空券の検索・価格追跡ツール\u2028予約自体は行わず、航空会社や代理店のページへ案内します',
       why: 'いつ、どこが格安かが見られて、一番安いものが出てきます！' }
   },
 
@@ -91,8 +91,8 @@ const SHOP_ITEMS = [
       what: 'Buses, trains, ferries and minivans across Southeast Asia — bookable ahead of time in English, seat numbers included.',
       why: 'Handy for booking buses, trains and boats in Southeast Asia. But always check online first what kind of boat it is!' },
     ja: { name: '12Go',
-      what: '東南アジア各国のバス・鉄道・フェリー・ミニバンを英語で事前予約できるサイト。座席指定も可能です。',
-      why: '東南アジアのバスや電車、船を予約するのに便利です。でも、どんな船かは、ちゃんとオンラインで先に確認すること！' }
+      what: '東南アジア各国のバス・鉄道・フェリー・ミニバンを英語で事前予約できるサイト\u2028座席指定も可能です',
+      why: '東南アジアのバスや電車、船を予約するのに便利です\u2028でも、どんな船かは、ちゃんとオンラインで先に確認すること！' }
   },
   {
     id: 'flixbus', icon: 'bus', img: 'assets/img/brands/flixbus.png', category: 'move', price: '', url: 'https://www.flixbus.com/', affiliate: false,
@@ -100,7 +100,7 @@ const SHOP_ITEMS = [
       what: 'Long-distance coach network across Europe (and the US) — usually the cheapest way to move between cities.',
       why: 'Cheap, safe overnight buses!' },
     ja: { name: 'FlixBus',
-      what: 'ヨーロッパ（と米国）を結ぶ長距離バス網。都市間移動では大抵最安の手段です。',
+      what: 'ヨーロッパ（と米国）を結ぶ長距離バス網\u2028都市間移動では大抵最安の手段です',
       why: '安くて安心な夜行バス！' }
   },
   {
@@ -109,8 +109,8 @@ const SHOP_ITEMS = [
       what: 'Southeast Asia’s ride-hailing and delivery super-app — taxis, bikes and food all through one account.',
       why: 'A taxi app that shows the price before you ride, so you don’t get ripped off. When it rains everyone uses it, so it’s safer to have a few taxi apps!' },
     ja: { name: 'Grab',
-      what: '東南アジアの配車・デリバリーアプリ。タクシー、バイクタクシー、フードデリバリーを1つのアプリで。',
-      why: 'タクシーアプリで、配車の値段が先にわかるので、ぼったくりに合いません。雨が降っているときはみんなが使うので、タクシーアプリは何個か持っておいたほうが安心です！' }
+      what: '東南アジアの配車・デリバリーアプリ\u2028タクシー、バイクタクシー、フードデリバリーを1つのアプリで',
+      why: 'タクシーアプリで、配車の値段が先にわかるので、ぼったくりに合いません\u2028雨が降っているときはみんなが使うので、タクシーアプリは何個か持っておいたほうが安心です！' }
   },
 
   /* --- Money --- */
@@ -120,7 +120,7 @@ const SHOP_ITEMS = [
       what: 'A multi-currency card and international transfers at the real exchange rate, without the usual card markup.',
       why: 'Hardly any fees get taken, and it’s a debit card, so you can use it with peace of mind!' },
     ja: { name: 'Wise',
-      what: '実際の為替レートで使える多通貨カード・海外送金サービス。通常のカードにある為替手数料の上乗せがありません。',
+      what: '実際の為替レートで使える多通貨カード・海外送金サービス\u2028通常のカードにある為替手数料の上乗せがありません',
       why: '手数料がほぼほぼ取られず、デビットカードなので安心して使えます！' }
   },
   {
@@ -131,8 +131,8 @@ const SHOP_ITEMS = [
       what: 'Travel medical insurance made for long trips — you can sign up even after you have left home, and it is billed every 4 weeks.',
       why: 'For trips of a month or longer, one of the cheapest travel insurances out there. You pay every 4 weeks, so you only pay for the time you are actually away, you can stop whenever you like, and you can even sign up after you have already left!' },
     ja: { name: 'SafetyWing',
-      what: '長期旅行向けの海外旅行医療保険。出発したあとからでも入れて、4週間ごとの支払いです。',
-      why: '1か月以上の長期の旅なら、一番安い部類の海外旅行保険。4週間ごとの支払いなので旅をしている分だけ払えて、いつでも止められるし、出発したあとからでも入れます！' }
+      what: '長期旅行向けの海外旅行医療保険\u2028出発したあとからでも入れて、4週間ごとの支払いです',
+      why: '1か月以上の長期の旅なら、一番安い部類の海外旅行保険\u20284週間ごとの支払いなので旅をしている分だけ払えて、いつでも止められるし、出発したあとからでも入れます！' }
   },
   {
     id: 'epos-card', icon: 'card', img: 'assets/img/brands/epos.png', category: 'money', price: '', url: 'https://www.eposcard.co.jp/',
@@ -140,8 +140,8 @@ const SHOP_ITEMS = [
       what: 'A Japanese credit card from the Marui group.',
       why: 'Overseas travel insurance comes with it, and points are easy to collect!' },
     ja: { name: 'エポスカード',
-      what: '丸井グループのクレジットカード。',
-      why: '海外保険がついてきます。ポイントが貯まりやすいです！' }
+      what: '丸井グループのクレジットカード',
+      why: '海外保険がついてきます\u2028ポイントが貯まりやすいです！' }
   },
 
   /* --- Food delivery --- */
@@ -151,8 +151,8 @@ const SHOP_ITEMS = [
       what: 'Food delivery across Asia and parts of Europe — useful on a night you don’t want to go back out.',
       why: 'It’s like Uber Eats in Southeast Asia, and sometimes the discounts are really big!' },
     ja: { name: 'foodpanda',
-      what: 'アジアとヨーロッパ一部で使えるフードデリバリーアプリ。もう外に出たくない夜に。',
-      why: '東南アジアのウーバーイーツのようなアプリです。たまに、割引がとても大きいです！' }
+      what: 'アジアとヨーロッパ一部で使えるフードデリバリーアプリ\u2028もう外に出たくない夜に',
+      why: '東南アジアのウーバーイーツのようなアプリです\u2028たまに、割引がとても大きいです！' }
   },
 
   /* --- Bag & packing --- */
@@ -162,8 +162,8 @@ const SHOP_ITEMS = [
       what: 'Osprey’s women’s-fit travel backpack, with a zip that opens it flat like a suitcase.',
       why: 'It fits the body easily and is easy to carry. The back is adjustable, so it works for women and shorter people. Even at 148 cm, I can carry it easily!' },
     ja: { name: 'Osprey Fairview バックパック',
-      what: 'Ospreyの女性向けトラベルバックパック。スーツケースのように大きく開けるタイプです。',
-      why: '体にフィットしやすくて、持ち運びが楽です。背中が調整できるので、女性や身長が低い人にもおすすめです。148cmの私でも、簡単に持ち運びできます！' }
+      what: 'Ospreyの女性向けトラベルバックパック\u2028スーツケースのように大きく開けるタイプです',
+      why: '体にフィットしやすくて、持ち運びが楽です\u2028背中が調整できるので、女性や身長が低い人にもおすすめです\u2028148cmの私でも、簡単に持ち運びできます！' }
   },
   {
     id: 'osprey-daylite-plus', icon: 'daypack', img: 'assets/img/brands/osprey.png', category: 'bag', price: '', url: 'https://www.amazon.co.jp/OSPREY-%E3%82%AA%E3%82%B9%E3%83%97%E3%83%AC%E3%83%BC-%E3%83%87%E3%82%A4%E3%83%A9%E3%82%A4%E3%83%88%E3%83%97%E3%83%A9%E3%82%B9-OS57176-%E3%83%AF%E3%83%B3%E3%82%B5%E3%82%A4%E3%82%BA/dp/B08LP1WWPT?linkCode=ll2&tag=shiyoutrave0d-22&linkId=6f50c175d08b851b4ae6cba0dc0546cd&ref_=as_li_ss_tl',
@@ -171,8 +171,8 @@ const SHOP_ITEMS = [
       what: 'A compact 20-litre daypack with a padded back — for day trips, markets and carrying a water bottle and a jacket.',
       why: 'It’s easy on both your shoulders and your back, it’s good for day-trip luggage, and it goes well with the Fairview!' },
     ja: { name: 'Osprey デイライトプラス',
-      what: '20リットルのコンパクトなデイパック。背面にクッション付きで、日帰りの外出や、水筒と上着を持ち歩くのに。',
-      why: '肩にも背中にも負担が少ないから、日帰りの荷物に向いています。Fairviewとも合いやすいです！' }
+      what: '20リットルのコンパクトなデイパック\u2028背面にクッション付きで、日帰りの外出や、水筒と上着を持ち歩くのに',
+      why: '肩にも背中にも負担が少ないから、日帰りの荷物に向いています\u2028Fairviewとも合いやすいです！' }
   },
   {
     id: 'travel-packing-pouch', icon: 'pouch', img: 'assets/img/brands/amazon.png', category: 'bag', price: '', url: 'https://www.amazon.co.jp/%E3%83%88%E3%83%A9%E3%83%99%E3%83%AB%E3%83%9D%E3%83%BC%E3%83%81-%E3%82%B9%E3%83%9A%E3%83%BC%E3%82%B9%E7%AF%80%E7%B4%8450%EF%BC%85-%E3%80%902024%E6%96%B0%E8%A8%AD%E8%A8%88%E3%80%91%E6%97%85%E8%A1%8C%E7%94%A8%E5%9C%A7%E7%B8%AE%E8%A2%8B-%E4%BE%BF%E5%88%A9%E6%97%85%E8%A1%8C%E5%9C%A7%E7%B8%AE%E3%83%90%E3%83%83%E3%82%B0-%E3%83%91%E3%83%83%E3%82%AD%E3%83%B3%E3%82%B0%E3%83%9D%E3%83%BC%E3%83%81/dp/B0CQLWZQL7?linkCode=ll2&tag=shiyoutrave0d-22&linkId=37f37f7e9b4b612c1807a6f086ba265e&ref_=as_li_ss_tl',
@@ -180,7 +180,7 @@ const SHOP_ITEMS = [
       what: 'Compression packing pouches — you zip or roll the air out, so more clothes fit in the bag and it stays sorted.',
       why: 'You push the air out and pack your clothes down small!' },
     ja: { name: 'トラベルポーチ（圧縮袋）',
-      what: '圧縮タイプのトラベルポーチ。空気を抜いて、衣類を小さくまとめられます。バッグの中の整理にも。',
+      what: '圧縮タイプのトラベルポーチ\u2028空気を抜いて、衣類を小さくまとめられます\u2028バッグの中の整理にも',
       why: '空気を抜いて、衣類を小さくまとめられます！' }
   },
   {
@@ -190,8 +190,8 @@ const SHOP_ITEMS = [
       why: 'Really handy when you don’t need a backpack. Almost every traveller has one!',
       url: 'https://www.uniqlo.com/us/en/products/E481610-000/00?colorDisplayCode=75&sizeDisplayCode=999' },
     ja: { name: 'ユニクロ ラウンドミニショルダーバッグ',
-      what: 'ユニクロの小さな丸いショルダーバッグ。私のデイバッグです。',
-      why: 'リュックほどいらないときに、とても便利です。旅行者のみんなと言っていいほど、持っています！',
+      what: 'ユニクロの小さな丸いショルダーバッグ\u2028私のデイバッグです',
+      why: 'リュックほどいらないときに、とても便利です\u2028旅行者のみんなと言っていいほど、持っています！',
       url: 'https://www.uniqlo.com/jp/ja/products/E481610-000/00?colorDisplayCode=75&sizeDisplayCode=999' }
   },
   {
@@ -200,7 +200,7 @@ const SHOP_ITEMS = [
       what: 'An eSIM marketplace — buy a data plan for your destination before you land, no physical SIM swap or airport queue.',
       why: 'The connection is easy to get, and with the packs it’s easy to get connected anywhere. I recommend it!' },
     ja: { name: 'Airalo',
-      what: 'eSIMのマーケットプレイス。着陸前に行き先のデータプランを購入でき、物理SIMの入れ替えや空港での行列が不要です。',
+      what: 'eSIMのマーケットプレイス\u2028着陸前に行き先のデータプランを購入でき、物理SIMの入れ替えや空港での行列が不要です',
       why: 'つながりやすく、パックでどこでもつながりやすいので、おすすめです！' }
   },
   {
@@ -209,7 +209,7 @@ const SHOP_ITEMS = [
       what: 'Apple’s coin-sized tracker. Drop it in a bag and see where it is on the Find My map if it goes missing.',
       why: 'So you can check where your bag is if it’s lost or stolen!' },
     ja: { name: 'Apple AirTag',
-      what: 'Appleのコイン型の紛失防止タグ。バッグに入れておけば、なくしたときに「探す」アプリの地図で場所が分かります。',
+      what: 'Appleのコイン型の紛失防止タグ\u2028バッグに入れておけば、なくしたときに「探す」アプリの地図で場所が分かります',
       why: '荷物をなくしたときや、盗まれたときも、位置確認ができるように！' }
   },
   {
@@ -218,8 +218,8 @@ const SHOP_ITEMS = [
       what: 'Apple’s wired earphones — no battery to charge, and a plug that fits the phone directly.',
       why: 'The battery never runs out, and they’re cheap, so it’s fine if you lose them. They don’t fly off when you’re on a motorbike, either. If you do the Ha Giang Loop and love music, definitely bring a pair!' },
     ja: { name: 'Apple EarPods',
-      what: 'Appleの有線イヤホン。充電が要らず、スマホに直接つなげます。',
-      why: '電池が切れず、なくしても値段が安いので安心できます。バイクに乗っていても飛んでいかないので、おすすめです！ハザンループをする方で音楽好きな方は、絶対に持っていたほうがいいです！' }
+      what: 'Appleの有線イヤホン\u2028充電が要らず、スマホに直接つなげます',
+      why: '電池が切れず、なくしても値段が安いので安心できます\u2028バイクに乗っていても飛んでいかないので、おすすめです\u2028ハザンループをする方で音楽好きな方は、絶対に持っていたほうがいいです！' }
   },
   {
     id: 'kindle-paperwhite', icon: 'ereader', img: 'assets/img/brands/amazon.png', category: 'tech', price: '', url: 'https://www.amazon.co.jp/Kindle-Paperwhite-7%E3%82%A4%E3%83%B3%E3%83%81%E3%83%87%E3%82%A3%E3%82%B9%E3%83%97%E3%83%AC%E3%82%A4-%E9%9B%BB%E5%AD%90%E6%9B%B8%E7%B1%8D%E3%83%AA%E3%83%BC%E3%83%80%E3%83%BC-16GB-%E8%89%B2%E8%AA%BF%E8%AA%BF%E7%AF%80%E3%83%A9%E3%82%A4%E3%83%88-12%E9%80%B1%E9%96%93%E6%8C%81%E7%B6%9A%E3%83%90%E3%83%83%E3%83%86%E3%83%AA%E3%83%BC-%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E5%BA%83%E5%91%8A%E3%81%AA%E3%81%97-%E3%83%87%E3%83%B3%E3%82%B7%E3%82%B7%E3%83%A7%E3%82%BB%E3%82%AD/dp/B0CFPL6CFY?linkCode=ll2&tag=shiyoutrave0d-22&linkId=9cf36733015043130913fdd08253d664&ref_=as_li_ss_tl',
@@ -227,7 +227,7 @@ const SHOP_ITEMS = [
       what: 'A 7-inch e-reader with a glare-free screen — hundreds of books at the weight of a thin paperback.',
       why: 'Books are bulky to carry, so I recommend an e-reader over paper books!' },
     ja: { name: 'Kindle Paperwhite',
-      what: '7インチの電子書籍リーダー。画面が反射しにくく、何百冊もの本を薄い文庫本ほどの重さで持ち歩けます。',
+      what: '7インチの電子書籍リーダー\u2028画面が反射しにくく、何百冊もの本を薄い文庫本ほどの重さで持ち歩けます',
       why: '本を持っていくとかさばるので、紙の本じゃないほうがおすすめ！' }
   },
   {
@@ -236,7 +236,7 @@ const SHOP_ITEMS = [
       what: 'A small 65W wall charger that can power a laptop, a phone and a tablet from one plug.',
       why: 'A fast charger is useful in a pinch, so I recommend bringing one with a solid wattage!' },
     ja: { name: 'Anker Nano II 65W 充電器',
-      what: '小型の65W充電器。1つのコンセントから、ノートPC・スマホ・タブレットを充電できます。',
+      what: '小型の65W充電器\u20281つのコンセントから、ノートPC・スマホ・タブレットを充電できます',
       why: '充電が早くできるものを持っていたほうが、いざというときに役に立つので、ワット数がしっかりしているものを持っていくのをおすすめします！' }
   },
   {
@@ -245,8 +245,8 @@ const SHOP_ITEMS = [
       what: 'A 10,000mAh power bank with wireless charging. It clips onto a MagSafe phone with a magnet, so there is no cable to carry.',
       why: 'A power bank is a must! It’s reassuring to be able to charge whenever your battery runs out!' },
     ja: { name: 'Anker 10,000mAh モバイルバッテリー（MagSafe対応）',
-      what: '10,000mAhのワイヤレス充電対応バッテリー。MagSafe対応のスマホに磁石でくっつくので、ケーブルがいりません。',
-      why: 'モバイルバッテリーは必須！いつ充電がなくなっても、チャージできるようにしておくのが安心です！' }
+      what: '10,000mAhのワイヤレス充電対応バッテリー\u2028MagSafe対応のスマホに磁石でくっつくので、ケーブルがいりません',
+      why: 'モバイルバッテリーは必須\u2028いつ充電がなくなっても、チャージできるようにしておくのが安心です！' }
   },
   {
     id: 'tessan-adapter', icon: 'plug', img: 'assets/img/brands/tessan.png', category: 'tech', price: '', url: 'https://www.amazon.co.jp/TESSAN-%E8%B6%85%E8%96%84%E5%9E%8B%E6%97%85%E8%A1%8C%E7%94%A8%E3%82%B3%E3%83%B3%E3%82%BB%E3%83%B3%E3%83%88-2%E3%81%A4USB-C%E3%81%A81%E3%81%A4USB-A%E3%83%9D%E3%83%BC%E3%83%88%E4%BB%98%E3%81%8D-%E9%9B%BB%E6%BA%90%E5%A4%89%E6%8F%9B%E3%82%A2%E3%83%80%E3%83%97%E3%82%BF%E3%83%BC-%E4%B8%AD%E5%9B%BD%E3%81%AA%E3%81%A9%E3%81%AE%E5%9B%BD%E3%81%AB%E5%AF%BE%E5%BF%9C/dp/B0FZJYRLZW?linkCode=ll2&tag=shiyoutrave0d-22&linkId=fa2475406f255f51ce4a50abd416975c&ref_=as_li_ss_tl',
@@ -254,7 +254,7 @@ const SHOP_ITEMS = [
       what: 'A slim travel plug adapter with USB-C and USB ports, so one adapter covers the wall socket and your chargers.',
       why: 'The plug type is different on each continent, so make sure you can plug in anywhere!' },
     ja: { name: 'TESSAN 変換プラグ',
-      what: '薄型の旅行用変換プラグ。USB-CとUSBの差し込み口が付いていて、コンセントと充電をこれ1つで。',
+      what: '薄型の旅行用変換プラグ\u2028USB-CとUSBの差し込み口が付いていて、コンセントと充電をこれ1つで',
       why: '行く大陸によってプラグが違うので、どこでもさせるようにしておきましょう！' }
   },
 
@@ -265,7 +265,7 @@ const SHOP_ITEMS = [
       what: 'Overnight compression socks (Medi Qtto) that gently squeeze the legs to ease swelling after long flights.',
       why: 'If your legs get tired easily, or you get worn out from travelling, the swelling goes down quickly. I recommend them!' },
     ja: { name: 'メディキュット 着圧ソックス（寝ながら）',
-      what: 'メディキュットの着圧ソックス（寝ながらタイプ）。足を軽く締めて、長時間フライト後のむくみをやわらげます。',
+      what: 'メディキュットの着圧ソックス（寝ながらタイプ）\u2028足を軽く締めて、長時間フライト後のむくみをやわらげます',
       why: '足が疲れやすい方や、移動で疲れやすい方は、むくみがすぐ取れるのでおすすめです！' }
   },
   {
@@ -274,7 +274,7 @@ const SHOP_ITEMS = [
       what: 'A compact microfiber towel — dries quickly and packs small, for hostels with no towel, waterfalls or overnight trains.',
       why: 'Microfibre towels dry quickly, and the kind that folds down small is easy to use at the beach too. I recommend it!' },
     ja: { name: '4Monster コンパクトタオル（マイクロファイバー）',
-      what: 'コンパクトなマイクロファイバータオル。すぐ乾いて小さくなるので、タオルのないホステルや滝、夜行列車に。',
+      what: 'コンパクトなマイクロファイバータオル\u2028すぐ乾いて小さくなるので、タオルのないホステルや滝、夜行列車に',
       why: 'マイクロファイバーのタオルは乾きやすく、小さく折りたたみできるタイプは、ビーチにも使いやすいのでおすすめ！' }
   }
 ];

@@ -263,7 +263,7 @@ function renderList() {
                     return g.length ? '<h3 class="stay-region">' + r[L] + '</h3>' + g.map(card).join('') : '';
                   }).join('')
                 : '<p class="stay-empty">' +
-                  (L === 'ja' ? '該当する宿がありません。'
+                  (L === 'ja' ? '該当する宿がありません'
                               : 'Nothing matches that filter yet.') + '</p>';
 
   const n = list.length, pins = list.filter(pinnable).length;

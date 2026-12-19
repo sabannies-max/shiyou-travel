@@ -91,7 +91,7 @@
         (n.by || n.from || n.where ? '<figcaption class="sig">' + signature(n) + '</figcaption>' : '') +
         (n.unsure
           ? '<p class="nbq__flag">Some words here were hard to read — this transcription may be off.' +
-            '<span class="nbq__flag-ja">読み取りにくい箇所があり、書き起こしが正確でない可能性があります。</span></p>'
+            '<span class="nbq__flag-ja">読み取りにくい箇所があり、書き起こしが正確でない可能性があります</span></p>'
           : '') +
       '</figure>';
   }

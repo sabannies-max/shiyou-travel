@@ -15,21 +15,21 @@ const TOURS = [
     en: { name: 'Gion & Pontocho Food Tour with 13 Dishes', city: 'Kyoto',
           desc: 'An evening walking food tour through Gion and Pontocho. Starts at a local Shinto shrine, then two restaurants and thirteen dishes — with the history of Kyoto cuisine, and how it differs from Osaka and Tokyo, along the way.' },
     ja: { name: '祇園・先斗町 フードツアー（13品）', city: '京都',
-          desc: '祇園と先斗町を歩く夜のフードツアー。地元の神社から始まり、2軒のお店で13品。京料理の歴史と、大阪・東京との違いも案内します。' }
+          desc: '祇園と先斗町を歩く夜のフードツアー\u2028地元の神社から始まり、2軒のお店で13品\u2028京料理の歴史と、大阪・東京との違いも案内します' }
   },
   {
     id: 'kawaramachi-izakaya', price: '¥5,400', duration: '3 hours',
     en: { name: 'Kawaramachi Local Bar & Izakaya Crawl', city: 'Kyoto',
           desc: 'A small-group crawl through hidden izakayas and bars in Kawaramachi — sake, places most visitors never find, and an introduction to Japanese drinking culture.' },
     ja: { name: '河原町 ローカルバー・居酒屋めぐり', city: '京都',
-          desc: '河原町の隠れた居酒屋とバーを巡る少人数ツアー。日本酒、観光客がまず入らない店、そして日本の飲み文化の入口。' }
+          desc: '河原町の隠れた居酒屋とバーを巡る少人数ツアー\u2028日本酒、観光客がまず入らない店、そして日本の飲み文化の入口' }
   },
   {
     id: 'fish-market', price: '', duration: '',
     en: { name: 'Fish Market Street Food & Walking Tour', city: 'Kyoto',
           desc: 'A market walking tour — street food, the working side of a historic fish market, and how to eat your way through it.' },
     ja: { name: '市場ストリートフード＆ウォーキングツアー', city: '京都',
-          desc: '市場を歩くツアー。屋台グルメと、歴史ある魚市場の「働く顔」を巡ります。' }
+          desc: '市場を歩くツアー\u2028屋台グルメと、歴史ある魚市場の「働く顔」を巡ります' }
   }
 ];
 

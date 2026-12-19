@@ -6,7 +6,7 @@
   var SKIP = 'header,nav,footer,details,summary,.sitesearch,.inspire-bar,.vfilm,.lang,button,.btn,.more,[data-no-fold]';
 
   function balanced(html) {
-    var tags = ['a', 'strong', 'em', 'b', 'i'];
+    var tags = ['a', 'strong', 'em', 'b', 'i', 'span'];
     for (var i = 0; i < tags.length; i++) {
       var o = (html.match(new RegExp('<' + tags[i] + '[\\s>]', 'gi')) || []).length;
       var c = (html.match(new RegExp('</' + tags[i] + '>', 'gi')) || []).length;
@@ -16,9 +16,9 @@
   }
   /* index just after the first sentence end that keeps the tags balanced */
   function cut(html, l) {
-    var re = l === 'ja' ? /[。！？]/g : /[.!?](?=\s)/g, m;
+    var re = l === 'ja' ? /[。！？]|<br\s*\/?>/gi : /[.!?](?=\s)/g, m;
     while ((m = re.exec(html))) {
-      var at = m.index + 1;
+      var at = m.index + m[0].length;
       if (l === 'ja') while (html.charAt(at) === '」' || html.charAt(at) === '）') at++;
       if (balanced(html.slice(0, at)) && html.slice(at).replace(/<[^>]+>/g, '').trim().length > 12) return at;
     }

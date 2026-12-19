@@ -38,19 +38,19 @@ const LESSONS = [
   {
     name: 'Hayley', from: 'New Zealand', where: null, year: 2026,
     en: 'The cold water does not get warmer if you jump late. Jump!! and take every oppotunity. Travel the world. Don’t wait untill you feel ready because ready is a decision not a feeling.',
-    ja: '水に飛び込むのを先延ばしにしても、水は温かくなりません。思い切って飛び込み、あらゆるチャンスをつかんでください！世界を旅してください。準備ができるのを待つ必要はありません。準備ができているかどうかは、感情ではなく、自分で決めることだからです！'
+    ja: '水に飛び込むのを先延ばしにしても、水は温かくなりません\n思い切って飛び込み、あらゆるチャンスをつかんでください！世界を旅してください\n準備ができるのを待つ必要はありません\n準備ができているかどうかは、感情ではなく、自分で決めることだからです！'
   },
   {
     name: null, from: null, where: null, year: 2026,
     en: 'Wherever you are, you are never alone. Life is all around you. It’s always enough. Let it be.',
-    ja: 'どこにいても、あなたは一人ではありません。人生はあなたの周りに広がっています。今あるものをそのまま受け入れてください。'
+    ja: 'どこにいても、あなたは一人ではありません\n人生はあなたの周りに広がっています\n今あるものをそのまま受け入れてください'
   },
   {
     name: 'Noémie, quoting The Little Prince', from: 'France', where: null, year: 2026,
     /* The closing lines of a much longer passage — the whole thing is on
        notes.html. */
     en: 'There will always be another chance, another friend, another love, a new strength. For every ending there is always a new beginning…',
-    ja: 'また新しいチャンスや出会い、愛、そして強さが訪れます。どんな終わりにも、新しい始まりがあります。'
+    ja: 'また新しいチャンスや出会い、愛、そして強さが訪れます\nどんな終わりにも、新しい始まりがあります'
   }
 
 ];

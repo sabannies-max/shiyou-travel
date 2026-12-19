@@ -49,7 +49,7 @@ const STAYS = [
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
     lat: 41.876, lon: -87.626,
     en: { note: '4 stars: they don\'t really have events that everyone seemed to join.' },
-    ja: { note: '星4つ。みんなが参加するようなイベントは、あまりありませんでした。' }
+    ja: { note: '星4つ\u2028みんなが参加するようなイベントは、あまりありませんでした' }
   },
   {
     /* Added 2026-10-14 from her message; Hostelworld page she sent: https://www.hostelworld.com/hostels/p/71161/geneva-hostel/
@@ -60,7 +60,7 @@ const STAYS = [
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
     lat: 46.216, lon: 6.141,
     en: { note: '3 stars: free breakfast, but no curtains and no events.' },
-    ja: { note: '星3つ。朝食は無料ですが、カーテンがなく、イベントもありません。' }
+    ja: { note: '星3つ\u2028朝食は無料ですが、カーテンがなく、イベントもありません' }
   },
   {
     /* Added 2026-10-15 from her Google Maps link (place "From P", Hakuba). Glamping domes. */
@@ -78,7 +78,7 @@ const STAYS = [
     kind: 'hotel', stayed: true, solo: null, rating: '', price: '', url: '',
     lat: 34.296, lon: 136.811,
     en: { note: 'Good breakfast, and it\'s on the island — the pool is free to use.' },
-    ja: { note: '朝食がおいしくて、島の上にあります。プールは無料で使えます。' }
+    ja: { note: '朝食がおいしくて、島の上にあります\u2028プールは無料で使えます' }
   },
   {
     name: 'Sakaeya Ryokan', city: 'Nagano', country: 'Japan',

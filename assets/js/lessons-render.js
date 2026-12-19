@@ -47,7 +47,7 @@
         '</span>' +
         '<blockquote class="note__text note__text--blank">' +
           (L === 'ja'
-            ? 'その人が教えてくれたことを、その人の言葉のまま。'
+            ? 'その人が教えてくれたことを、その人の言葉のまま'
             : 'What they taught you, in their words.') +
         '</blockquote>' +
         '<figcaption class="note__by">' +
@@ -62,7 +62,7 @@
 
     return '<figure class="note" style="--tilt:' + tilt + 'deg">' +
       '<span class="note__tape" style="background:var(' + tape + ')" aria-hidden="true"></span>' +
-      '<blockquote class="note__text">' + escape(text) + '</blockquote>' +
+      '<blockquote class="note__text">' + escape(text).replace(/\r?\n/g, '<br>') + '</blockquote>' +
       (by ? '<figcaption class="note__by">' + escape(by) + '</figcaption>' : '') +
     '</figure>';
   }

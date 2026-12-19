@@ -132,7 +132,7 @@
       });
       hits.sort(function (a, b) { return b.s - a.s; });
       panel.textContent = '';
-      if (!hits.length) { panel.appendChild(el('p', 'sitesearch__none', L === 'ja' ? '見つかりませんでした。別の言葉で試してみてください。' : 'Nothing found. Try another word.')); return; }
+      if (!hits.length) { panel.appendChild(el('p', 'sitesearch__none', L === 'ja' ? '見つかりませんでした\u2028別の言葉で試してみてください' : 'Nothing found. Try another word.')); return; }
       hits.slice(0, 24).forEach(function (h) {
         var b = h.b;
         var a = el('a', 'sitesearch__hit');
@@ -142,7 +142,7 @@
         highlight(txt, snippet(b[L], terms), terms);
         a.appendChild(top); a.appendChild(txt); panel.appendChild(a);
       });
-      if (hits.length > 24) panel.appendChild(el('p', 'sitesearch__none', (L === 'ja' ? 'ほかにも ' : 'Plus ') + (hits.length - 24) + (L === 'ja' ? ' 件あります。言葉を足して絞ってください。' : ' more — add a word to narrow it down.')));
+      if (hits.length > 24) panel.appendChild(el('p', 'sitesearch__none', (L === 'ja' ? 'ほかにも ' : 'Plus ') + (hits.length - 24) + (L === 'ja' ? ' 件あります\u2028言葉を足して絞ってください' : ' more — add a word to narrow it down.')));
     });
   }
   input.addEventListener('focus', function () { build(); });

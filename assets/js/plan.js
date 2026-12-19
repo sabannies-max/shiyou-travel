@@ -443,7 +443,7 @@ function renderPlaces() {
 
   if (!list.length) {
     grid.innerHTML = '<p class="pl-empty">' +
-      (L === 'ja' ? '該当する場所がありません。' : 'Nothing matched. Try a different word.') + '</p>';
+      (L === 'ja' ? '該当する場所がありません' : 'Nothing matched. Try a different word.') + '</p>';
     return;
   }
 
@@ -680,7 +680,7 @@ function cardStays(cities) {
 }
 
 function cardPanel(which, cities, L) {
-  const none = '<p class="rt__empty">' + (L === 'ja' ? 'まだ載せていません。' : 'Nothing added here yet.') + '</p>';
+  const none = '<p class="rt__empty">' + (L === 'ja' ? 'まだ載せていません' : 'Nothing added here yet.') + '</p>';
   if (which === 'places') {
     const all = cardPlaces(cities);
     if (!all.length) return none;
