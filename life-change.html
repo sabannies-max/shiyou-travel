@@ -91,6 +91,17 @@ html[data-lang="ja"] .page-life #main .life-hero__photo h1{font-size:clamp(2rem,
 }
 @media(max-width:390px){.life-hero__photo{height:330px}.life-hero__actions .btn{width:100%}.life-cta-stars span:nth-child(2),.life-cta-stars span:nth-child(4){display:none}}
 @media(prefers-reduced-motion:reduce){.page-life #main *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Page-specific contrast and evenly spaced scallops. */
+.page-life #main .life-chapter-nav a{color:var(--life-burgundy)}
+.page-life #main .life-chapter-nav a:hover,.page-life #main .life-chapter-nav a:focus-visible{color:#fff;background:var(--life-burgundy)}
+.page-life .inspire-bar{background:#e5edf4!important;border-image:linear-gradient(90deg,#74172f,#74172f) 6!important}
+.page-life .inspire-bar .quick__icon{background:#e6d6a5!important;color:#74172f}
+.page-life .inspire-bar a.inspire-bar__btn:not([aria-current]){background:#fbf8f1;color:#74172f}
+.page-life .header .btn--primary{background:#74172f;color:#fff}
+@supports (mask:linear-gradient(#000,#000)){
+.life-frame{background:var(--frame);padding:15px;mask:linear-gradient(#000 0 0) center / calc(100% - 22px) calc(100% - 22px) no-repeat,radial-gradient(circle closest-side,#000 99%,transparent 100%) left top / 24px 24px round no-repeat,radial-gradient(circle closest-side,#000 99%,transparent 100%) left bottom / 24px 24px round no-repeat,radial-gradient(circle closest-side,#000 99%,transparent 100%) left top / 24px 24px no-repeat round,radial-gradient(circle closest-side,#000 99%,transparent 100%) right top / 24px 24px no-repeat round}
+}
 </style></head><body class="page-life"><a class="skip-link" href="#main"><span class="en">Skip to content</span><span class="ja">本文へスキップ</span></a><header class="header">
   <div class="container header__inner">
 
