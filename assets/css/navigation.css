@@ -44,3 +44,6 @@ body.page-life #main [id]{scroll-margin-top:0}
 html{scroll-padding-top:140px}
 }
 @media(max-width:380px){.header .nav__list{gap:.42rem}.header .nav__link{font-size:.62rem}}
+
+body.page-life .site-nav a.inspire-bar__btn.is-section{background:#74172f;color:white;border-color:#74172f}
+body.page-life .site-nav a.inspire-bar__btn[aria-current="page"]{background:#74172f;color:white;border-color:#74172f}
