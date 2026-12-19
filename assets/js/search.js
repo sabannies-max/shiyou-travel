@@ -3,7 +3,7 @@
    by the page scripts are included), collects the text in both languages and
    searches that in the browser. Nothing is sent anywhere. */
 (function () {
-  var PAGES = ['index.html','shop.html','checklist.html','plan.html','map.html','stays.html','tours.html','notes.html','about.html','airlines.html','backpacking.html','discounts.html','recommend.html','inspire.html','safety.html'];
+  var PAGES = ['index.html','shop.html','checklist.html','plan.html','map.html','stays.html','tours.html','notes.html','about.html','airlines.html','backpacking.html','discounts.html','recommend.html','life-change.html','safety.html','privacy.html'];
   var BLOCKS = 'h1,h2,h3,h4,p,li,td,summary,dt,dd,figcaption,.stay-card__name';
   var SKIP = 'header,nav,footer,script,style,.inspire-bar,.skip-link,.sitesearch,svg';
   var root = document.documentElement;
@@ -24,7 +24,7 @@
     '<div class="sitesearch__panel" hidden aria-live="polite"></div></div>';
   var anchor = document.querySelector('.inspire-bar') || document.querySelector('.header');
   if (!anchor) return;
-  if (anchor.classList.contains('inspire-bar')) anchor.parentNode.insertBefore(bar, anchor);
+  if (anchor.classList.contains('inspire-bar')) anchor.parentNode.insertBefore(bar, anchor.nextSibling);
   else anchor.parentNode.insertBefore(bar, anchor.nextSibling);
 
   var input = bar.querySelector('input'), panel = bar.querySelector('.sitesearch__panel'), clear = bar.querySelector('.sitesearch__clear');

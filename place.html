@@ -33,7 +33,7 @@
 </script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="b1d9bcc6-1948-4eeb-9cbe-c217370577b3" data-domains="shiyou-otake.netlify.app"></script>
 <script defer src="assets/js/track.js"></script>
-</head>
+<link rel="stylesheet" href="assets/css/navigation.css?v=20261219a"></head>
 <body class="page-plan">
 
 <a class="skip-link" href="#main">
@@ -42,7 +42,7 @@
 
 <header class="header">
   <div class="container header__inner">
-    <a class="logo" href="index.html">
+    <a class="logo" href="index.html" aria-label="Shiyou — Home" data-aria-en="Shiyou — Home" data-aria-ja="Shiyou — ホーム">
       <svg class="logo__mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path d="M12 2c1.6 4 3.4 6 7 7-3.6 1-5.4 3-7 7-1.6-4-3.4-6-7-7 3.6-1 5.4-3 7-7Z" fill="currentColor"/>
         <circle cx="19.5" cy="18.5" r="2" fill="currentColor" opacity=".55"/>
@@ -54,9 +54,7 @@
     </a>
 
     <nav class="nav" aria-label="Main" data-aria-en="Main" data-aria-ja="メインナビゲーション">
-      <ul class="nav__list" id="nav-list">
-        <li><a class="nav__link" href="about.html"><span class="en">About me</span><span class="ja">私について</span></a></li>
-      </ul>
+      <ul class="nav__list" id="nav-list"><li><a class="nav__link" href="index.html"><span class="en">Home</span><span class="ja">ホーム</span></a></li><li><a class="nav__link" href="about.html"><span class="en">About me</span><span class="ja">私について</span></a></li><li><a class="nav__link" href="inspire.html"><span class="en">All pages</span><span class="ja">全ページ</span></a></li></ul>
 
       <div class="lang" role="group" aria-label="Language" data-aria-en="Language" data-aria-ja="言語選択">
         <button class="lang__btn" data-lang="en" aria-pressed="true">EN</button>
@@ -70,22 +68,7 @@
   </div>
 </header>
 <!-- GROUP BAR — four paths, the same on every page; the row under it shows only the current path -->
-<nav class="inspire-bar" aria-label="Sections" data-aria-en="Sections" data-aria-ja="サイトメニュー">
-  <ul class="inspire-bar__list">
-    <li><a class="inspire-bar__btn" href="life-change.html"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/></svg></span><span><span class="en">New Version</span><span class="ja">新しい自分へ</span></span></a></li>
-    <li><a class="inspire-bar__btn" aria-current="page" href="index.html#finder"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg></span><span><span class="en">Find a place</span><span class="ja">旅先を探す</span></span></a></li>
-    <li><a class="inspire-bar__btn" href="shop.html"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></svg></span><span><span class="en">Get ready</span><span class="ja">旅の準備をする</span></span></a></li>
-    <li><a class="inspire-bar__btn" href="stays.html"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19V6M3 15h18v4M21 15v-2.5a3 3 0 0 0-3-3h-7V15"/><circle cx="7" cy="11.5" r="1.7"/></svg></span><span><span class="en">Stay & do</span><span class="ja">宿泊・現地体験</span></span></a></li>
-    <li><a class="inspire-bar__btn" href="index.html#safety"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span><span class="en">Stay safe</span><span class="ja">旅の安全対策</span></span></a></li>
-  </ul>
-  <ul class="inspire-bar__list inspire-bar__sub">
-    <li><a class="inspire-bar__btn inspire-bar__btn--sub" href="index.html#finder"><span><span class="en">Find your destination</span><span class="ja">旅先診断</span></span></a></li>
-    <li><a class="inspire-bar__btn inspire-bar__btn--sub" href="index.html#destinations"><span><span class="en">Favourite places</span><span class="ja">お気に入りの場所</span></span></a></li>
-    <li><a class="inspire-bar__btn inspire-bar__btn--sub" href="plan.html"><span><span class="en">Travel routes</span><span class="ja">旅のルート</span></span></a></li>
-    <li><a class="inspire-bar__btn inspire-bar__btn--sub" href="recommend.html"><span><span class="en">My picks</span><span class="ja">私のおすすめ</span></span></a></li>
-    <li><a class="inspire-bar__btn inspire-bar__btn--sub" href="map.html"><span><span class="en">The map</span><span class="ja">地図</span></span></a></li>
-  </ul>
-</nav>
+<nav class="inspire-bar site-nav" aria-label="Sections" data-aria-en="Sections" data-aria-ja="サイトメニュー"><div class="site-nav__inner"><ul class="inspire-bar__list site-nav__primary"><li><a class="inspire-bar__btn" href="life-change.html"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/></svg></span><span><span class="en">New Version</span><span class="ja">新しい自分へ</span></span></a></li><li><a class="inspire-bar__btn is-section" href="index.html#finder"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg></span><span><span class="en">Find a place</span><span class="ja">旅先を探す</span></span></a></li><li><a class="inspire-bar__btn" href="shop.html"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></svg></span><span><span class="en">Get ready</span><span class="ja">旅の準備をする</span></span></a></li><li><a class="inspire-bar__btn" href="stays.html"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19V6M3 15h18v4M21 15v-2.5a3 3 0 0 0-3-3h-7V15"/><circle cx="7" cy="11.5" r="1.7"/></svg></span><span><span class="en">Stay &amp; do</span><span class="ja">宿泊・現地体験</span></span></a></li><li><a class="inspire-bar__btn" href="safety.html"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span><span class="en">Stay safe</span><span class="ja">旅の安全対策</span></span></a></li></ul><ul class="inspire-bar__list inspire-bar__sub " aria-label="Find a place"><li><a class="inspire-bar__btn inspire-bar__btn--sub" href="index.html#finder"><span class="en">Destination quiz</span><span class="ja">旅先診断</span></a></li><li><a class="inspire-bar__btn inspire-bar__btn--sub" href="index.html#destinations"><span class="en">Favourite places</span><span class="ja">お気に入りの旅先</span></a></li><li><a class="inspire-bar__btn inspire-bar__btn--sub" href="recommend.html"><span class="en">My picks</span><span class="ja">私のおすすめ</span></a></li><li><a class="inspire-bar__btn inspire-bar__btn--sub" href="plan.html"><span class="en">Travel routes</span><span class="ja">旅のルート</span></a></li><li><a class="inspire-bar__btn inspire-bar__btn--sub" href="backpacking.html"><span class="en">Backpacking</span><span class="ja">バックパック旅</span></a></li><li><a class="inspire-bar__btn inspire-bar__btn--sub" href="map.html"><span class="en">Travel map</span><span class="ja">旅の地図</span></a></li></ul></div></nav>
 
 
 <main id="main">
@@ -156,8 +139,8 @@
 <script src="assets/js/place-guide.js?v=20260914e"></script>
 <script src="assets/js/place.js?v=20261101a"></script>
 
-<script src="assets/js/search.js?v=20261219" defer></script>
-<script defer src="assets/js/qlinks.js?v=20261104a"></script>
+<script src="assets/js/search.js?v=20261219-nav" defer></script>
+
 <script defer src="assets/js/site-language.js?v=20261219"></script>
 </body>
 </html>
