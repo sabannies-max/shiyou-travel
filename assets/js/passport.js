@@ -42,12 +42,10 @@ const PASSPORT = [
    -------------------------------------------------------------------------- */
 
 function paintPassportCounts() {
-  /* Japan is home, so it is kept on the map but left out of every count.
-     A country with solo: false is left out of the solo count. Since 2026-11-01:
-     17 countries, 16 solo — Canada was not a solo trip (her words). */
+  /* Count all 18 visited countries, including Japan; Canada was not a solo trip. The city total continues to exclude Japan. */
   var abroad = PASSPORT.filter(function (c) { return c.en !== 'Japan'; });
-  var countries = abroad.length;
-  var solo = abroad.filter(function (c) { return c.solo !== false; }).length;
+  var countries = PASSPORT.length;
+  var solo = PASSPORT.filter(function (c) { return c.solo !== false; }).length;
   var cities = abroad.reduce(function (n, c) {
     return n + ((c.places && c.places.length) || 0);
   }, 0);

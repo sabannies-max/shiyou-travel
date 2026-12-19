@@ -5,9 +5,9 @@
   var home = /(^|\/)(index\.html)?$/.test(location.pathname);
   var f = home ? '#finder' : 'index.html#finder';
   var items = [
-    [f, 'Find your destination', '行き先を診断する', true],
+    [f, 'Find your destination', 'あなたにぴったりの旅先は？', true],
     ['recommend.html', 'My picks', '私のおすすめ'],
-    ['shop.html', 'Get ready', '準備する'],
+    ['shop.html', 'Get ready', '旅の準備をする'],
     ['stays.html', 'Stays', '宿'],
     ['discounts.html', 'Discounts', '割引情報'],
     ['safety.html', 'Safety guide', '安全ガイド'],
