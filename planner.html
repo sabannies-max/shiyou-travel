@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-title-en="Travel Planner — Shiyou Travel" data-title-ja="旅の計画ツール — Shiyou Travel">Travel Planner — Shiyou Travel</title>
+<meta name="description" content="Plan a travel budget, compare destinations, save favourites and prepare for your trip step by step.">
+<link rel="canonical" href="https://shiyou-travel.pages.dev/planner">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shiyou Travel">
+<meta property="og:title" content="Travel Planner — Shiyou Travel">
+<meta property="og:description" content="Budget, compare and prepare for your trip in one place.">
+<meta property="og:url" content="https://shiyou-travel.pages.dev/planner">
+<meta property="og:image" content="https://shiyou-travel.pages.dev/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Shippori+Mincho+B1:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/css/style.css?v=20261104c">
+<link rel="stylesheet" href="assets/css/stickers.css?v=20260914e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23A03E57'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%23FAF6EE' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+  
+  
+
+
+
+<link rel="stylesheet" href="assets/css/navigation.css?v=20261219a"><link rel="stylesheet" href="/assets/css/launch-polish.css?v=20261220-finish">
+<link rel="stylesheet" href="assets/css/planner.css?v=20261220a"></head>
+<body class="page-planner">
+
+<a class="skip-link" href="#main">
+  <span class="en">Skip to content</span><span class="ja">本文へスキップ</span>
+</a>
+
+<header class="header">
+  <div class="container header__inner">
+    <a class="logo" href="index.html" aria-label="Shiyou — Home" data-aria-en="Shiyou — Home" data-aria-ja="Shiyou — ホーム">
+      <svg class="logo__mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2c1.6 4 3.4 6 7 7-3.6 1-5.4 3-7 7-1.6-4-3.4-6-7-7 3.6-1 5.4-3 7-7Z" fill="currentColor"/>
+        <circle cx="19.5" cy="18.5" r="2" fill="currentColor" opacity=".55"/>
+      </svg>
+      Shiyou
+      <span class="logo__tag"><span class="en">All pages</span><span class="ja">サイトメニュー</span></span>
+    </a>
+
+    <nav class="nav" aria-label="Main" data-aria-en="Main" data-aria-ja="メインナビゲーション">
+      <ul class="nav__list" id="nav-list"><li><a class="nav__link" href="index.html"><span class="en">Home</span><span class="ja">ホーム</span></a></li><li><a class="nav__link" href="about.html"><span class="en">About me</span><span class="ja">私について</span></a></li><li><a class="nav__link" href="inspire.html"><span class="en">All pages</span><span class="ja">全ページ</span></a></li></ul>
+      <div class="lang" role="group" aria-label="Language" data-aria-en="Language" data-aria-ja="言語選択">
+        <button class="lang__btn" data-lang="en" aria-pressed="true">EN</button>
+        <button class="lang__btn" data-lang="ja" aria-pressed="false">日本語</button>
+      </div>
+      <a class="btn btn--primary btn--sm" href="consult.html">
+        <span class="en">Ask Shiyou</span><span class="ja">相談する</span>
+      </a>
+    </nav>
+  </div>
+</header>
+<!-- GROUP BAR — four paths, the same on every page; the row under it shows only the current path -->
+<nav class="inspire-bar site-nav" aria-label="Sections" data-aria-en="Sections" data-aria-ja="サイトメニュー"><div class="site-nav__inner"><ul class="inspire-bar__list site-nav__primary"><li><a class="inspire-bar__btn" href="life-change.html"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/></svg></span><span><span class="en">New Version</span><span class="ja">新しい自分へ</span></span></a></li><li><a class="inspire-bar__btn" href="index.html#finder"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg></span><span><span class="en">Find a place</span><span class="ja">旅先を探す</span></span></a></li><li><a class="inspire-bar__btn" href="shop.html"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></svg></span><span><span class="en">Get ready</span><span class="ja">旅の準備をする</span></span></a></li><li><a class="inspire-bar__btn" href="stays.html"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19V6M3 15h18v4M21 15v-2.5a3 3 0 0 0-3-3h-7V15"/><circle cx="7" cy="11.5" r="1.7"/></svg></span><span><span class="en">Stay &amp; do</span><span class="ja">宿泊・現地体験</span></span></a></li><li><a class="inspire-bar__btn" href="safety.html"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span><span class="en">Stay safe</span><span class="ja">旅の安全対策</span></span></a></li></ul></div></nav><nav class="quick-directory" aria-label="Quick access" data-aria-en="Quick access" data-aria-ja="よく使うページ"><div class="container quick-directory__row"><a href="airlines.html"><span class="en">Airlines</span><span class="ja">航空会社</span></a><a href="discounts.html"><span class="en">Travel deals</span><span class="ja">旅行割引</span></a><a href="backpacking.html"><span class="en">Backpacking</span><span class="ja">バックパッカー</span></a><a href="life-change.html#journal"><span class="en">Journal</span><span class="ja">ジャーナル</span></a><a href="map.html#shots"><span class="en">Photos</span><span class="ja">旅の写真</span></a><a href="consult.html"><span class="en">Consultation</span><span class="ja">旅の相談</span></a><button class="simple-view" type="button" aria-pressed="false"><span class="en">Simple view</span><span class="ja">シンプル表示</span></button></div></nav>
+
+<main id="main" class="planner-main"><div class="container planner-shell">
+<header class="planner-hero"><h1 class="display display--xl"><span class="en">Plan your next adventure</span><span class="ja">次の旅を計画しよう</span></h1><p><span class="en">Budget, compare, save and get ready — one step at a time</span><span class="ja">予算・旅先比較・お気に入り・旅行準備を、ひとつずつ進めましょう！</span></p><nav class="planner-tabs" aria-label="Planner tools"><a class="planner-link" href="#budget"><span class="en">Budget</span><span class="ja">予算シミュレーター</span></a><a class="planner-link" href="#compare"><span class="en">Compare</span><span class="ja">旅行先の比較</span></a><a class="planner-link" href="#saved"><span class="en">Saved places</span><span class="ja">お気に入り</span></a><a class="planner-link" href="#adhd"><span class="en">ADHD checklist</span><span class="ja">ADHD旅行準備リスト</span></a></nav></header>
+<p class="planner-note"><span class="en">Your planner is kept in this browser only. No account or sync is required. Clearing site data removes saved items.</span><span class="ja">入力内容はこのブラウザ内に保存されます<br>アカウント登録は不要ですが、端末間の同期はなく、ブラウザのデータを消去すると保存内容も消えます</span></p><p id="planner-warning" class="planner-note" hidden role="status"><span class="en">Browser storage is unavailable — changes will last only while this page is open.</span><span class="ja">保存機能が利用できないため、ページを開いている間のみ入力内容が保持されます</span></p>
+<section class="planner-panel" id="budget"><h2><span class="en">Travel budget simulator</span><span class="ja">旅行予算シミュレーター</span></h2><p><span class="en">Enter your own estimated costs in JPY. Leave unknown amounts blank or zero and add them later.</span><span class="ja">予想費用を日本円で入力してください<br>未確定の費用は空欄または0円にして後から追加できます</span></p>
+<div class="planner-budget"><form id="budget-form" class="planner-fields" autocomplete="off"><label for="p-days"><span class="en">Travel days</span><span class="ja">旅行日数</span><input id="p-days" name="days" type="number" inputmode="numeric" min="1" max="365" step="1" value="7"></label><label for="p-nights"><span class="en">Nights</span><span class="ja">宿泊日数</span><input id="p-nights" name="nights" type="number" inputmode="numeric" min="0" max="365" step="1" value="6"></label><label for="p-people"><span class="en">Travellers</span><span class="ja">人数</span><input id="p-people" name="people" type="number" inputmode="numeric" min="1" max="99" step="1" value="1"></label><label for="p-target"><span class="en">Total budget (JPY)</span><span class="ja">予算上限（円）</span><input id="p-target" name="target" type="number" inputmode="numeric" min="0" max="100000000" step="1" value="100000"></label><label for="p-flight"><span class="en">Flights / person (JPY)</span><span class="ja">航空券・1人分（円）</span><input id="p-flight" name="flight" type="number" inputmode="numeric" min="0" max="100000000" step="1" value="0"></label><label for="p-stay"><span class="en">Accommodation / person / night (JPY)</span><span class="ja">宿泊費・1人1泊（円）</span><input id="p-stay" name="stay" type="number" inputmode="numeric" min="0" max="100000000" step="1" value="0"></label><label for="p-food"><span class="en">Food / person / day (JPY)</span><span class="ja">食費・1人1日（円）</span><input id="p-food" name="food" type="number" inputmode="numeric" min="0" max="100000000" step="1" value="0"></label><label for="p-transport"><span class="en">Local transport / person / day (JPY)</span><span class="ja">現地交通費・1人1日（円）</span><input id="p-transport" name="transport" type="number" inputmode="numeric" min="0" max="100000000" step="1" value="0"></label><label for="p-activities"><span class="en">Activities / person (JPY)</span><span class="ja">観光・体験費・1人分（円）</span><input id="p-activities" name="activities" type="number" inputmode="numeric" min="0" max="100000000" step="1" value="0"></label><label for="p-insurance"><span class="en">Insurance & visa / person (JPY)</span><span class="ja">保険・ビザ・1人分（円）</span><input id="p-insurance" name="insurance" type="number" inputmode="numeric" min="0" max="100000000" step="1" value="0"></label><label for="p-other"><span class="en">Other / whole group (JPY)</span><span class="ja">その他・全員分（円）</span><input id="p-other" name="other" type="number" inputmode="numeric" min="0" max="100000000" step="1" value="0"></label><label for="p-buffer"><span class="en">Emergency buffer (%)</span><span class="ja">予備費（%）</span><input id="p-buffer" name="buffer" type="number" inputmode="numeric" min="0" max="100" step="1" value="10"></label><button type="button" id="budget-reset" class="planner-button secondary"><span class="en">Reset budget</span><span class="ja">予算をリセット</span></button></form><aside class="planner-receipt" aria-live="polite"><span><span class="en">Estimated total</span><span class="ja">旅行費用の合計</span></span><strong id="budget-total">¥0</strong><dl id="budget-breakdown"></dl><p id="budget-remaining"></p><small><span class="en">An estimate only — check current quotes before booking.</span><span class="ja">概算です<br>予約前に実際の料金をご確認ください</span></small></aside></div></section>
+<section class="planner-panel" id="compare"><h2><span class="en">Compare destinations</span><span class="ja">旅行先の比較</span></h2><p><span class="en">Choose up to three destinations. Daily costs are the site's existing planning estimates, not live prices. Missing values are left blank.</span><span class="ja">最大3か所の旅先を比較できます<br>1日あたりの費用は既存ガイドの目安で、現在の価格ではありません<br>未掲載の項目は未確認と表示します</span></p><div id="compare-selects" class="planner-selects"></div><label class="planner-inline"><span class="en">Days to compare</span><span class="ja">比較する旅行日数</span><input id="compare-days" type="number" min="1" max="365" value="7" inputmode="numeric"></label><div id="compare-results" class="planner-results" aria-live="polite"></div></section>
+<section class="planner-panel" id="saved"><h2><span class="en">Your saved places</span><span class="ja">自分のお気に入り</span></h2><p><span class="en">Save destinations from the home page or this list. Add them to your comparison anytime.</span><span class="ja">トップページやこちらの一覧から旅先を保存できます<br>保存した旅先はいつでも比較に追加できます！</span></p><div id="saved-results" class="planner-results"></div><details class="planner-details"><summary><span class="en">Browse all destinations to save</span><span class="ja">旅先の一覧から追加</span></summary><div id="saved-catalog" class="planner-catalog"></div></details></section>
+<section class="planner-panel" id="adhd"><h2><span class="en">ADHD-friendly travel checklist</span><span class="ja">ADHDフレンドリーな旅行準備リスト</span></h2><p><span class="en">Start with one small action. Your progress is saved automatically.</span><span class="ja">まずはひとつだけで大丈夫です<br>チェック状況は自動で保存されます！</span></p><div class="planner-progress"><progress id="task-progress" max="18" value="0"></progress><strong id="task-count">0 / 18</strong></div><div class="planner-next"><span><span class="en">Next small step</span><span class="ja">次にやること</span></span><strong id="task-next"></strong><button type="button" id="task-done" class="planner-button"><span class="en">Done!</span><span class="ja">できた！</span></button></div><div class="planner-task-actions"><button type="button" id="task-filter" aria-pressed="false" class="planner-button secondary"><span class="en">Show unfinished only</span><span class="ja">未完了だけ表示</span></button><button type="button" id="task-reset" class="planner-button secondary"><span class="en">Reset checklist</span><span class="ja">チェックをリセット</span></button></div><div id="task-groups"></div><p><a class="planner-link" href="safety.html"><span class="en">Read safety guide</span><span class="ja">安全対策ガイド</span></a><a class="planner-link" href="checklist.html"><span class="en">Hostel checklist</span><span class="ja">ホステルのチェックリスト</span></a></p></section></div></main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__bottom" style="margin-top:0;border-top:0;padding-top:0">
+      <span>© <span id="year">2026</span> Shiyou</span> <a href="privacy.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px"><span class="en">Privacy</span><span class="ja">プライバシー</span></a>
+      <span class="socials" style="gap:.6rem">
+        <a href="https://www.instagram.com/shiyou_1019/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="mailto:sabannies@gmail.com" aria-label="Email" data-aria-en="Email" data-aria-ja="メール">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        </a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  function setLang(l) {
+    root.setAttribute('data-lang', l);
+    root.setAttribute('lang', l === 'ja' ? 'ja' : 'en');
+    try { localStorage.setItem('shiyou-lang', l); } catch (e) {}
+    document.querySelectorAll('.lang__btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.lang === l));
+    });
+  }
+  document.querySelectorAll('.lang__btn').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.dataset.lang); });
+  });
+  try {
+    var saved = localStorage.getItem('shiyou-lang');
+    if (saved === 'ja' || saved === 'en') setLang(saved);
+  } catch (e) {}
+})();
+</script>
+
+<script src="assets/js/search.js?v=20261220-finish" defer></script>
+
+<script defer src="assets/js/site-language.js?v=20261220-launch"></script>
+<script defer src="assets/js/planner.js?v=20261220a"></script>
+</body>
+</html>

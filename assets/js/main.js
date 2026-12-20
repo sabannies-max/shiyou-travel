@@ -831,6 +831,7 @@ function renderDestinations() {
         '<span class="card__country">' + c.country + '</span>' +
         '<h3 class="card__title">' + c.name + '</h3>' +
         '<p class="card__desc">' + sp.head + '</p>' +
+        '<button type="button" class="traveller-save" data-traveller-save="' + d.id + '" aria-pressed="false">' + (L === 'ja' ? '♡ お気に入りに保存' : '♡ Save place') + '</button>' +
         (tags ? '<div class="tags">' + tags + '</div>' : '') +
         (moreHtml ? '<details class="more"><summary>' + (L === 'ja' ? '詳しく見る' : 'See the details') + '</summary>' + moreHtml + '</details>' : '') +
       '</div>' +
