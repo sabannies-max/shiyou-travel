@@ -378,7 +378,7 @@ function geoName(c) {
 function renderCrumbs() {
   const el = document.querySelector('#crumbs');
   const L = lang();
-  const scope = MAP_PLACES;
+  const scope = MAP_PLACES.filter(p=>!state.list||p.list===state.list);
 
   let html = '<button type="button" class="crumb" data-level="world" aria-pressed="' +
              (!state.country) + '">' + (L === 'ja' ? '世界' : 'World') +
@@ -665,7 +665,7 @@ function initMap() {
     refresh(true);
   });
 
-  document.querySelector('#map-list-filter').addEventListener('change', function(e) { state.list=e.target.value; state.type=''; state.sel=null; document.querySelector('#mpanel').innerHTML=''; refresh(true); });
+  document.querySelector('#map-list-filter').addEventListener('change', function(e) { state.list=e.target.value; state.country=''; state.city=''; state.type=''; state.sel=null; document.querySelector('#mpanel').innerHTML=''; refresh(true); });
   document.querySelector('#mtypes').addEventListener('click', function (e) {
     const b = e.target.closest('.m-type');
     if (!b) return;

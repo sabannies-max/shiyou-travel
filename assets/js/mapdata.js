@@ -377,9 +377,7 @@ want	Indonesia	Bali	Lay Day Uluwatu Surf & Party Hostel	4.8	Hostel	stay	-8.815	1
 want	Indonesia	Gili & Lombok	Atlas Gili Trawangan	4.3	Hostel	stay	-8.353	116.041
 want	Indonesia	Bali	The Farm Hostel	4.4	Hostel	stay	-8.646	115.138
 want	Cambodia	Siem Reap	POKEBAR Siem Reap	4.8	Hawaiian	food	13.356	103.850
-want	Vietnam	Hoi An	Tiêm Chủng Long Châu Hội An	4.9	Wellness center	wellness	15.883	108.329
 want	Vietnam	Hoi An	Morning Glory Original	4.2	Vietnamese	food	15.877	108.328
-want	Vietnam	Hoi An	32duong Lê Lợi		Hội An	practical	15.878	108.328
 want	Vietnam	Hoi An	Wind & Moon Restaurant & Bar	4.5	Restaurant	food	15.913	108.342
 want	Vietnam	Hoi An	Dolphin Kitchen & Bar	4.5	Restaurant	food	15.913	108.342
 want	Vietnam	Hoi An	Sugarcane, smoothies and juice	5.0	Juice	food	15.878	108.332
@@ -408,7 +406,6 @@ want	Japan	Kyoto	Neshop	4.3	Izakaya	nightlife	34.984	135.731
 want	Japan	Kyoto	HAMID KEBAB	4.0	Kebab shop	food	35.008	135.770
 want	Japan	Kyoto	MUSIC BAR -MINATO-	4.9	Bar	nightlife	35.005	135.771
 want	Japan	Kyoto	kazubar	4.9	Bar	nightlife	35.006	135.770
-want	Japan	Kyoto	388 Motohonnojicho		Nakagyo Ward, Kyoto	practical	35.007	135.754
 want	Japan	Tokyo	コインロッカー K-2570	3.0	Coin operated locker	practical	35.658	139.695
 want	Japan	Kyoto	bar moon walk kawaramachi	4.6	Bar	nightlife	35.008	135.770
 want	Japan	Kyoto	Cafe/Bar OIL	4.1	Bar	nightlife	35.009	135.771
@@ -495,7 +492,6 @@ want	Japan	Kyoto	Komugito			food	35.038	135.737
 want	Japan	Osaka	石窯イタリア居酒屋チェルピーナ邸 心斎橋			nightlife	34.665	135.504
 want	Japan	Osaka	粉もん太郎			food	34.665	135.504
 want	Japan	Kyoto	BAR PILLARS			nightlife	35.006	135.771
-want	Japan	Osaka	合同会社 山久商会 大阪倉庫			practical	34.605	135.549
 want	Japan	Kyoto	Trattoria & Lokanta, Nagagutsu DAL1119			food	35.032	135.749
 want	Japan	Nagano	がんだて公園			attraction	36.135	138.037
 want	Japan	Kyoto	高ボッチ高原			attraction	35.011	135.766

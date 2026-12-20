@@ -257,7 +257,6 @@ function card(s) {
 function renderList() {
   const L = lang();
   const list = visible();
-  document.getElementById('stay-count').textContent=list.length+(L==='ja'?' 件':' stays');
   document.getElementById('stay-list').innerHTML =
     list.length ? REGIONS.concat([{ key: 'other', en: 'Elsewhere', ja: 'そのほか' }]).map(function (r) {
                     const g = list.filter(s => regionOf(s) === r.key);
