@@ -1,6 +1,5 @@
 plugins = []
 headers = []
-redirects = []
 
 [functions]
 
@@ -23,3 +22,272 @@ publishOrigin = "default"
     [build.processing.js]
 
   [build.services]
+[[redirects]]
+from = "/assets/img/shots/albisola-5.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/bangkok-a02.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/bangkok-a14.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/chiang-mai-a17.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/chiang-rai-a12.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/chiang-rai-a13.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/ha-giang-11.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/hoi-an-a21.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/istanbul-a02.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/istanbul-a04.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/istanbul-a10.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/izmit-3.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/kyoto-1.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/kyoto-4.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/kyoto-5.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/lombok-a10.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/lombok-a11.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/luang-prabang-a07.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/luang-prabang-a12.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/mie-05.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/mie-06.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/mie-07.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/mie-13.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/mie-14.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/monaco-a01.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/monaco-a06.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/nagano-2.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/nice-a03.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/sapa-a03.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/sapa-a04.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/siargao-p4.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/strasbourg-a02.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/strasbourg-a05.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/strasbourg-a07.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/venice-a07.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/venice.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shots/vientiane-a01.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/ha-giang.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/hoi-an.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/istanbul.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/izmit.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/koh-tao.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/nusa-penida.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/shiyou.jpg"
+to = "/map.html#shots"
+status = 302
+force = true
+
+[[redirects]]
+from = "/assets/img/siem-reap.jpg"
+to = "/map.html#shots"
+status = 302
+force = true

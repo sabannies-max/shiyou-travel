@@ -1,10 +1,10 @@
 /* ==========================================================================
-   MAP DATA — every saved place, from both Google Maps lists.
+   MAP DATA — travel-related saves from both lists.
 
-   been : places Shiyou has visited and recommends   (from "Favorites")
+   been : saved favourites (visits not verified)   (from "Favorites")
    want : places she has saved but not been to yet   (from "Want to go")
 
-   The two are never mixed in the UI: only `been` places are recommendations.
+   The UI labels the two saved lists separately.
    Chain venues (McDonald's, Starbucks, Target …) and stray "Dropped pin"
    entries were removed. City is the nearest known city centre within 45km.
 
@@ -30,7 +30,6 @@ been	Laos	Luang Prabang	Two Little Birds Cafe	4.6	Vegetarian restaurant	food	19.
 been	Thailand	Chiang Rai	Saints Bar & Grill	4.9	Restaurant	food	19.907	99.831
 been	Thailand	Chiang Rai	Steves Hangover bar	4.5	Bar	nightlife	19.883	99.616
 been	Thailand	Chiang Rai	Khun Korn Waterfall	4.6	National park	nature	19.883	99.616
-been	Thailand	Chiang Mai	Umbrella Pharma	4.7	Permanently closed	practical	18.788	98.994
 been	Thailand	Chiang Mai	Giving Tree Massage	4.6	Thai massage therapist	wellness	18.789	98.985
 been	Thailand	Chiang Mai	Yook Samai	4.2	Restaurant	food	18.778	98.954
 been	Thailand	Chiang Mai	Beanbag coffee	4.9	Coffee shop	food	18.778	98.954
@@ -108,7 +107,6 @@ been	France	Geneva	Crêperie du Molard	4.6	Crêperie	food	46.203	6.149
 been	Switzerland	Montreux	Rochers de Naye	4.7	Mountain peak	nature	46.432	6.976
 been	Italy	Turin	El Patrón Lounge Bar Risto	4.6	Small Plates	food	45.069	7.655
 been	Italy	Albisola	Panetteria Garbarini	4.3	Bakery	food	44.330	8.514
-been	Italy	Genoa	Palazzo Spinola di san Luca-Gentile	4.3	Permanently closed	practical	44.410	8.930
 been	Italy	Savona	Foocaccia Food and Drink	4.7	Bakery	food	44.305	8.484
 been	Italy	Savona	Priamar Fortress	4.4	Fortress	attraction	44.305	8.484
 been	Italy	Albisola	La Bottega del Pane	4.3	Bakery	food	44.333	8.512
@@ -116,7 +114,6 @@ been	Italy	Albisola	Fügassa & Caffè, Panetteria Albisola	4.4	Bakery	food	44.33
 been	Italy	Albisola	Clapsy	4.1	Restaurant	food	44.330	8.514
 been	Italy	Albisola	Tasty chicken Pizza Kebab Fast Food	4.1	Pan Asian	food	44.330	8.514
 been	Italy	Savona	Sushiko	4.0	Sushi	food	44.300	8.463
-been	Türkiye	Istanbul	Afiyet Lokanta	4.7	Permanently closed	practical	40.990	29.026
 been	Türkiye	Istanbul	MAYAMİR ACCESSORIES AND JEWELRY	4.5	Fashion accessories store	shopping	40.990	29.025
 been	Italy	Milan	Spontini	3.7	Pizza	food	45.486	9.203
 been	Italy	Venice	Saint Mark's Basilica	4.7	Basilica	attraction	45.434	12.340
@@ -143,7 +140,6 @@ been	Türkiye	Istanbul	The Blue Mosque	4.7	Mosque	attraction	41.005	28.977
 been	Türkiye	Istanbul	Karaköy Güllüoğlu - Nadir Güllü	4.4	Dessert shop	food	41.025	28.981
 been	Japan	Kyoto	8black birds cafe nanajyo kawaramachi	4.4	Coffee shop	food	34.990	135.764
 been	Japan	Kyoto	Kyoto Gyoza enen Gion Main Branch	4.9	Mandarin restaurant	food	35.003	135.773
-been	Japan	Amanohashidate	海味鮮 やま鮮	3.9	Permanently closed	practical	35.538	135.194
 been	Japan	Nagano	St.Cousair Winery Restaurant	4.5	European	food	36.765	138.263
 been	Japan	Nagano	Kozushi	4.9	Sushi	food	36.734	138.432
 been	Japan	Nagano	Iizuna Lake	4.1	Nature preserve	nature	36.700	138.130
@@ -179,7 +175,6 @@ been	Japan	Kyoto	BURLESQUE BeautySalon&Eatspace	4.7	Hamburger	food	34.990	135.73
 been	Japan	Kyoto	glänta Kyoto Sanjo Kawaramachi	4.9	Fashion accessories store	shopping	35.009	135.770
 been	USA	Charlotte	Ice Skating @ USNWC	4.5	Ice skating rink	attraction	35.271	-81.006
 been	Japan	Kyoto	Pizzeria Marita	4.4	Pizza	food	35.006	135.763
-been	Japan	Kyoto	Akubi coffee	4.9	Permanently closed	practical	35.030	135.769
 been	Japan	Kyoto	CRAFTBEER&KYOTO ITALIAN 100K	3.8	Beer hall	nightlife	34.989	135.761
 been	Japan	Kyoto	インド・ネパール料理 ガンガ	4.3	Indian	food	34.940	135.764
 been	Japan	Kyoto	Rokkaku Kitchen 109	4.3	Syokudo and Teishoku restaurant	food	35.007	135.759
@@ -202,7 +197,6 @@ been	Japan	Kyoto	バケット くずはモール店			shopping	34.998	135.779
 been	Japan	Kyoto	Nittodo & Kyoto Cafe			food	34.982	135.755
 been	Japan	Kyoto	上高地			nature	35.030	135.755
 been	Japan	Kyoto	エベレストカフェ& バル everest cafe			nightlife	35.030	135.746
-been	Japan	Kyoto	Ikeda Internal Medicine Oike Clinic			practical	35.011	135.766
 been	Japan	Kyoto	Gorkha durbar Kyoto			food	35.028	135.743
 been	Japan	Kyoto	PIZZA MONSTAR MIGI			food	35.007	135.732
 been	Japan	Kyoto	Everest dining			food	35.074	135.787
@@ -459,7 +453,6 @@ want	Türkiye	Istanbul	Macrocenter	3.4	Supermarket	shopping	41.016	28.964
 want	Türkiye	Istanbul	Suleymaniye Mosque	4.9	Mosque	attraction	41.016	28.964
 want	Türkiye	Istanbul	Hagia Sophia Grand Mosque	4.8	Mosque	attraction	41.009	28.980
 want	Türkiye	Istanbul	Serdar-ı Ekrem Cd.		Street	practical	41.027	28.976
-want	Türkiye	Izmit	Mimar Sinan Middle School		School	practical	40.772	29.956
 want	Japan	Kyoto	THE TASTE	4.0	Restaurant	food	34.998	135.759
 want	Japan	Yokohama	Saikoushinkan	4.3	Cantonese	food	35.443	139.647
 want	Japan	Osaka	オフプライスストアLOCUST なんばマルイ店	3.5	Discount store	shopping	34.666	135.501
@@ -487,7 +480,6 @@ want	Japan	Kurokawa	Kusasenrigahama	4.6	Tourist attraction	attraction	32.882	131
 want	Japan	Fukuoka	奈多海岸	4.2	Beach	nature	33.696	130.409
 want	Japan	Fukuoka	Hiraodai		Kitakyushu, Fukuoka	nature	33.758	130.899
 want	Japan	Fukuoka	キャンドル スタジオワン	4.9	Candle store	shopping	33.619	130.194
-want	Japan	Fukuoka	アトリエ·エトルリア	3.8	Adult education school	practical	33.619	130.194
 want	Japan	Fukuoka	Umi Cafe -OKAHACHI-	3.8	Cafe	food	33.851	130.480
 want	Japan	Fukuoka	Oshima		Munakata, Fukuoka	nature	33.900	130.426
 want	Japan	Kurokawa	Kunugiyu			food	33.153	131.138
@@ -507,7 +499,6 @@ want	Japan	Osaka	合同会社 山久商会 大阪倉庫			practical	34.605	135.5
 want	Japan	Kyoto	Trattoria & Lokanta, Nagagutsu DAL1119			food	35.032	135.749
 want	Japan	Nagano	がんだて公園			attraction	36.135	138.037
 want	Japan	Kyoto	高ボッチ高原			attraction	35.011	135.766
-want	Japan	Kyoto	Ikeda Internal Medicine Oike Clinic			practical	35.011	135.766
 want	Japan	Okinawa	Pain de Main			food	26.213	127.669
 want	Japan	Okinawa	SHIMAUTA LIVE JURI OKINAWAN LIVE IZAKAYA			nightlife	26.214	127.685
 want	Japan	Okinawa	Koki Beach			nature	26.539	127.948

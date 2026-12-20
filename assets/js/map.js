@@ -11,6 +11,7 @@ const WORLD = [0, 0, 1000, 394];
 const project = (lon, lat) => [(lon + 180) * K, (LAT_MAX - lat) * K];
 
 const state = {
+  list: '',
   country: '',
   city: '',
   type: '',
@@ -49,6 +50,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
 function visible() {
   const q = state.q.trim().toLowerCase();
   return MAP_PLACES.filter(function (p) {
+    if (state.list && p.list !== state.list) return false;
     if (state.country && p.country !== state.country) return false;
     if (state.city && p.city !== state.city) return false;
     if (state.type && p.type !== state.type) return false;
@@ -450,6 +452,7 @@ function renderTypes() {
   const el = document.querySelector('#mtypes');
   const L = lang();
   const scope = MAP_PLACES.filter(function (p) {
+    if (state.list && p.list !== state.list) return false;
     if (state.country && p.country !== state.country) return false;
     if (state.city && p.city !== state.city) return false;
     return true;
@@ -484,6 +487,8 @@ function mapsUrl(p) {
          encodeURIComponent(p.name + ' ' + (p.city || p.country));
 }
 
+function savedLabel(p,L) { return p.list === 'want' ? (L === 'ja' ? '行きたい場所' : 'Wishlist') : (L === 'ja' ? '保存済み' : 'Saved favourite'); }
+
 function select(i) {
   state.sel = i;
   const p = MAP_PLACES[i];
@@ -493,7 +498,7 @@ function select(i) {
                 .filter(Boolean).join(' · ');
 
   document.querySelector('#mpanel').innerHTML =
-    '<span class="label">' + esc(where) + '</span>' +
+    '<span class="label">' + esc(where) + ' · ' + savedLabel(p,L) + '</span>' +
     '<h2 class="m-panel-name">' + esc(p.name) + '</h2>' +
     '<p class="m-panel-meta">' +
       (t ? '<span class="m-dot" style="background:' + t.c + '"></span>' + esc(t[L]) : '') +
@@ -521,7 +526,7 @@ function renderList(list) {
       '" aria-pressed="' + (state.sel === p.i) + '">' +
       '<span class="m-dot" style="background:' + (t ? t.c : '#999') + '"></span>' +
       '<span class="m-item-name">' + esc(p.name) + '</span>' +
-      '<span class="m-item-sub">' + esc(p.city || p.country) +
+      '<span class="m-item-sub">' + esc(p.city || p.country) + ' · ' + savedLabel(p,L) +
         (p.rating ? ' · ' + esc(p.rating) : '') + '</span>' +
     '</button>';
   }).join('') || '<p class="m-empty">' +
@@ -660,6 +665,7 @@ function initMap() {
     refresh(true);
   });
 
+  document.querySelector('#map-list-filter').addEventListener('change', function(e) { state.list=e.target.value; state.type=''; state.sel=null; document.querySelector('#mpanel').innerHTML=''; refresh(true); });
   document.querySelector('#mtypes').addEventListener('click', function (e) {
     const b = e.target.closest('.m-type');
     if (!b) return;

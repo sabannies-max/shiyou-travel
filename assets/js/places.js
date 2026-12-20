@@ -29,7 +29,6 @@ Laos	Two Little Birds Cafe	4.6	Vegetarian restaurant	food
 Thailand	Saints Bar & Grill	4.9	Restaurant	food
 Thailand	Steves Hangover bar	4.5	Bar	nightlife
 Thailand	Khun Korn Waterfall	4.6	National park	nature
-Thailand	Umbrella Pharma	4.7	Permanently closed	practical
 Thailand	Giving Tree Massage	4.6	Thai massage therapist	wellness
 Thailand	Yook Samai	4.2	Restaurant	food
 Thailand	Beanbag coffee	4.9	Coffee shop	food
@@ -106,7 +105,6 @@ France	Crêperie du Molard	4.6	Crêperie	food
 Switzerland	Rochers de Naye	4.7	Mountain peak	nature
 Italy	El Patrón Lounge Bar Risto	4.6	Small Plates	food
 Italy	Panetteria Garbarini	4.3	Bakery	food
-Italy	Palazzo Spinola di san Luca-Gentile	4.3	Permanently closed	practical
 Italy	Foocaccia Food and Drink	4.7	Bakery	food
 Italy	Priamar Fortress	4.4	Fortress	attraction
 Italy	La Bottega del Pane	4.3	Bakery	food
@@ -115,7 +113,6 @@ Italy	Clapsy	4.1	Restaurant	food
 Italy	Tasty chicken Pizza Kebab Fast Food	4.1	Pan Asian	food
 Italy	Sushiko	4.0	Sushi	food
 Italy	Dropped pin (Savona)		Delete this	practical
-Türkiye	Afiyet Lokanta	4.7	Permanently closed	practical
 Türkiye	MAYAMİR ACCESSORIES AND JEWELRY	4.5	Fashion accessories store	shopping
 Italy	Spontini	3.7	Pizza	food
 Italy	Saint Mark's Basilica	4.7	Basilica	attraction
@@ -143,7 +140,6 @@ Türkiye	The Blue Mosque	4.7	Mosque	attraction
 Türkiye	Karaköy Güllüoğlu - Nadir Güllü	4.4	Dessert shop	food
 Japan	8black birds cafe nanajyo kawaramachi	4.4	Coffee shop	food
 Japan	Kyoto Gyoza enen Gion Main Branch	4.9	Mandarin restaurant	food
-Japan	海味鮮 やま鮮	3.9	Permanently closed	practical
 Italy	Dropped pin (Savona)		Delete this	practical
 Japan	St.Cousair Winery Restaurant	4.5	European	food
 Japan	Sakaeya Ryokan	4.7	Ryokan	stay
@@ -182,7 +178,6 @@ Japan	BURLESQUE BeautySalon&Eatspace	4.7	Hamburger	food
 Japan	glänta Kyoto Sanjo Kawaramachi	4.9	Fashion accessories store	shopping
 USA	Ice Skating @ USNWC	4.5	Ice skating rink	attraction
 Japan	Pizzeria Marita	4.4	Pizza	food
-Japan	Akubi coffee	4.9	Permanently closed	practical
 Japan	CRAFTBEER&KYOTO ITALIAN 100K	3.8	Beer hall	nightlife
 Japan	インド・ネパール料理 ガンガ	4.3	Indian	food
 Japan	Rokkaku Kitchen 109	4.3	Syokudo and Teishoku restaurant	food
@@ -208,7 +203,6 @@ Japan	Subway Aeon Mall Kyoto			shopping
 Japan	上高地			nature
 Japan	エベレストカフェ& バル everest cafe			nightlife
 Japan	Kura Sushi			food
-Japan	Ikeda Internal Medicine Oike Clinic			practical
 Japan	Gorkha durbar Kyoto			food
 Japan	PIZZA MONSTAR MIGI			food
 Japan	Everest dining			food

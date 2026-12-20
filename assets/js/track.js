@@ -1,29 +1,13 @@
-/* Analytics events (Umami — no cookies, nothing personal). Page views are counted
-   by Umami itself; this adds the clicks the business plan measures. The destination
-   quiz sends its own finder-start / finder-complete events from main.js.
-   Events: affiliate-click {partner, page} · waitlist-click · email-click */
-(function () {
-  /* a link counts as affiliate when it carries one of her partner markers */
-  var AFF = /Allianceid=|prf\.hn|partner_id=|tag=shiyou|\.tp\.st|safetywing\.com|wise\.com\/invite/i;
-
-  function send(name, data) {
-    try { if (window.umami && typeof window.umami.track === 'function') window.umami.track(name, data); } catch (e) { /* never block a click */ }
-  }
-  function page() { return location.pathname.replace(/^\//, '') || 'index.html'; }
-
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href]');
-    if (!a) return;
-    var href = a.getAttribute('href') || '';
-    if (/^mailto:/i.test(href)) {
-      send(/membership/i.test(href) ? 'waitlist-click' : 'email-click', { page: page() });
-      return;
-    }
-    if (/amazon\.com\/dp\/B0HWPC1G34/i.test(href)) { send('journal-click', {page:page()}); }
-    if (AFF.test(href)) {
-      var host = '';
-      try { host = new URL(href, location.href).hostname.replace(/^www\./, ''); } catch (err) { /* keep empty */ }
-      send('affiliate-click', { partner: host, page: page() });
-    }
-  }, true);
-})();
+/* Aggregate click events only: never send query strings, email or form contents. */
+(function(){function send(n,d){try{window.umami?.track(n,d)}catch{}}const page=()=>location.pathname.replace(/^\//,'')||'index.html';const domain=(h,d)=>h===d||h.endsWith('.'+d);
+document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(!a)return;const href=a.getAttribute('href')||'';if(/^mailto:/i.test(href)){send(/membership/i.test(href)?'waitlist-click':'email-click',{page:page()});return}let u;try{u=new URL(href,location.href)}catch{return}if(u.origin===location.origin&&/\/consult(?:\.html)?$/.test(u.pathname)){send('consultation-open',{page:page()});return}const h=u.hostname.toLowerCase(),p=u.searchParams,k=u.pathname;
+if(domain(h,'amazon.com')&&/\/dp\/B0HWPC1G34/i.test(k)){send('journal-click',{page:page()});return}
+let partner='',affiliate=false;
+if(domain(h,'trip.com')){partner='trip.com';affiliate=p.has('Allianceid')&&p.has('SID')}
+else if(domain(h,'getyourguide.com')){partner='getyourguide.com';affiliate=p.has('partner_id')}
+else if(domain(h,'safetywing.com')){partner='safetywing.com';affiliate=p.has('referenceID')}
+else if(domain(h,'wise.com')){partner='wise.com';affiliate=k.includes('/invite/')}
+else if(domain(h,'tp.st')||domain(h,'prf.hn')){partner=h;affiliate=true}
+else if(domain(h,'hostelworld.com')||domain(h,'booking.com')||domain(h,'agoda.com')||domain(h,'klook.com'))partner=h.replace(/^www\./,'');
+if(partner)send(affiliate?'affiliate-click':'booking-click',{partner,page:page()});
+},true)})();

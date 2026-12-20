@@ -7,7 +7,7 @@ const tLang = () => (tRoot.getAttribute('data-lang') === 'ja' ? 'ja' : 'en');
 const tEsc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
                            .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-let tourRegion = '';
+let tourRegion = '', tourQuery = '';
 
 /* "Needs your check" drafts are for Shiyou's review: the label only shows on her
    local preview. On the public site a card whose description is still an
@@ -39,7 +39,8 @@ function renderTours() {
   const grid = document.querySelector('#tours-grid');
   if (!grid) return;
   const L = tLang();
-  const list = tourRegion ? shownTours().filter(function (t) { return t.region === tourRegion; }) : shownTours();
+  const list = shownTours().filter(t=>(!tourRegion||t.region===tourRegion)&&[...Object.values(t.en),...Object.values(t.ja)].join(' ').toLowerCase().includes(tourQuery));
+  document.querySelector('#tour-count').textContent=list.length+(L==='ja'?' 件':' tours');
 
   const whyLabel  = L === 'ja' ? '比較するときのポイント' : 'What to consider';
   const bookLabel = L === 'ja' ? 'サイトを見る' : 'Visit their site';
@@ -64,7 +65,7 @@ function renderTours() {
       '<div class="tags">' +
         '<span class="tag tag--moss">' + tEsc(c.kind) + '</span>' +
         (t.nights ? '<span class="tag">' + tEsc(t.nights) + '</span>' : '') +
-        (t.price ? '<span class="tag">' + tEsc(t.price) + '</span>' : '') +
+        (t.price ? '<span class="tag">' + tEsc(t.price) + '</span>' : '<span class="tag">'+(L==='ja'?'料金は公式サイトで確認':'Check current price')+'</span>') +
       '</div>' +
       '<p class="tour__what">' + tEsc(c.what) + '</p>' +
       (tourLocal || !tourPlaceholder(c.why)
@@ -78,7 +79,7 @@ function renderTours() {
           '" target="_blank" rel="noopener">' + bookLabel + ' →</a>'
         : '') +
     '</article>';
-  }).join('');
+  }).join('') || '<p>'+ (L==='ja'?'該当するツアーがありません':'No matching tours')+'</p>';
 
   if (typeof Gallery !== 'undefined') Gallery.decorate(grid);
 }
@@ -109,6 +110,7 @@ document.addEventListener('DOMContentLoaded', function () {
     toggle.setAttribute('aria-expanded', String(open));
   });
 
+  document.querySelector('#tour-query').addEventListener('input',e=>{tourQuery=e.target.value.trim().toLowerCase();renderTours();});
   document.querySelector('#tour-filters').addEventListener('click', function (e) {
     const b = e.target.closest('.tour-chip');
     if (!b) return;

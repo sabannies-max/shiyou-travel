@@ -11,7 +11,7 @@
 const SV = { w: 1000, h: 394, k: 1000 / 360 };
 const project = (lat, lon) => ({ x: (lon + 180) * SV.k, y: (84 - lat) * SV.k });
 
-let stayFilter = 'all';
+let stayFilter = 'all', stayQuery = '', staySort = 'default';
 let view = { x: 0, y: 0, w: SV.w, h: SV.h };
 let raf = null;
 let selected = -1;          // index into STAYS of the highlighted stay
@@ -56,7 +56,7 @@ function matchesKey(s, key) {
   return true;
 }
 
-const visible = () => STAYS.filter(s => matchesKey(s, stayFilter));
+const visible = () => STAYS.filter(s => matchesKey(s, stayFilter) && [s.name,s.city,s.country,s.kind,s.en?.note,s.ja?.note].join(' ').toLowerCase().includes(stayQuery)).sort((a,b)=>staySort==='name'?a.name.localeCompare(b.name):staySort==='rating'?(Number(b.rating)||0)-(Number(a.rating)||0):Number(b.stayed)-Number(a.stayed));
 
 /* --- Map ----------------------------------------------------------------- */
 
@@ -228,7 +228,7 @@ function card(s) {
   const note = (s[L] && s[L].note) ? '<p class="stay-note">' + esc(s[L].note) + '</p>' : '';
 
   const bits = [];
-  if (s.rating) bits.push('<span class="stay-rating">' + esc(s.rating) + ' ★</span>');
+  if (s.rating) bits.push('<span class="stay-rating">' + esc(s.rating) + ' ★ · ' + (L==='ja'?'保存時の評価':'Saved rating') + '</span>');
   if (s.price)  bits.push('<span class="stay-price">' + esc(s.price) + '</span>');
 
   const links = ['<a href="' + maps + '" target="_blank" rel="noopener">' +
@@ -257,6 +257,7 @@ function card(s) {
 function renderList() {
   const L = lang();
   const list = visible();
+  document.getElementById('stay-count').textContent=list.length+(L==='ja'?' 件':' stays');
   document.getElementById('stay-list').innerHTML =
     list.length ? REGIONS.concat([{ key: 'other', en: 'Elsewhere', ja: 'そのほか' }]).map(function (r) {
                     const g = list.filter(s => regionOf(s) === r.key);
@@ -341,6 +342,8 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  document.getElementById('stay-query').addEventListener('input',e=>{stayQuery=e.target.value.trim().toLowerCase();refresh();});
+  document.getElementById('stay-sort').addEventListener('change',e=>{staySort=e.target.value;refresh();});
   document.getElementById('stay-filters').addEventListener('click', e => {
     const b = e.target.closest('.stay-filter');
     if (!b) return;
