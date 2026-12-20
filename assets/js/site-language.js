@@ -27,6 +27,16 @@
       setFallback(saved);
     }
     refresh();
+    const quick=document.querySelector('.quick-directory__row');
+    if(quick){
+      const button=document.createElement('button');
+      button.type='button';button.className='quick-directory__expand';button.setAttribute('aria-expanded','false');
+      button.innerHTML='<span class="en">Quick links</span><span class="ja">よく使うページ</span><span aria-hidden="true" class="quick-directory__chevron">⌄</span>';
+      const simple=quick.querySelector('.simple-view');
+      quick.insertBefore(button,quick.firstChild);
+      quick.classList.add('quick-directory__compact');
+      button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));quick.classList.toggle('quick-directory__expanded',open);});
+    }
     const toggle=document.querySelector('.simple-view');
     if(toggle){let simple=false;try{simple=localStorage.getItem('shiyou-simple')==='1';}catch(e){} function apply(){root.classList.toggle('simple-view-on',simple);toggle.setAttribute('aria-pressed',String(simple));} apply();toggle.addEventListener('click',()=>{simple=!simple;try{localStorage.setItem('shiyou-simple',simple?'1':'0');}catch(e){}apply();});}
     new MutationObserver(refresh).observe(root,{attributes:true,attributeFilter:['data-lang']});
