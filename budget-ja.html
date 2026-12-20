@@ -96,6 +96,18 @@
 .budget .step h2{font-size:23px}
 .budget .inspire-bar__list{padding-inline:12px}
 }
+
+.budget .location{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.budget .location>:is(:first-child,.matches,.price-note){grid-column:1/-1}
+.budget .location .matches:empty{display:none}
+.budget .location .matches button{margin:3px;background:#edf2e7}
+.budget .location input{display:block;border:1px solid #bac5b2;background:#fbfcf7;border-radius:10px;padding:10px;color:#283e2b;width:100%;min-height:48px;font:500 16px var(--font-body);margin-top:5px}
+.budget .location .price-note{margin:0}
+.budget #trip-route{font-weight:600;margin:8px 0}
+.budget #cost-warning{color:#76273e;font-weight:600}
+.budget #copy:disabled{opacity:.55;cursor:default}
+.budget .leg .fields:has(.style):has(label[hidden]){display:none}
+@media(max-width:600px){.budget .location{grid-template-columns:1fr}}
 </style></head><body class="budget"><header class="header">
   <div class="container header__inner">
 
@@ -149,13 +161,101 @@
 <path d="M6 110C98 151 125 38 68 63S105 141 183 65" stroke-dasharray="5 6" stroke-linecap="round"/>
 <path d="m160 44 78 -22 -33 66 -10 -28z" fill="#fffefa" stroke-linejoin="round"/><path d="m195 60 43 -38 -52 34 -3 19z" fill="#406343"/></g>
 <path d="M115 10q0 16 15 16-15 0-15 16 0-16-15-16 15 0 15-16M283 94q0 13 13 13-13 0-13 13 0-13-13-13 13 0 13-13" fill="#9f3e57"/></svg></section>
-<div class="planner"><div class="sheet"><nav class="stepnav" aria-label="予算計算のステップ"><button data-step="0">1. 旅程</button><button data-step="1">2. 追加費用</button><button data-step="2">3. 確認</button></nav><div class="progress" aria-hidden="true"><span id="progress"></span></div><section class="step" data-page="0"><h2 tabindex="-1">どこへ行く？</h2><p class="hint">行き先と日数を選ぶと、費用の目安がわかります。</p><div id="legs"></div><button id="add">＋ 行き先を追加</button></section><section class="step panel" data-page="1" hidden><h2 tabindex="-1">忘れがちな費用</h2><p class="hint">まず航空券代を入力。0は未計上です。</p><div class="fields" id="extras"></div></section><section class="step panel" data-page="2" hidden><h2 tabindex="-1">予算チェック</h2><label>使える予算（米ドル）<input id="target" step="0.01" type="number" min="0" placeholder="任意"></label><p id="check" role="status"></p><h3>予約前チェック</h3><div id="checks"><label><input type="checkbox" style="width:auto;min-height:auto"> 航空券・荷物</label><label><input type="checkbox" style="width:auto;min-height:auto"> 宿泊・税金</label><label><input type="checkbox" style="width:auto;min-height:auto"> 保険・入国条件</label><label><input type="checkbox" style="width:auto;min-height:auto"> 予備費</label></div><button id="copy">予算をコピー</button><p id="copyStatus" role="status"></p></section><div class="actions"><button id="back">戻る</button><button id="next">次へ</button></div></div><section class="panel summary"><h2>予算合計</h2><output id="total"></output><p id="converted"></p><details id="breakdown"><summary>費用の内訳</summary><p id="detail"></p><small>個室代のみ同室人数で割ります。</small></details></section></div></main><script>
+<div class="planner"><div class="sheet"><nav class="stepnav" aria-label="予算計算のステップ"><button data-step="0">1. 旅程</button><button data-step="1">2. 追加費用</button><button data-step="2">3. 確認</button></nav><div class="progress" aria-hidden="true"><span id="progress"></span></div><section class="step" data-page="0"><h2 tabindex="-1">どこへ行く？</h2><p class="hint">250の国・地域から選択できます。一覧にない場所も入力できます。</p><div id="legs"></div><button id="add">＋ 行き先を追加</button></section><section class="step panel" data-page="1" hidden><h2 tabindex="-1">忘れがちな費用</h2><p class="hint">まず航空券代を入力。0は未計上です。</p><div class="fields" id="extras"></div></section><section class="step panel" data-page="2" hidden><h2 tabindex="-1">予算チェック</h2><label>使える予算（米ドル）<input id="target" step="0.01" type="number" min="0" placeholder="任意"></label><p id="check" role="status"></p><h3>予約前チェック</h3><div id="checks"><label><input type="checkbox" style="width:auto;min-height:auto"> 航空券・荷物</label><label><input type="checkbox" style="width:auto;min-height:auto"> 宿泊・税金</label><label><input type="checkbox" style="width:auto;min-height:auto"> 保険・入国条件</label><label><input type="checkbox" style="width:auto;min-height:auto"> 予備費</label></div><button id="copy">予算をコピー</button><p id="copyStatus" role="status"></p></section><div class="actions"><button id="back">戻る</button><button id="next">次へ</button></div></div><section class="panel summary"><h2>予算合計</h2><p id="trip-route"></p><p id="cost-warning" role="status" hidden>旅程で未入力の費用を入力すると合計が表示されます。</p><output id="total"></output><p id="converted"></p><details id="breakdown"><summary>費用の内訳</summary><p id="detail"></p><small>個室代のみ同室人数で割ります。</small></details></section></div></main><script>
 const presets={"Vietnam":[12,12,4,5],"Thailand":[18,15,6,8],"Indonesia":[18,15,6,8],"Japan":[35,25,12,12],"Spain":[40,28,10,12],"France":[55,35,12,15],"Switzerland":[80,45,22,20],"Australia":[50,35,15,15],"Other":[35,25,10,10]};
 const fields=[["days","日数",7],["nights","泊数",6],["room","1泊の部屋・ベッド代",35],["share","同室人数",1],["food","食費・日",25],["local","交通費・日",10],["activity","観光費・日",10],["misc","雑費・日",5],["transfer","都市間移動",0]];
 const extras=[["flight","国際航空券",0],["bags","荷物",0],["insurance","保険",0],["visa","ビザ",0],["sim","通信",0],["shopping","買物・夜遊び",0],["buffer","予備費 %",15],["fx","円換算レート",0]];
 function inputs(items){return items.map(([k,l,v])=>'<label>'+l+'<input type="number" min="'+(k==="share"?1:0)+'" step="'+(["days","nights","share"].includes(k)?1:0.01)+'" data-k="'+k+'" value="'+v+'"></label>').join("")}
 document.querySelector("#extras").innerHTML=inputs(extras);
-function add(){const el=document.createElement("section");el.className="leg";el.innerHTML='<div class="fields"><label>行き先<select class="country">'+Object.keys(presets).map(x=>'<option value="'+x+'">'+{"Vietnam":"ベトナム","Thailand":"タイ","Indonesia":"インドネシア","Japan":"日本","Spain":"スペイン","France":"フランス","Switzerland":"スイス","Australia":"オーストラリア","Other":"その他"}[x]+'</option>').join("")+'</select></label><label>旅のスタイル<select class="style"><option value="1">節約</option><option value="2">快適</option><option value="4">高級</option></select></label><label>時期<select class="season"><option value="1">通常</option><option value="1.3">繁忙期</option></select></label></div><div class="fields">'+inputs(fields.slice(0,2))+'</div><details><summary>詳細費用を調整</summary><div class="fields">'+inputs(fields.slice(2))+'</div></details><button class="remove">削除</button>';document.querySelector("#legs").append(el);function apply(){const p=presets[el.querySelector(".country").value],s=+el.querySelector(".style").value,t=+el.querySelector(".season").value;["room","food","local","activity"].forEach((k,i)=>el.querySelector('[data-k="'+k+'"]').value=Math.round(p[i]*s*(i===0?t:1)));calc()}el.querySelectorAll("select").forEach(x=>x.addEventListener("change",apply));el.querySelector(".remove").onclick=()=>{if(document.querySelectorAll(".leg").length>1){el.remove();calc()}};el.querySelector('[data-k="days"]').addEventListener("input",()=>{el.querySelector('[data-k="nights"]').value=Math.max(0,val(el,"days")-1);calc()});apply()}
+const regions=[["AW","Aruba","アルバ"],["AF","Afghanistan","アフガニスタン"],["AO","Angola","アンゴラ"],["AI","Anguilla","アンギラ"],["AX","Åland Islands","オーランド諸島"],["AL","Albania","アルバニア"],["AD","Andorra","アンドラ"],["AE","United Arab Emirates","アラブ首長国連邦"],["AR","Argentina","アルゼンチン"],["AM","Armenia","アルメニア"],["AS","American Samoa","米領サモア"],["AQ","Antarctica","南極"],["TF","French Southern Territories","仏領極南諸島"],["AG","Antigua & Barbuda","アンティグア・バーブーダ"],["AU","Australia","オーストラリア"],["AT","Austria","オーストリア"],["AZ","Azerbaijan","アゼルバイジャン"],["BI","Burundi","ブルンジ"],["BE","Belgium","ベルギー"],["BJ","Benin","ベナン"],["BQ","Caribbean Netherlands","オランダ領カリブ"],["BF","Burkina Faso","ブルキナファソ"],["BD","Bangladesh","バングラデシュ"],["BG","Bulgaria","ブルガリア"],["BH","Bahrain","バーレーン"],["BS","Bahamas","バハマ"],["BA","Bosnia & Herzegovina","ボスニア・ヘルツェゴビナ"],["BL","St. Barthélemy","サン・バルテルミー"],["BY","Belarus","ベラルーシ"],["BZ","Belize","ベリーズ"],["BM","Bermuda","バミューダ"],["BO","Bolivia","ボリビア"],["BR","Brazil","ブラジル"],["BB","Barbados","バルバドス"],["BN","Brunei","ブルネイ"],["BT","Bhutan","ブータン"],["BV","Bouvet Island","ブーベ島"],["BW","Botswana","ボツワナ"],["CF","Central African Republic","中央アフリカ共和国"],["CA","Canada","カナダ"],["CC","Cocos (Keeling) Islands","ココス(キーリング)諸島"],["CH","Switzerland","スイス"],["CL","Chile","チリ"],["CN","China","中国"],["CI","Côte d’Ivoire","コートジボワール"],["CM","Cameroon","カメルーン"],["CD","Congo - Kinshasa","コンゴ民主共和国(キンシャサ)"],["CG","Congo - Brazzaville","コンゴ共和国(ブラザビル)"],["CK","Cook Islands","クック諸島"],["CO","Colombia","コロンビア"],["KM","Comoros","コモロ"],["CV","Cape Verde","カーボベルデ"],["CR","Costa Rica","コスタリカ"],["CU","Cuba","キューバ"],["CW","Curaçao","キュラソー"],["CX","Christmas Island","クリスマス島"],["KY","Cayman Islands","ケイマン諸島"],["CY","Cyprus","キプロス"],["CZ","Czechia","チェコ"],["DE","Germany","ドイツ"],["DJ","Djibouti","ジブチ"],["DM","Dominica","ドミニカ国"],["DK","Denmark","デンマーク"],["DO","Dominican Republic","ドミニカ共和国"],["DZ","Algeria","アルジェリア"],["EC","Ecuador","エクアドル"],["EG","Egypt","エジプト"],["ER","Eritrea","エリトリア"],["EH","Western Sahara","西サハラ"],["ES","Spain","スペイン"],["EE","Estonia","エストニア"],["ET","Ethiopia","エチオピア"],["FI","Finland","フィンランド"],["FJ","Fiji","フィジー"],["FK","Falkland Islands","フォークランド諸島"],["FR","France","フランス"],["FO","Faroe Islands","フェロー諸島"],["FM","Micronesia","ミクロネシア連邦"],["GA","Gabon","ガボン"],["GB","United Kingdom","イギリス"],["GE","Georgia","ジョージア"],["GG","Guernsey","ガーンジー"],["GH","Ghana","ガーナ"],["GI","Gibraltar","ジブラルタル"],["GN","Guinea","ギニア"],["GP","Guadeloupe","グアドループ"],["GM","Gambia","ガンビア"],["GW","Guinea-Bissau","ギニアビサウ"],["GQ","Equatorial Guinea","赤道ギニア"],["GR","Greece","ギリシャ"],["GD","Grenada","グレナダ"],["GL","Greenland","グリーンランド"],["GT","Guatemala","グアテマラ"],["GF","French Guiana","仏領ギアナ"],["GU","Guam","グアム"],["GY","Guyana","ガイアナ"],["HK","Hong Kong SAR China","中華人民共和国香港特別行政区"],["HM","Heard & McDonald Islands","ハード島・マクドナルド諸島"],["HN","Honduras","ホンジュラス"],["HR","Croatia","クロアチア"],["HT","Haiti","ハイチ"],["HU","Hungary","ハンガリー"],["ID","Indonesia","インドネシア"],["IM","Isle of Man","マン島"],["IN","India","インド"],["IO","British Indian Ocean Territory","英領インド洋地域"],["IE","Ireland","アイルランド"],["IR","Iran","イラン"],["IQ","Iraq","イラク"],["IS","Iceland","アイスランド"],["IL","Israel","イスラエル"],["IT","Italy","イタリア"],["JM","Jamaica","ジャマイカ"],["JE","Jersey","ジャージー"],["JO","Jordan","ヨルダン"],["JP","Japan","日本"],["KZ","Kazakhstan","カザフスタン"],["KE","Kenya","ケニア"],["KG","Kyrgyzstan","キルギス"],["KH","Cambodia","カンボジア"],["KI","Kiribati","キリバス"],["KN","St. Kitts & Nevis","セントクリストファー・ネーヴィス"],["KR","South Korea","韓国"],["KW","Kuwait","クウェート"],["LA","Laos","ラオス"],["LB","Lebanon","レバノン"],["LR","Liberia","リベリア"],["LY","Libya","リビア"],["LC","St. Lucia","セントルシア"],["LI","Liechtenstein","リヒテンシュタイン"],["LK","Sri Lanka","スリランカ"],["LS","Lesotho","レソト"],["LT","Lithuania","リトアニア"],["LU","Luxembourg","ルクセンブルク"],["LV","Latvia","ラトビア"],["MO","Macao SAR China","中華人民共和国マカオ特別行政区"],["MF","St. Martin","サン・マルタン"],["MA","Morocco","モロッコ"],["MC","Monaco","モナコ"],["MD","Moldova","モルドバ"],["MG","Madagascar","マダガスカル"],["MV","Maldives","モルディブ"],["MX","Mexico","メキシコ"],["MH","Marshall Islands","マーシャル諸島"],["MK","North Macedonia","北マケドニア"],["ML","Mali","マリ"],["MT","Malta","マルタ"],["MM","Myanmar (Burma)","ミャンマー (ビルマ)"],["ME","Montenegro","モンテネグロ"],["MN","Mongolia","モンゴル"],["MP","Northern Mariana Islands","北マリアナ諸島"],["MZ","Mozambique","モザンビーク"],["MR","Mauritania","モーリタニア"],["MS","Montserrat","モントセラト"],["MQ","Martinique","マルティニーク"],["MU","Mauritius","モーリシャス"],["MW","Malawi","マラウイ"],["MY","Malaysia","マレーシア"],["YT","Mayotte","マヨット"],["NA","Namibia","ナミビア"],["NC","New Caledonia","ニューカレドニア"],["NE","Niger","ニジェール"],["NF","Norfolk Island","ノーフォーク島"],["NG","Nigeria","ナイジェリア"],["NI","Nicaragua","ニカラグア"],["NU","Niue","ニウエ"],["NL","Netherlands","オランダ"],["NO","Norway","ノルウェー"],["NP","Nepal","ネパール"],["NR","Nauru","ナウル"],["NZ","New Zealand","ニュージーランド"],["OM","Oman","オマーン"],["PK","Pakistan","パキスタン"],["PA","Panama","パナマ"],["PN","Pitcairn Islands","ピトケアン諸島"],["PE","Peru","ペルー"],["PH","Philippines","フィリピン"],["PW","Palau","パラオ"],["PG","Papua New Guinea","パプアニューギニア"],["PL","Poland","ポーランド"],["PR","Puerto Rico","プエルトリコ"],["KP","North Korea","北朝鮮"],["PT","Portugal","ポルトガル"],["PY","Paraguay","パラグアイ"],["PS","Palestinian Territories","パレスチナ自治区"],["PF","French Polynesia","仏領ポリネシア"],["QA","Qatar","カタール"],["RE","Réunion","レユニオン"],["RO","Romania","ルーマニア"],["RU","Russia","ロシア"],["RW","Rwanda","ルワンダ"],["SA","Saudi Arabia","サウジアラビア"],["SD","Sudan","スーダン"],["SN","Senegal","セネガル"],["SG","Singapore","シンガポール"],["GS","South Georgia & South Sandwich Islands","サウスジョージア・サウスサンドウィッチ諸島"],["SH","St. Helena","セントヘレナ"],["SJ","Svalbard & Jan Mayen","スバールバル諸島・ヤンマイエン島"],["SB","Solomon Islands","ソロモン諸島"],["SL","Sierra Leone","シエラレオネ"],["SV","El Salvador","エルサルバドル"],["SM","San Marino","サンマリノ"],["SO","Somalia","ソマリア"],["PM","St. Pierre & Miquelon","サンピエール島・ミクロン島"],["RS","Serbia","セルビア"],["SS","South Sudan","南スーダン"],["ST","São Tomé & Príncipe","サントメ・プリンシペ"],["SR","Suriname","スリナム"],["SK","Slovakia","スロバキア"],["SI","Slovenia","スロベニア"],["SE","Sweden","スウェーデン"],["SZ","Eswatini","エスワティニ"],["SX","Sint Maarten","シント・マールテン"],["SC","Seychelles","セーシェル"],["SY","Syria","シリア"],["TC","Turks & Caicos Islands","タークス・カイコス諸島"],["TD","Chad","チャド"],["TG","Togo","トーゴ"],["TH","Thailand","タイ"],["TJ","Tajikistan","タジキスタン"],["TK","Tokelau","トケラウ"],["TM","Turkmenistan","トルクメニスタン"],["TL","Timor-Leste","東ティモール"],["TO","Tonga","トンガ"],["TT","Trinidad & Tobago","トリニダード・トバゴ"],["TN","Tunisia","チュニジア"],["TR","Türkiye","トルコ"],["TV","Tuvalu","ツバル"],["TW","Taiwan","台湾"],["TZ","Tanzania","タンザニア"],["UG","Uganda","ウガンダ"],["UA","Ukraine","ウクライナ"],["UM","U.S. Outlying Islands","合衆国領有小離島"],["UY","Uruguay","ウルグアイ"],["US","United States","アメリカ合衆国"],["UZ","Uzbekistan","ウズベキスタン"],["VA","Vatican City","バチカン市国"],["VC","St. Vincent & Grenadines","セントビンセント及びグレナディーン諸島"],["VE","Venezuela","ベネズエラ"],["VG","British Virgin Islands","英領ヴァージン諸島"],["VI","U.S. Virgin Islands","米領ヴァージン諸島"],["VN","Vietnam","ベトナム"],["VU","Vanuatu","バヌアツ"],["WF","Wallis & Futuna","ウォリス・フツナ"],["WS","Samoa","サモア"],["YE","Yemen","イエメン"],["ZA","South Africa","南アフリカ"],["ZM","Zambia","ザンビア"],["ZW","Zimbabwe","ジンバブエ"],["XK","Kosovo","コソボ"]];
+const jp=document.documentElement.lang==='ja';
+const tr=(en,ja)=>jp?ja:en;
+const nameOf=r=>r[jp?2:1];
+const templates={VN:'Vietnam',TH:'Thailand',ID:'Indonesia',JP:'Japan',ES:'Spain',FR:'France',CH:'Switzerland',AU:'Australia'};
+const aliases={GB:'UK Britain Great Britain England Scotland Wales Northern Ireland 英国 イングランド スコットランド ウェールズ 北アイルランド',US:'USA America 米国 アメリカ',TR:'Turkey',KR:'Korea 韓国',CZ:'Czech Republic',AE:'UAE Dubai ドバイ',NL:'Holland',VN:'Viet Nam',CI:'Ivory Coast',PS:'Palestine',TW:'Taiwan 台湾',HK:'Hong Kong 香港',MO:'Macau',VA:'Vatican',NZ:'New Zealand'};
+const normalize=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)).replace(/[^\p{L}\p{N}]/gu,'');
+const order=new Intl.Collator(jp?'ja':'en');
+regions.sort((a,b)=>order.compare(nameOf(a),nameOf(b)));
+const searchIndex=regions.map(r=>[r,[r[1],r[2],aliases[r[0]]||''].map(normalize)]);
+function destination(el){
+  const country=el.querySelector('.country');
+  for(const r of regions)country.add(new Option(nameOf(r),r[0]));
+  country.add(new Option(tr('Other destination','その他の行き先'),'custom'));
+  country.value='VN';
+  const query=el.querySelector('.find-country'),results=el.querySelector('.matches');
+  function clear(){query.value='';results.replaceChildren();}
+  query.addEventListener('input',()=>{
+    results.replaceChildren();
+    const q=normalize(query.value);
+    if(!q)return;
+    const matches=searchIndex.filter(([r,s])=>r[0].toLowerCase()===q||s.some(n=>n.includes(q))).sort(([a],[b])=>{
+      const rank=r=>r[0].toLowerCase()===q?0:r.slice(1).some(n=>normalize(n)===q)?1:(aliases[r[0]]||'').split(' ').some(n=>normalize(n)===q)?2:r.slice(1).some(n=>normalize(n).startsWith(q))?3:4;
+      return rank(a)-rank(b);
+    });
+    for(const [r] of matches.slice(0,8)){
+      const button=document.createElement('button');
+      button.type='button';button.textContent=nameOf(r);
+      button.onclick=()=>{country.value=r[0];country.dispatchEvent(new Event('change'));country.focus({preventScroll:true});};
+      results.append(button);
+    }
+    if(!matches.length)results.textContent=tr('Choose Other destination for an unlisted place.','一覧にない場合は「その他の行き先」を選べます。');
+  });
+  query.addEventListener('keydown',e=>{
+    if(e.isComposing)return;
+    if(e.key==='Escape')clear();
+    if(e.key==='Enter'){e.preventDefault();results.querySelector('button')?.click();}
+  });
+  country.addEventListener('change',()=>{clear();el.querySelector('.city').value='';});
+}
+function updateMode(el,reset){
+  const code=el.querySelector('.country').value;
+  const p=presets[templates[code]];
+  const custom=!p;
+  el.querySelectorAll('.style,.season').forEach(x=>x.closest('label').hidden=custom);
+  el.querySelector('.price-note').textContent=custom?
+    tr('Enter your own costs in USD. Use 0 for anything you won’t pay for.','費用を米ドルで入力してください。かからない費用は0と入力します。'):
+    tr('Sample costs only. Adjust them to your bookings.','参考料金です。予約内容に合わせて調整できます。');
+  if(!reset)return;
+  const s=+el.querySelector('.style').value,t=+el.querySelector('.season').value;
+  ['room','food','local','activity'].forEach((k,i)=>{
+    const field=el.querySelector('[data-k="'+k+'"]');
+    field.value=custom?'':Math.round(p[i]*s*(i===0?t:1));
+    field.placeholder=tr('Enter USD','米ドル');
+  });
+  if(custom)el.querySelector('details').open=true;
+}
+function describeTrip(){
+  return Array.from(document.querySelectorAll('.leg'),el=>{
+    const select=el.querySelector('.country');
+    return [el.querySelector('.city').value.trim(),select.selectedOptions[0]?.textContent].filter(Boolean).join(', ');
+  }).join(' → ');
+}
+function checkCosts(){
+  const missing=Array.from(document.querySelectorAll('.leg')).some(el=>
+    ['room','food','local','activity'].some(k=>{
+      if(k==='room'&&!val(el,'nights'))return false;
+      const f=el.querySelector('[data-k="'+k+'"]');
+      return f.value===''||f.valueAsNumber<0;
+    }));
+  const note=document.querySelector('#cost-warning');
+  note.hidden=!missing;
+  document.querySelector('#trip-route').textContent=describeTrip();
+  document.querySelector('#copy').disabled=missing;
+  if(missing){
+    document.querySelector('#check').textContent=note.textContent;
+    document.querySelector('#total').textContent='—';
+    document.querySelector('#converted').textContent='';
+  }
+  document.querySelector('#breakdown').hidden=missing;
+  document.querySelector('#copyStatus').textContent='';
+}
+
+function add(){const el=document.createElement("section");el.className="leg";el.innerHTML='<div class="location"><label>国・地域を検索<input class="find-country" type="search" autocomplete="off" placeholder="国名やコード（例：フィンランド、FI）"></label><div class="matches" aria-live="polite"></div><label>国・地域<select class="country"></select></label><label>都市・島・エリア（任意）<input type="text" class="city" maxlength="90" placeholder="例：ロヴァニエミ"></label><p class="price-note hint"></p></div><div class="fields"><label>旅のスタイル<select class="style"><option value="1">節約</option><option value="2">快適</option><option value="4">高級</option></select></label><label>時期<select class="season"><option value="1">通常</option><option value="1.3">繁忙期</option></select></label></div><div class="fields">'+inputs(fields.slice(0,2))+'</div><details><summary>詳細費用を調整</summary><div class="fields">'+inputs(fields.slice(2))+'</div></details><button class="remove">削除</button>';document.querySelector("#legs").append(el);destination(el);
+el.querySelector('.country').addEventListener('change',()=>{
+ el.querySelector('[data-k="misc"]').value=templates[el.querySelector('.country').value]?5:0;
+ el.querySelector('[data-k="transfer"]').value=0;
+});
+function apply(){updateMode(el,true);calc()}el.querySelectorAll("select").forEach(x=>x.addEventListener("change",apply));el.querySelector(".remove").onclick=()=>{if(document.querySelectorAll(".leg").length>1){el.remove();calc()}};el.querySelector('[data-k="days"]').addEventListener("input",()=>{el.querySelector('[data-k="nights"]').value=Math.max(0,val(el,"days")-1);calc()});apply()}
 function val(el,k){return Math.max(0,Number(el.querySelector('[data-k="'+k+'"]').value)||0)}
 function calc(){let stay=0,food=0,transit=0,activities=0,misc=0;document.querySelectorAll(".leg").forEach(el=>{const d=val(el,"days");stay+=val(el,"nights")*val(el,"room")/Math.max(1,val(el,"share"));food+=d*val(el,"food");transit+=d*val(el,"local")+val(el,"transfer");activities+=d*val(el,"activity");misc+=d*val(el,"misc")});const e=document.querySelector("#extras"),fixed=["flight","bags","insurance","visa","sim","shopping"].reduce((a,k)=>a+val(e,k),0),base=stay+food+transit+activities+misc+fixed,b=base*val(e,"buffer")/100,fmt=n=>n.toLocaleString("en-US",{style:"currency",currency:"USD"});document.querySelector("#total").textContent=fmt(base+b);const breakdownText="宿 "+fmt(stay)+" · 食 "+fmt(food)+" · 交通 "+fmt(transit)+" · 観光 "+fmt(activities)+" · 雑費 "+fmt(misc)+" · 全体 "+fmt(fixed)+" · 予備費 "+fmt(b);
 const detail=document.querySelector('#detail');
@@ -164,10 +264,10 @@ detail.replaceChildren(...breakdownText.split(' · ').map(item=>{
  const pos=item.lastIndexOf('$');
  row.append(item.slice(0,pos));cost.textContent=item.slice(pos);row.append(cost);return row;
 }));
-document.querySelector("#converted").textContent=val(e,"fx")?"円換算 ¥"+Math.round((base+b)*val(e,"fx")).toLocaleString("ja-JP"):"";const target=Number(document.querySelector("#target").value);document.querySelector("#check").textContent=target>0?(Math.round(target*100)>=Math.round((base+b)*100)?"予算内: "+fmt(Math.max(0,target-base-b))+" 残り":"予算超過: "+fmt(base+b-target)):"予算を入力すると比較できます。"}
+document.querySelector("#converted").textContent=val(e,"fx")?"円換算 ¥"+Math.round((base+b)*val(e,"fx")).toLocaleString("ja-JP"):"";const target=Number(document.querySelector("#target").value);document.querySelector("#check").textContent=target>0?(Math.round(target*100)>=Math.round((base+b)*100)?"予算内: "+fmt(Math.max(0,target-base-b))+" 残り":"予算超過: "+fmt(base+b-target)):"予算を入力すると比較できます。";checkCosts()}
 document.addEventListener("input",calc);document.querySelector("#add").onclick=add;add();
 let step=0;function show(n,focus=true){step=Math.max(0,Math.min(2,n));document.querySelectorAll("[data-page]").forEach(x=>x.hidden=Number(x.dataset.page)!==step);document.querySelectorAll("[data-step]").forEach(x=>{if(Number(x.dataset.step)===step)x.setAttribute("aria-current","step");else x.removeAttribute("aria-current")});document.querySelector("#progress").style.width=((step+1)/3*100)+"%";document.querySelector("#back").disabled=step===0;document.querySelector("#next").hidden=step===2;if(focus)document.querySelector('[data-page="'+step+'"] h2').focus()}
-document.querySelectorAll("[data-step]").forEach(x=>x.onclick=()=>show(Number(x.dataset.step)));document.querySelector("#back").onclick=()=>show(step-1);document.querySelector("#next").onclick=()=>show(step+1);document.querySelector("#copy").onclick=async()=>{try{await navigator.clipboard.writeText(document.querySelector("#total").textContent+"\n"+Array.from(document.querySelectorAll("#detail span"),row=>row.textContent).join("\n"));document.querySelector("#copyStatus").textContent="コピーしました"}catch{document.querySelector("#copyStatus").textContent="コピーできません"}};show(0,false);
+document.querySelectorAll("[data-step]").forEach(x=>x.onclick=()=>show(Number(x.dataset.step)));document.querySelector("#back").onclick=()=>show(step-1);document.querySelector("#next").onclick=()=>show(step+1);document.querySelector("#copy").onclick=async()=>{try{await navigator.clipboard.writeText(describeTrip()+"\n"+document.querySelector("#total").textContent+"\n"+Array.from(document.querySelectorAll("#detail span"),row=>row.textContent).join("\n"));document.querySelector("#copyStatus").textContent="コピーしました"}catch{document.querySelector("#copyStatus").textContent="コピーできません"}};show(0,false);
 document.querySelector("#breakdown").open=matchMedia("(min-width:801px)").matches;
 const lang = document.documentElement.lang;
 function rememberLanguage(){
@@ -175,8 +275,8 @@ function rememberLanguage(){
 }
 rememberLanguage();
 window.addEventListener('pageshow',rememberLanguage);
-const controls = () => [...document.querySelectorAll('main input,main select')];
-const key = 'shiyou-budget-switch';
+const controls = () => [...document.querySelectorAll('main input:not(.find-country),main select')];
+const key = 'shiyou-budget-switch-v2';
 document.querySelectorAll('header a[href^="budget"],.inspire-bar a[aria-current]').forEach(link=>{
   link.addEventListener('click',event=>{
     if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -204,6 +304,7 @@ try {
         else x.value=saved.values[i];
       });
       document.querySelectorAll('main details').forEach((x,i)=>x.open=saved.expanded[i]);
+      document.querySelectorAll('.leg').forEach(el=>updateMode(el,false));
       show(saved.step,false);
       calc();
     }
