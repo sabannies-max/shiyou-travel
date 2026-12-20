@@ -6,6 +6,8 @@ let partner='',affiliate=false;
 if(domain(h,'trip.com')){partner='trip.com';affiliate=p.has('Allianceid')&&p.has('SID')}
 else if(domain(h,'getyourguide.com')){partner='getyourguide.com';affiliate=p.has('partner_id')}
 else if(domain(h,'safetywing.com')){partner='safetywing.com';affiliate=p.has('referenceID')}
+else if(domain(h,'amazon.co.jp')||domain(h,'amazon.com')){partner=h.replace(/^www\./,'');affiliate=!!p.get('tag')}
+else if(domain(h,'anker.com')){send('product-click',{partner:'anker.com',page:page()});return}
 else if(domain(h,'wise.com')){partner='wise.com';affiliate=k.includes('/invite/')}
 else if(domain(h,'tp.st')||domain(h,'prf.hn')){partner=h;affiliate=true}
 else if(domain(h,'hostelworld.com')||domain(h,'booking.com')||domain(h,'agoda.com')||domain(h,'klook.com'))partner=h.replace(/^www\./,'');

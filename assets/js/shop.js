@@ -240,7 +240,7 @@ const SHOP_ITEMS = [
       why: '充電が早くできるものを持っていたほうが、いざというときに役に立つので、ワット数がしっかりしているものを持っていくのをおすすめします！' }
   },
   {
-    id: 'anker-magsafe-power-bank', icon: 'powerbank', img: 'assets/img/brands/anker.png', category: 'tech', price: '', url: 'https://link.amazon/B02OrH9bM',
+    id: 'anker-magsafe-power-bank', icon: 'powerbank', img: 'assets/img/brands/anker.png', category: 'tech', price: '', url: 'https://www.anker.com/products/a1654-maggo-10000mah-qi2-power-bank-magsafe-compatible',
     en: { name: 'Anker 10,000mAh MagSafe power bank',
       what: 'A 10,000mAh power bank with wireless charging. It clips onto a MagSafe phone with a magnet, so there is no cable to carry.',
       why: 'A power bank is a must! It’s reassuring to be able to charge whenever your battery runs out!' },
