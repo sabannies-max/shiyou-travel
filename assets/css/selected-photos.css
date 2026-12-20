@@ -1,0 +1,6 @@
+/* A quiet, responsive travel-photo strip, separate from controls and labels. */
+.selected-triptych{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,1vw,13px);margin:1.2rem 0 0;width:100%;max-width:100%;}
+.selected-triptych img{display:block;width:100%;height:clamp(85px,15vw,180px);object-fit:cover;border-radius:5px;box-sizing:border-box;}
+.selected-intro-photo{width:min(100%,280px);margin:0 auto;align-self:center;background:#fff;padding:8px 8px 16px;box-shadow:0 4px 14px #28222220;transform:rotate(2deg);box-sizing:border-box;}
+.selected-intro-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;}
+@media(max-width:600px){.selected-intro-photo{width:min(100%,230px);transform:none;margin:.7rem auto 0;}.selected-triptych img{height:clamp(86px,24vw,145px);}}

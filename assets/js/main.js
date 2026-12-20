@@ -40,7 +40,7 @@ const DESTINATIONS = [
   },
   {
     id: 'ha-giang',
-    img: 'assets/img/ha-giang.jpg',
+    img: 'assets/img/shots/ha-giang.jpg',
     vibes: ['adventure'],
     beginner: 1,
     budget: 'low',
@@ -63,7 +63,7 @@ const DESTINATIONS = [
   },
   {
     id: 'hoi-an',
-    img: 'assets/img/hoi-an.jpg',
+    img: 'assets/img/shots/hoi-an-a16.jpg',
     vibes: ['chill', 'culture'],
     beginner: 3,
     budget: 'low',
@@ -86,7 +86,7 @@ const DESTINATIONS = [
   },
   {
     id: 'luang-prabang',
-    img: 'assets/img/shots/luang-prabang-a07.jpg',
+    img: 'assets/img/shots/luang-prabang-a15.jpg',
     vibes: ['chill', 'culture'],
     beginner: 2,
     budget: 'low',
@@ -109,7 +109,7 @@ const DESTINATIONS = [
   },
   {
     id: 'koh-tao',
-    img: 'assets/img/koh-tao.jpg',
+    img: '',
     vibes: ['social', 'adventure'],
     beginner: 2,
     budget: 'low',
@@ -155,7 +155,7 @@ const DESTINATIONS = [
   },
   {
     id: 'istanbul',
-    img: 'assets/img/istanbul.jpg',
+    img: 'assets/img/shots/istanbul.jpg',
     vibes: ['culture', 'social'],
     beginner: 1,
     budget: 'mid',
@@ -201,7 +201,7 @@ const DESTINATIONS = [
   },
   {
     id: 'nusa-penida',
-    img: 'assets/img/nusa-penida.jpg',
+    img: 'assets/img/shots/nusa-penida-a19.jpg',
     vibes: ['adventure', 'chill'],
     beginner: 2,
     budget: 'mid',
@@ -270,7 +270,7 @@ const DESTINATIONS = [
   },
   {
     id: 'siem-reap',
-    img: 'assets/img/siem-reap.jpg',
+    img: 'assets/img/shots/siem-reap-a34.jpg',
     vibes: ['culture', 'adventure'],
     beginner: 2,
     budget: 'low',
@@ -299,7 +299,7 @@ const DESTINATIONS = [
      check those numbers especially before this goes live. */
   {
     id: 'izmit', check: true,
-    img: 'assets/img/izmit.jpg',
+    img: 'assets/img/shots/izmit.jpg',
     vibes: ['social', 'chill'],
     beginner: 3,
     budget: 'low',
@@ -715,7 +715,7 @@ function showResult() {
   els.result.innerHTML =
     '<span class="label">' + t.head + '</span>' +
     '<div class="result__hero">' +
-      '<div class="result__photo"><img src="' + top.img + '" alt=""></div>' +
+      (top.img ? '<div class="result__photo"><img src="' + top.img + '" alt=""></div>' : '') +
       '<div>' +
         '<h3 class="display display--l">' + c.name + '</h3>' +
         '<span class="card__country">' + c.country + '</span>' +
