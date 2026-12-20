@@ -34,7 +34,22 @@
 </script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="b1d9bcc6-1948-4eeb-9cbe-c217370577b3" data-domains="shiyou-otake.netlify.app"></script>
 <script defer src="assets/js/track.js"></script>
-<style>html[data-lang="en"] a[href="budget-ja.html"],html[data-lang="ja"] a[href="budget.html"]{display:none!important}</style></head>
+<style>html[data-lang="en"] a[href="budget-ja.html"],html[data-lang="ja"] a[href="budget.html"]{display:none!important}</style><style>
+#my-trips{scroll-margin-top:160px;background:#fffdf8;border:1px solid #d5d9c6;border-radius:20px;padding:clamp(15px,3vw,28px);margin:0 0 20px;color:#324e36}
+#my-trips h3{font:600 clamp(23px,3vw,34px)/1.25 var(--font-display);color:inherit}
+#my-trips p{margin:8px 0 14px;font-size:15px}
+#my-trips :is(button,select),#destination-grid .save-trip{border-radius:22px;border:1px solid #aec4ad;padding:9px 14px;min-height:44px;background:white;color:#324e36;font:600 16px var(--font-body);cursor:pointer;max-width:100%}
+#my-trips select{width:min(100%,340px);margin-bottom:12px}
+#my-trips button{margin:0 6px 8px 0}
+#my-trips [aria-pressed=true],#destination-grid .save-trip[aria-pressed=true]{background:#324e36;color:white}
+#destination-grid .save-trip{margin-top:12px}
+#my-trips .compare-scroll{overflow:auto}
+#my-trips table{border-collapse:collapse;width:100%;text-align:left}
+#my-trips th,#my-trips td{min-width:128px;padding:10px;border-bottom:1px solid #d5d9c6;vertical-align:top;font-size:15px}
+#my-trips th{background:#edf2e7}
+#my-trips th:first-child{min-width:90px;position:sticky;left:0;background:#f9e0e5}
+#my-trips a{display:inline-block;margin:12px 20px 0 0;text-decoration:underline;color:#81354a}
+</style></head>
 <body class="page-home">
 
 <a class="skip-link" href="#main">
@@ -259,6 +274,7 @@ document.querySelectorAll('.vfilm__play').forEach(function(b){b.addEventListener
       </p>
     </div>
 
+    <div id="my-trips"></div>
     <div class="rail"><div class="cards cards--rail reveal" id="destination-grid"></div></div>
     <div class="rail__bar" aria-hidden="true"><span id="rail-dot"></span></div>
 
@@ -680,7 +696,7 @@ if(r&&d&&r.parentElement)r.parentElement.addEventListener('scroll',function(){va
 <script src="assets/js/photos.js?v=20260914e"></script>
 <script src="assets/js/gallery.js?v=20260914e"></script>
 <script src="assets/js/passport.js?v=20261101a"></script>
-<script src="assets/js/main.js?v=20261101b"></script>
+<script src="assets/js/main.js?v=20261220a"></script>
 
 <script src="assets/js/search.js?v=20261219" defer></script>
 <script defer src="assets/js/qlinks.js?v=20261104a"></script>

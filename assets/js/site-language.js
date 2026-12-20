@@ -5,6 +5,20 @@
   function refresh(){
     const l=lang(),suffix=l==='ja'?'Ja':'En';
     root.lang=l;
+    const list=document.querySelector('.inspire-bar__list');
+    if(list && !list.querySelector('a[href^="budget"]:not([data-budget])')){
+      let a=list.querySelector('a[data-budget]');
+      if(!a){
+        a=document.createElement('a');
+        a.className='inspire-bar__btn';
+        a.dataset.budget='true';
+        const item=document.createElement('li');
+        item.append(a);
+        list.prepend(item);
+      }
+      a.href=l==='ja'?'budget-ja.html':'budget.html';
+      a.textContent=l==='ja'?'旅行予算':'Travel Budget';
+    }
     document.querySelectorAll('[data-label-en][data-label-ja]').forEach(el=>{el.textContent=el.dataset['label'+suffix];});
     document.querySelectorAll('[data-placeholder-en][data-placeholder-ja]').forEach(el=>{el.placeholder=el.dataset['placeholder'+suffix];});
     document.querySelectorAll('[data-aria-en][data-aria-ja]').forEach(el=>{el.setAttribute('aria-label',el.dataset['aria'+suffix]);});
