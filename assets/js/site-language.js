@@ -22,11 +22,13 @@
   }
   function init(){
     if(root.hasAttribute('data-lang-fallback')){
-      let saved='en';try{saved=localStorage.getItem('shiyou-lang')||'en';}catch(e){}
+      let saved='en';try{saved=localStorage.getItem('shiyou-lang')||(navigator.language.toLowerCase().startsWith('ja') ? 'ja' : 'en');}catch(e){}
       document.querySelectorAll('.lang__btn').forEach(btn=>btn.addEventListener('click',()=>setFallback(btn.dataset.lang)));
       setFallback(saved);
     }
     refresh();
+    const toggle=document.querySelector('.simple-view');
+    if(toggle){let simple=false;try{simple=localStorage.getItem('shiyou-simple')==='1';}catch(e){} function apply(){root.classList.toggle('simple-view-on',simple);toggle.setAttribute('aria-pressed',String(simple));} apply();toggle.addEventListener('click',()=>{simple=!simple;try{localStorage.setItem('shiyou-simple',simple?'1':'0');}catch(e){}apply();});}
     new MutationObserver(refresh).observe(root,{attributes:true,attributeFilter:['data-lang']});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();

@@ -99,33 +99,15 @@ const Gallery = (function () {
   /* Ask the server whether the file exists without downloading it (HEAD).
      Over file:// there is no server to ask, so fall back to decoding the
      image — slower, but only happens when the site is opened from disk. */
-  function probeByImage(shot) {
-    return new Promise(function (resolve) {
-      const img = new Image();
-      img.onload = function () { resolve(shot); };
-      img.onerror = function () { resolve(null); };
-      img.src = BASE + shot.file;
-    });
-  }
-
-  function probe(shot) {
-    if (location.protocol === 'file:' || !window.fetch) return probeByImage(shot);
-    return fetch(BASE + shot.file, { method: 'HEAD' })
-      .then(function (r) { return r.ok ? shot : null; })
-      .catch(function () { return probeByImage(shot); });
-  }
-
+  // The selected manifest contains only existing images; build albums locally.
+  // Images still load on demand. A failed image remains a visible error, not a fake photo.
   function init() {
     if (typeof SHOTS === 'undefined') return Promise.resolve();
-    return Promise.all(SHOTS.map(probe)).then(function (found) {
-      albums = {};
-      found.forEach(function (shot) {
-        if (!shot || !shot.album) return;
-        (albums[shot.album] = albums[shot.album] || []).push(shot);
-      });
-      ready = true;
-      decorate();
-    });
+    albums = {};
+    SHOTS.forEach(function(shot){if(shot.album)(albums[shot.album] = albums[shot.album] || []).push(shot);});
+    ready = true;
+    decorate();
+    return Promise.resolve();
   }
 
   function albumFor(kind, id) {
@@ -297,7 +279,7 @@ const Gallery = (function () {
     if (shotEl) {
       const img = shotEl.querySelector('img');
       if (!img) return;
-      const file = (img.getAttribute('src') || '').split('/').pop().split('?')[0];
+      const file = shotEl.getAttribute('data-file') || (img.getAttribute('src') || '').replace(/^assets\/img\/shots\//,'').split('?')[0];
       const keys = Object.keys(albums);
       for (let k = 0; k < keys.length; k++) {
         const idx = albums[keys[k]].findIndex(function (s) { return s.file === file; });
@@ -307,6 +289,7 @@ const Gallery = (function () {
   });
 
   document.addEventListener('DOMContentLoaded', init);
+  document.addEventListener('keydown', function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches('.shot[role="button"].has-photo')){e.preventDefault();e.target.click();}});
 
   return {
     init: init,

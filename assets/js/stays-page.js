@@ -327,7 +327,7 @@ document.addEventListener('DOMContentLoaded', function () {
   paintWorld();
 
   let saved = 'en';
-  try { saved = localStorage.getItem('shiyou-lang') || 'en'; } catch (e) {}
+  try { saved = localStorage.getItem('shiyou-lang') || (navigator.language.toLowerCase().startsWith('ja') ? 'ja' : 'en'); } catch (e) {}
   document.querySelectorAll('.lang__btn').forEach(b =>
     b.addEventListener('click', () => setLang(b.dataset.lang)));
 

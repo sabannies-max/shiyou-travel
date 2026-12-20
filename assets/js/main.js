@@ -117,10 +117,10 @@ const DESTINATIONS = [
     seasons: ['summer', 'spring'],
     en: {
       name: 'Koh Tao', country: 'Thailand',
-      blurb: 'The cheapest place in the world to get your diving licence — the island where you suddenly realise you\'ve stayed three weeks!',
+      blurb: 'An island known for affordable diving courses — the island where you suddenly realise you\'ve stayed three weeks!',
       daily: '¥7,000–11,000', transport: 'Moderate — night boat or ferry', accom: 'Dive school dorms',
       route: 'Bangkok → Chumphon → Koh Tao', best: 'Mar–Sep (best visibility)',
-      verdict: 'The cheapest place in the world to get your diving certification, and an island that competes for the top spot among all the islands I have been to.'
+      verdict: 'A destination worth comparing for affordable diving certification, and an island that competes for the top spot among all the islands I have been to.'
     },
     ja: {
       name: 'タオ島', country: 'タイ',
@@ -1024,7 +1024,7 @@ document.addEventListener('error', function (e) {
 
 document.addEventListener('DOMContentLoaded', function () {
   let saved = 'en';
-  try { saved = localStorage.getItem('shiyou-lang') || 'en'; } catch (e) { /* ignore */ }
+  try { saved = localStorage.getItem('shiyou-lang') || (navigator.language.toLowerCase().startsWith('ja') ? 'ja' : 'en'); } catch (e) { /* ignore */ }
 
   document.querySelectorAll('.lang__btn').forEach(function (btn) {
     btn.addEventListener('click', function () { setLang(btn.dataset.lang); });

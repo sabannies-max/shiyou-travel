@@ -41,9 +41,9 @@ function renderTours() {
   const L = tLang();
   const list = tourRegion ? shownTours().filter(function (t) { return t.region === tourRegion; }) : shownTours();
 
-  const whyLabel  = L === 'ja' ? 'なぜここか' : 'Why this one';
+  const whyLabel  = L === 'ja' ? '比較するときのポイント' : 'What to consider';
   const bookLabel = L === 'ja' ? 'サイトを見る' : 'Visit their site';
-  const draftLabel = L === 'ja' ? '要確認' : 'Needs your check';
+  const draftLabel = L === 'ja' ? '内容・営業状況は要確認' : 'Details and operation need confirmation';
 
   let lastGroup;
   grid.innerHTML = list.map(function (t) {
@@ -58,7 +58,7 @@ function renderTours() {
     lastGroup = groupName;
     return heading + '<article class="tour" data-region="' + t.region + '"' +
       (album ? ' data-album="' + album + '"' : '') + '>' +
-      (t.check && tourLocal ? '<span class="tour__draft">' + draftLabel + '</span>' : '') +
+      (t.check ? '<span class="tour__draft">' + draftLabel + '</span>' : '') +
       '<span class="card__country">' + tEsc(c.where) + '</span>' +
       '<h2 class="tour__name">' + tEsc(c.name) + '</h2>' +
       '<div class="tags">' +
@@ -96,7 +96,7 @@ function setTourLang(l) {
 
 document.addEventListener('DOMContentLoaded', function () {
   let saved = 'en';
-  try { saved = localStorage.getItem('shiyou-lang') || 'en'; } catch (e) { /* ignore */ }
+  try { saved = localStorage.getItem('shiyou-lang') || (navigator.language.toLowerCase().startsWith('ja') ? 'ja' : 'en'); } catch (e) { /* ignore */ }
 
   document.querySelectorAll('.lang__btn').forEach(function (b) {
     b.addEventListener('click', function () { setTourLang(b.dataset.lang); });

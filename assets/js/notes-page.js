@@ -20,7 +20,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     let saved = 'en';
-    try { saved = localStorage.getItem('shiyou-lang') || 'en'; } catch (e) { /* ignore */ }
+    try { saved = localStorage.getItem('shiyou-lang') || (navigator.language.toLowerCase().startsWith('ja') ? 'ja' : 'en'); } catch (e) { /* ignore */ }
 
     document.querySelectorAll('.lang__btn').forEach(function (b) {
       b.addEventListener('click', function () { setLang(b.dataset.lang); });

@@ -542,13 +542,12 @@ function renderShots() {
 
   grid.innerHTML = SHOTS.map(function (s) {
     const src = 'assets/img/shots/' + s.file;
-    return '<figure class="shot">' +
+    return '<figure class="shot" data-file="' + esc(s.file) + '" role="button" tabindex="0" aria-label="' + esc(s[L] || s.en || s.where || '') + '">' +
       '<span class="tape tape--tl" aria-hidden="true"></span>' +
       '<div class="shot__frame">' +
-        '<img src="' + esc(src) + '" alt="" loading="lazy" ' +
+        '<img src="' + esc(src) + '" alt="' + esc(s[L] || s.en || '') + '" loading="lazy" decoding="async" ' +
              'onload="this.closest(\'.shot\').classList.add(\'has-photo\')">' +
-        '<span class="shot__empty"><span>' + waiting + '</span>' +
-        '<code>' + esc(s.file) + '</code></span>' +
+        '<span class="shot__empty"><span>' + (L === 'ja' ? '写真を読み込み中' : 'Loading photo') + '</span></span>' +
       '</div>' +
     '</figure>';
   }).join('');
@@ -689,7 +688,7 @@ function setLang(l) {
 
 document.addEventListener('DOMContentLoaded', function () {
   let saved = 'en';
-  try { saved = localStorage.getItem('shiyou-lang') || 'en'; } catch (e) { /* ignore */ }
+  try { saved = localStorage.getItem('shiyou-lang') || (navigator.language.toLowerCase().startsWith('ja') ? 'ja' : 'en'); } catch (e) { /* ignore */ }
 
   document.querySelectorAll('.lang__btn').forEach(function (b) {
     b.addEventListener('click', function () { setLang(b.dataset.lang); });

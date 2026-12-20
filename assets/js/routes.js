@@ -17,7 +17,7 @@ const EUROPE_ROUTES = [
     en: {
       name: 'Alsace & the Rhine',
       country: 'France',
-      desc: 'Storybook villages an hour apart by train, and the single easiest route in Europe to do alone as a woman. Once you get the hang of it, French public transport is really easy.',
+      desc: 'Storybook villages an hour apart by train, and a route with convenient rail connections for independent travellers. Once you get the hang of it, French public transport is really easy.',
       note: 'Base yourself in Strasbourg rather than Colmar — Colmar is an easy day trip by train from there.'
     },
     ja: {
@@ -214,7 +214,7 @@ const ASIA_ROUTES = [
     en: {
       name: 'Bangkok to the islands',
       country: 'Thailand',
-      desc: 'The cheapest place in the world to get your diving licence — the island where you suddenly realise you\'ve stayed three weeks!',
+      desc: 'An island known for affordable diving courses — the island where you suddenly realise you\'ve stayed three weeks!',
       note: 'I really recommend doing the Open Water course — it makes it easy to make friends too!'
     },
     ja: {

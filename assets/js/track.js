@@ -19,6 +19,7 @@
       send(/membership/i.test(href) ? 'waitlist-click' : 'email-click', { page: page() });
       return;
     }
+    if (/amazon\.com\/dp\/B0HWPC1G34/i.test(href)) { send('journal-click', {page:page()}); }
     if (AFF.test(href)) {
       var host = '';
       try { host = new URL(href, location.href).hostname.replace(/^www\./, ''); } catch (err) { /* keep empty */ }
