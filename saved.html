@@ -1,0 +1,96 @@
+<!doctype html><html lang="en" data-lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title data-title-en="Saved places | Shiyou Travel" data-title-ja="保存リスト | Shiyou Travel">Saved places | Shiyou Travel</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Shippori+Mincho+B1:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=20261104c">
+<style>
+#my-trips{scroll-margin-top:160px;background:#fffdf8;border:1px solid #d5d9c6;border-radius:20px;padding:clamp(15px,3vw,28px);margin:0 0 20px;color:#324e36}
+#my-trips h3{font:600 clamp(23px,3vw,34px)/1.25 var(--font-display);color:inherit}
+#my-trips p{margin:8px 0 14px;font-size:15px}
+#my-trips :is(button,select),#destination-grid .save-trip{border-radius:22px;border:1px solid #aec4ad;padding:9px 14px;min-height:44px;background:white;color:#324e36;font:600 16px var(--font-body);cursor:pointer;max-width:100%}
+#my-trips select{width:min(100%,340px);margin-bottom:12px}
+#my-trips button{margin:0 6px 8px 0}
+#my-trips [aria-pressed=true],#destination-grid .save-trip[aria-pressed=true]{background:#324e36;color:white}
+#destination-grid .save-trip{margin-top:12px}
+#my-trips .compare-scroll{overflow:auto}
+#my-trips table{border-collapse:collapse;width:100%;text-align:left}
+#my-trips th,#my-trips td{min-width:128px;padding:10px;border-bottom:1px solid #d5d9c6;vertical-align:top;font-size:15px}
+#my-trips th{background:#edf2e7}
+#my-trips th:first-child{min-width:90px;position:sticky;left:0;background:#f9e0e5}
+#my-trips a{display:inline-block;margin:12px 20px 0 0;text-decoration:underline;color:#81354a}
+
+body{background:#fcfaf4;color:#304c38}
+#saved-list{width:min(92%,760px);margin:36px auto 90px}
+#saved-list h1{font:550 clamp(32px,6vw,58px)/1.3 var(--font-display);letter-spacing:-.025em;color:#304c38}
+#saved-count{display:inline-block;background:#f7dce2;color:#85314c;padding:6px 14px;border-radius:24px;font:600 20px var(--font-body);vertical-align:middle}
+#my-trips{background:transparent;border:none;padding:0}
+#my-trips .saved-tools,.saved-links{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:18px}
+#my-trips .saved-tools>*{margin:0;min-width:0}
+#my-trips .saved-tools button{flex:none;background:#324e36;color:white}
+#my-trips .saved-rows{padding:0;margin:0;border:1px solid #d9ddce;border-radius:20px;overflow:hidden;background:#fffefa}
+.saved-rows li{display:grid;grid-template-columns:60px 1fr 44px;align-items:start;gap:14px;padding:16px;list-style:none}
+.saved-rows li+li{border-top:1px solid #e3e4da}
+.saved-photo{position:relative;background:#e9eedc;width:100%;aspect-ratio:1;border-radius:13px;overflow:hidden;display:grid;place-items:center;font:italic 25px var(--font-display)}
+.saved-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.saved-rows details{min-width:0;overflow-wrap:anywhere}
+.saved-rows summary{cursor:pointer;list-style:none;position:relative;min-height:48px;padding:3px 19px 0 0}
+.saved-rows summary::-webkit-details-marker{display:none}
+.saved-rows summary:after{content:"⌄";position:absolute;right:0;top:9px}
+.saved-rows details[open] summary:after{content:"⌃"}
+.saved-rows strong{display:block;font:600 21px/1.3 var(--font-display)}
+.saved-rows summary span{font-size:14px;color:#576657}
+#my-trips .saved-rows button{width:44px;margin:3px 0 0;padding:0;font-size:21px;color:#973852;background:#fcebef;border:0}
+#my-trips .saved-rows button[aria-pressed=true]{background:#324e36;color:white}
+#my-trips .saved-empty{padding:30px 20px;background:#f0f2e5;text-align:center;border-radius:20px}
+#my-trips .saved-empty h2{font:600 24px var(--font-display)}
+#my-trips .saved-links a{margin:16px 0}
+#my-trips :focus-visible{outline:3px solid #943452;outline-offset:2px}
+@media(max-width:540px){.saved-rows li{grid-template-columns:44px 1fr 44px;gap:9px;padding:12px 9px}.saved-rows strong{font-size:18px}#my-trips .saved-tools>*{padding:8px 10px}#saved-list{margin-top:20px}.header .nav__list,.header .btn--primary{display:none}.header .header__inner{flex-direction:row!important;flex-wrap:nowrap!important}.header .nav{width:auto!important}.logo__tag{display:none}}
+</style></head><body>
+<header class="header">
+  <div class="container header__inner">
+
+    <a class="logo" href="index.html">
+      <svg class="logo__mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2c1.6 4 3.4 6 7 7-3.6 1-5.4 3-7 7-1.6-4-3.4-6-7-7 3.6-1 5.4-3 7-7Z" fill="currentColor"/>
+        <circle cx="19.5" cy="18.5" r="2" fill="currentColor" opacity=".55"/>
+      </svg>
+      Shiyou
+      <span class="logo__tag">
+        <span class="en">Solo travel to know the world</span><span class="ja">世界を知るための一人旅</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Main" data-aria-en="Main" data-aria-ja="メインナビゲーション">
+      <ul class="nav__list" id="nav-list">
+
+        <li><a class="nav__link" href="about.html"><span class="en">About me</span><span class="ja">私について</span></a></li>
+      </ul>
+
+      <div class="lang" role="group" aria-label="Language" data-aria-en="Language" data-aria-ja="言語選択">
+        <button class="lang__btn" data-lang="en" aria-pressed="true">EN</button>
+        <button class="lang__btn" data-lang="ja" aria-pressed="false">日本語</button>
+      </div>
+
+      <a class="btn btn--primary btn--sm" href="index.html#contact">
+        <span class="en">Ask Shiyou</span><span class="ja">相談する</span>
+      </a>
+    </nav>
+
+  </div>
+</header><nav class="inspire-bar" aria-label="Sections" data-aria-en="Sections" data-aria-ja="サイトメニュー">
+  <ul class="inspire-bar__list">
+    
+    <li><a class="inspire-bar__btn" href="index.html#finder"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg></span><span><span class="en">Find a place</span><span class="ja">行き先を決める</span></span></a></li>
+    <li><a class="inspire-bar__btn" href="shop.html"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></svg></span><span><span class="en">Get ready</span><span class="ja">準備する</span></span></a></li>
+    <li><a class="inspire-bar__btn" href="stays.html"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19V6M3 15h18v4M21 15v-2.5a3 3 0 0 0-3-3h-7V15"/><circle cx="7" cy="11.5" r="1.7"/></svg></span><span><span class="en">Stay & do</span><span class="ja">泊まる・遊ぶ</span></span></a></li>
+    <li><a class="inspire-bar__btn" href="airlines.html"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></svg></span><span><span class="en">Airlines</span><span class="ja">航空会社</span></span></a></li>
+    <li><a class="inspire-bar__btn" href="backpacking.html"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M8 13h8v5H8z"/></svg></span><span><span class="en">Backpacking</span><span class="ja">バックパック旅</span></span></a></li>
+    <li><a class="inspire-bar__btn" href="discounts.html"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8Z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg></span><span><span class="en">Discounts</span><span class="ja">割引情報</span></span></a></li><li><a class="inspire-bar__btn" href="index.html#safety"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span><span class="en">Stay safe</span><span class="ja">安心して行く</span></span></a></li>
+  </ul>
+</nav>
+<main id="saved-list"><h1><span class="en">Saved places</span><span class="ja">保存リスト</span> <span id="saved-count">0</span></h1><div id="my-trips"></div></main>
+<script src="assets/js/main.js?v=20261220s"></script>
+<script src="assets/js/site-language.js?v=20261220s"></script></body></html>

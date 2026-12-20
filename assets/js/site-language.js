@@ -19,6 +19,16 @@
       a.href=l==='ja'?'budget-ja.html':'budget.html';
       a.textContent=l==='ja'?'旅行予算':'Travel Budget';
     }
+    if(list){
+      let a=list.querySelector('a[href="saved.html"]');
+      if(!a){
+        const item=document.createElement('li');
+        a=document.createElement('a');a.className='inspire-bar__btn';a.href='saved.html';
+        item.append(a);list.firstElementChild.after(item);
+      }
+      a.textContent=l==='ja'?'♥ 保存リスト':'♥ Saved';
+      if(document.querySelector('#saved-list'))a.setAttribute('aria-current','page');
+    }
     document.querySelectorAll('[data-label-en][data-label-ja]').forEach(el=>{el.textContent=el.dataset['label'+suffix];});
     document.querySelectorAll('[data-placeholder-en][data-placeholder-ja]').forEach(el=>{el.placeholder=el.dataset['placeholder'+suffix];});
     document.querySelectorAll('[data-aria-en][data-aria-ja]').forEach(el=>{el.setAttribute('aria-label',el.dataset['aria'+suffix]);});

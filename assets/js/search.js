@@ -97,7 +97,7 @@
           title:{en:'Trip planner',ja:'旅行計画'},h:{},head:true});
       }
       tool('budget.html','','Travel budget calculator · flights, stays and daily costs','旅行予算シミュレーター・航空券・宿泊・旅費');
-      tool('index.html','my-trips','My saved trips · save and compare destinations','保存した旅先・お気に入り・旅行比較');
+      tool('saved.html','','Saved places · save and compare destinations','保存リスト・保存した旅先・お気に入り・旅行比較');
       return index;
     });
     return loading;

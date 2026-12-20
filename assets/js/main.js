@@ -1022,6 +1022,7 @@ document.addEventListener('error', function (e) {
    -------------------------------------------------------------------------- */
 
 document.addEventListener('DOMContentLoaded', function () {
+  if(document.querySelector('#saved-list')){initSavedList();return;}
   let saved = 'en';
   try { saved = localStorage.getItem('shiyou-lang') || 'en'; } catch (e) { /* ignore */ }
 
@@ -1041,6 +1042,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 /* Saved destinations stay in this browser. Comparison uses the same data as the cards. */
 const tripKey='shiyou.saved.v1';
+let comparing=false,lastRemoved=null;
 let savedTrips=[], compareTrips=[], memoryOnly=false;
 try{
   const stored=JSON.parse(localStorage.getItem(tripKey)||'[]');
@@ -1063,8 +1065,10 @@ function renderShortlist(grid,L){
       savedTrips.push(id);
       if(compareTrips.length<3)compareTrips.push(id);
     }
+    persist();draw();
+  }
+  function persist(){
     try{localStorage.setItem(tripKey,JSON.stringify(savedTrips));memoryOnly=false;}catch{memoryOnly=true;}
-    draw();
   }
   grid.querySelectorAll('.card').forEach(card=>{
     const id=card.id.slice(5);
@@ -1081,29 +1085,93 @@ function renderShortlist(grid,L){
       btn.setAttribute('aria-label',btn.textContent+' · '+places.get(id)[L].name);
     });
     panel.replaceChildren();
-    make('h3',t('My saved trips','保存した旅先')+' ('+savedTrips.length+')',panel);
-    const info=make('p',memoryOnly?t('Storage unavailable. Saved for this page only.','このページを開いている間だけ保存できます。'):
-      t('Save places on this device. Select up to three to compare.','この端末に旅先を保存。最大3件まで選んで比較できます。'),panel);
+    const dedicated=!!document.querySelector('#saved-list');
+    const info=make('p',memoryOnly?t('Saved on this page only. Browser storage unavailable.','ブラウザに保存できないため、このページ内のみ有効です。'):t('Saved in this browser','このブラウザに保存されます'),panel);
     info.setAttribute('role','status');
+    if(!dedicated){
+      const link=make('a',t('♥ Saved places','♥ 保存リスト')+' ('+savedTrips.length+') →',panel);
+      link.href='saved.html';
+      panel.prepend(link);
+    }else{
+      document.querySelector('#saved-count').textContent=savedTrips.length;
+    }
     const add=make('select','',panel);
-    const prompt=t('+ Save a destination','＋ 旅先を保存');
+    const prompt=t('+ Save a destination','＋ 旅先を追加');
     add.setAttribute('aria-label',prompt);
     add.add(new Option(prompt,''));
     for(const [id,d] of places)if(!savedTrips.includes(id))add.add(new Option(d[L].name+' · '+d[L].country,id));
-    add.onchange=()=>{if(add.value){toggle(add.value);panel.querySelector('select').focus({preventScroll:true});}};
-    const group=make('div','',panel);
-    savedTrips.forEach((id,i)=>{
-      const active=compareTrips.includes(id);
-      const btn=make('button',(active?'✓ ':'')+places.get(id)[L].name,group);
-      btn.setAttribute('aria-pressed',String(active));
-      btn.onclick=()=>{
-        if(!active&&compareTrips.length>=3){info.textContent=t('Deselect one place to compare another.','選択中の旅先を1つ外してください。');return;}
-        compareTrips=active?compareTrips.filter(x=>x!==id):compareTrips.concat(id);
-        draw();panel.querySelectorAll('[aria-pressed]')[i].focus({preventScroll:true});
+    add.disabled=add.options.length===1;
+    add.onchange=()=>{if(add.value){lastRemoved=null;toggle(add.value);panel.querySelector('select').focus({preventScroll:true});}};
+    if(!dedicated)return;
+    const actions=make('div','',panel);actions.className='saved-tools';
+    actions.append(add);
+    if(savedTrips.length>1){
+      const mode=make('button',comparing?t('Done','比較を終了'):t('Compare','比較する'),actions);
+      mode.className='compare-mode';
+      mode.setAttribute('aria-pressed',String(comparing));
+      mode.onclick=()=>{comparing=!comparing;compareTrips=[];draw();panel.querySelector('.compare-mode').focus({preventScroll:true});};
+    }else comparing=false;
+    if(lastRemoved){
+      info.textContent=places.get(lastRemoved.id)[L].name+t(' removed. ','を削除しました。');
+      const undo=make('button',t('Undo','元に戻す'),info);
+      undo.onclick=()=>{
+        savedTrips.splice(lastRemoved.index,0,lastRemoved.id);
+        lastRemoved=null;persist();draw();panel.querySelector('select').focus({preventScroll:true});
       };
+    }
+    if(!savedTrips.length){
+      const empty=make('div','',panel);empty.className='saved-empty';
+      make('h2',t('Where would you like to go?','次はどこに行きたい？'),empty);
+      make('p',t('Add a place above or tap ♡ Save on a destination card.','上の「旅先を追加」か、ホームの旅先カードの「♡ 保存」から追加できます。'),empty);
+      make('a',t('Explore places →','旅先を探す →'),empty).href='index.html#destinations';
+      return;
+    }
+    if(comparing)make('p',t('Choose 2 or 3 places to compare below.','2〜3件選ぶと、リストの下に比較表が表示されます。'),panel);
+    const list=make('ul','',panel);list.className='saved-rows';
+    savedTrips.forEach((id,i)=>{
+      const d=places.get(id),c=d[L];
+      const row=make('li','',list);
+      const photo=make('div',c.name.slice(0,1),row);photo.className='saved-photo';photo.setAttribute('aria-hidden','true');
+      if(d.img){
+        const img=make('img','',photo);img.alt='';img.loading='lazy';img.src=d.img;
+      }
+      const item=make('details','',row);
+      const summary=make('summary','',item);
+      make('strong',c.name,summary);
+      make('span',c.country,summary);
+      make('p',c.blurb,item);
+      if(c.best)make('p',t('Best time · ','おすすめの時期　')+c.best,item);
+      if(c.daily)make('p',t('Daily budget · ','1日の予算　')+c.daily,item);
+      if(c.route)make('p',c.route,item);
+      if(comparing){
+        const select=make('button',compareTrips.includes(id)?'✓':'＋',row);
+        select.setAttribute('aria-label',t('Compare ','比較　')+c.name);
+        select.setAttribute('aria-pressed',String(compareTrips.includes(id)));
+        select.onclick=()=>{
+          if(!compareTrips.includes(id)&&compareTrips.length===3){
+            const hint=panel.querySelector('.compare-hint');
+            hint.textContent=t('Deselect one place first.','選択中の旅先を1つ外してください。');return;
+          }
+          compareTrips=compareTrips.includes(id)?compareTrips.filter(x=>x!==id):compareTrips.concat(id);
+          draw();panel.querySelectorAll('.saved-rows button')[i].focus({preventScroll:true});
+        };
+      }else{
+        const remove=make('button','♥',row);
+        remove.setAttribute('aria-label',t('Remove ','保存を解除　')+c.name);
+        remove.title=t('Remove from saved','保存を解除');
+        remove.onclick=()=>{
+          lastRemoved={id,index:i};toggle(id);
+          panel.querySelector('[role=status] button').focus({preventScroll:true});
+        };
+      }
     });
-    if(compareTrips.length){
-      const wrap=make('div','',panel);wrap.className='compare-scroll';wrap.tabIndex=0;
+    const comparison=make('div','',panel);
+    if(comparing){
+      const hint=make('p',compareTrips.length+' / 3',comparison);
+      hint.className='compare-hint';hint.setAttribute('role','status');
+    }
+    if(comparing&&compareTrips.length>=2){
+      const wrap=make('div','',comparison);wrap.className='compare-scroll';wrap.tabIndex=0;
       const table=make('table','',wrap);
       table.setAttribute('aria-label',t('Compare destinations','旅先を比較'));
       const head=table.createTHead().insertRow();
@@ -1126,17 +1194,35 @@ function renderShortlist(grid,L){
         for(const d of selected)make('td',get(d)||'—',row);
       }
     }
-    if(savedTrips.length){
-      const remove=make('select','',panel);
-      const name=t('Remove a saved place','保存した旅先を削除');
-      remove.setAttribute('aria-label',name);remove.add(new Option(name,''));
-      savedTrips.forEach(id=>remove.add(new Option(places.get(id)[L].name,id)));
-      remove.onchange=()=>{if(remove.value){toggle(remove.value);panel.querySelector('select').focus({preventScroll:true});}};
-    }
-    const links=make('div','',panel);
+
+    const links=make('div','',panel);links.className='saved-links';
     make('a',t('Travel budget →','旅行予算 →'),links).href=t('budget.html','budget-ja.html');
-    make('a',t('Packing checklist →','持ち物チェック →'),links).href='checklist.html';
+    make('a',t('Checklist →','持ち物チェック →'),links).href='checklist.html';
   }
-  if(!document.querySelector('#my-trips h3'))compareTrips=savedTrips.slice(0,3);
   draw();
 }
+
+function initSavedList(){
+  const render=l=>{
+    root.lang=root.dataset.lang=l;
+    try{localStorage.setItem('shiyou-lang',l);}catch{}
+    document.querySelectorAll('.lang__btn').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
+    renderShortlist(document.createElement('div'),l);
+  };
+  document.querySelectorAll('.lang__btn').forEach(b=>b.onclick=()=>render(b.dataset.lang));
+  let l='en';
+  try{if(localStorage.getItem('shiyou-lang')==='ja')l='ja';}catch{}
+  render(l);
+}
+function syncSaved(){
+  if(!document.querySelector('#my-trips')||memoryOnly)return;
+  try{
+    const next=JSON.parse(localStorage.getItem(tripKey)||'[]');
+    if(!Array.isArray(next)||JSON.stringify(next)===JSON.stringify(savedTrips))return;
+    savedTrips=[...new Set(next)];lastRemoved=null;compareTrips=[];
+    if(document.querySelector('#saved-list'))renderShortlist(document.createElement('div'),currentLang());
+    else renderDestinations();
+  }catch{}
+}
+window.addEventListener('pageshow',syncSaved);
+window.addEventListener('storage',e=>{if(e.key===tripKey||e.key===null)syncSaved();});
