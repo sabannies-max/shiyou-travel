@@ -71,7 +71,7 @@ const DESTINATIONS = [
     seasons: ['spring', 'summer'],
     en: {
       name: 'Hoi An', country: 'Vietnam',
-      blurb: 'Lantern-lit old town, a beach fifteen minutes away, and the best food-per-yen in Southeast Asia. You can have made-to-order clothes and accessories for less than anywhere in the world.',
+      blurb: 'Lantern-lit old town, a beach fifteen minutes away, and plenty of good-value local food. You can have made-to-order clothes and accessories for less than anywhere in the world.',
       daily: '¥5,000–8,000', transport: 'Easy', accom: 'Family homestays with pools',
       route: 'Da Nang → Hoi An → Hue', best: 'Feb–May (before the rain)',
       verdict: 'Great for anyone who is tired, too! Rent a bicycle, get clothes made, and even four days of doing nothing is fun.'
