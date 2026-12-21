@@ -75,8 +75,8 @@ function renderShopItems() {
 
   const whyLabel  = L === 'ja' ? '私からひとこと' : 'A word from me';
   const buyLabel  = L === 'ja' ? 'サイトを見る' : 'Visit site';
-  const draftLabel = L === 'ja' ? 'リンク未設定' : 'Needs your link';
-  const checkLabel = L === 'ja' ? '要確認' : 'Needs your check';
+  const draftLabel = L === 'ja' ? 'リンク未設定' : 'Link unavailable';
+  const checkLabel = L === 'ja' ? '要確認' : 'Details to confirm';
   const tagLabel   = L === 'ja' ? 'アフィリエイトタグ未設定' : 'Add your affiliate tag';
 
   grid.innerHTML = list.map(function (t) {
@@ -84,7 +84,7 @@ function renderShopItems() {
     const href = c.url || t.url;
     const flag = t.check ? checkLabel
       : (!href ? draftLabel : '');
-    return '<article class="tour" data-region="' + t.category + '">' +
+    return '<article class="tour" id="shop-' + sEsc(t.id) + '" data-region="' + t.category + '">' +
       (flag ? '<span class="tour__draft">' + flag + '</span>' : '') +
       shopPic(t, c.name) +
       '<h2 class="tour__name">' + sEsc(c.name) + '</h2>' +
