@@ -2932,3 +2932,26 @@ body.page-home .hero, .hero { text-align: center; }
 .pgallery img { flex: 0 0 min(60vw, 200px); width: auto; height: 240px; aspect-ratio: auto; scroll-snap-align: start; border: 1px dashed var(--border); border-radius: 16px; }
 .pitem { border: 1px dashed var(--border); box-shadow: none; border-radius: 16px; }
 .pgroup { border-bottom: 1px solid var(--border); font-size: 1.4rem; }
+
+/* Shiyou Travel — shared sky-blue editorial palette */
+:root {
+  --paper:#fff; --paper-2:#edf8ff; --paper-3:#d7efff;
+  --ink:#20252b; --ink-soft:#465461; --midnight:#20252b;
+  --trust:#a9d8f5; --trust-ink:#245c85;
+  --poppy:#245c85; --wine:#20252b; --gold-deep:#245c85; --teal-deep:#245c85;
+  --lavender:#cce9fb; --rose:#a9d8f5; --rose-pale:#e2f3ff; --gold:#cce9fb;
+  --seafoam:#d7efff; --sand:#edf8ff; --olive-bar:#245c85; --orange:#a9d8f5; --olive-raw:#a9d8f5;
+  --copper:#a9d8f5; --poppy-bright:#a9d8f5; --apricot:#cce9fb; --blush:#e2f3ff;
+  --peach:#e2f3ff; --olive:#a9d8f5; --moss:#cce9fb; --moss-deep:#245c85;
+  --plum:#20252b; --plum-2:#465461;
+  --border:rgba(32,37,43,.22); --border-strong:rgba(32,37,43,.5);
+}
+:where(a,button,input,select,textarea):focus-visible { outline: 3px solid #245c85; outline-offset: 3px; }
+.nav__link, .nav__cta { line-height:1.45; }
+@media (max-width:760px) {
+  .nav__link, .nav__cta { min-height:44px; }
+  .band__head { flex-wrap:wrap; gap:.5rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .runner--link, .rail__bar span { transition:none; }
+}
