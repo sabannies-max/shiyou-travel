@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="en" data-lang="en">
 <head>
+<script>
+// Keep internal wishlist navigation in this tab when referral scripts handle clicks.
+window.addEventListener('click', function(event) {
+  if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest?.('a[href="saved.html"]');
+  if (!link) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  location.assign('saved.html');
+}, true);
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-title-en="Tours I'd book — Shiyou" data-title-ja="おすすめのツアー — Shiyou">Tours I'd book — Shiyou</title>
