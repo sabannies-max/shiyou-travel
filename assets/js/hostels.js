@@ -100,7 +100,7 @@ const STAYS = [
 
   /* ---- Confirmed by Shiyou's Hostelworld trip history screenshot -------- */
   {
-    name: "Ostello Bello Genova", "bookingUrl":"https://www.hostelworld.com/hostels/p/307681/ostello-bello-genova/","bookingProvider":"Hostelworld", "lat":44.416316,"lon":8.923508,"coordinateSource":"https://www.ehotelsreviews.com/ostello-bello-genova-7403954-en",
+    name: "Ostello Bello Genova", "bookingUrl":"https://www.hostelworld.com/hostels/p/307681/ostello-bello-genova/","hostelworldAffiliate":"https://hostelworld.prf.hn/click/camref:1011l5R6LD/destination:https%3A%2F%2Fwww.hostelworld.com%2Fhostels%2Fp%2F307681%2Fostello-bello-genova%2F","bookingProvider":"Hostelworld", "lat":44.416316,"lon":8.923508,"coordinateSource":"https://www.ehotelsreviews.com/ostello-bello-genova-7403954-en",
     city: "Genoa",
     country: "Italy",
     url: "https://ostellobello.com/en/hostel/genoa/",
@@ -113,7 +113,7 @@ const STAYS = [
     ja: {"note":""}
   },
   {
-    name: "Anda Venice", "bookingUrl":"https://www.hostelworld.com/hostels/p/285768/anda-venice/","bookingProvider":"Hostelworld",
+    name: "Anda Venice", "bookingUrl":"https://www.hostelworld.com/hostels/p/285768/anda-venice/","hostelworldAffiliate":"https://hostelworld.prf.hn/click/camref:1011l5R6LD/destination:https%3A%2F%2Fwww.hostelworld.com%2Fhostels%2Fp%2F285768%2Fanda-venice%2F","bookingProvider":"Hostelworld",
     city: "Venice (Mestre)",
     country: "Italy",
     url: "https://www.andavenice.com/hostel-mestre-station/",
@@ -128,7 +128,7 @@ const STAYS = [
     ja: {"note":""}
   },
   {
-    name: "Whole Wide World Hostel & Bar", "bookingUrl":"https://www.hostelworld.com/hostels/p/275977/whole-wide-world-hostel-and-bar/","bookingProvider":"Hostelworld",
+    name: "Whole Wide World Hostel & Bar", "bookingUrl":"https://www.hostelworld.com/hostels/p/275977/whole-wide-world-hostel-and-bar/","hostelworldAffiliate":"https://hostelworld.prf.hn/click/camref:1011l5R6LD/destination:https%3A%2F%2Fwww.hostelworld.com%2Fhostels%2Fp%2F275977%2Fwhole-wide-world-hostel-and-bar%2F","bookingProvider":"Hostelworld",
     city: "Zagreb",
     country: "Croatia",
     url: "https://www-hostel.com/",
@@ -158,12 +158,12 @@ const STAYS = [
 
   /* ---- Additional confirmed Hostelworld history ---------------------- */
   {
-    name: "Get Hi Hostel Chiang Rai", "lat":19.9017429,"lon":99.8304352,"coordinateSource":"https://www.visitthailandtoday.com/hotels-resorts/chiang-rai/get-hi-hostel", "bookingUrl":"https://www.hostelworld.com/hostels/p/293523/get-hi-hostel-chiang-rai/","bookingProvider":"Hostelworld", city: "Chiang Rai", country: "Thailand",
+    name: "Get Hi Hostel Chiang Rai", "lat":19.9017429,"lon":99.8304352,"coordinateSource":"https://www.visitthailandtoday.com/hotels-resorts/chiang-rai/get-hi-hostel", "bookingUrl":"https://www.hostelworld.com/hostels/p/293523/get-hi-hostel-chiang-rai/","hostelworldAffiliate":"https://hostelworld.prf.hn/click/camref:1011l5R6LD/destination:https%3A%2F%2Fwww.hostelworld.com%2Fhostels%2Fp%2F293523%2Fget-hi-hostel-chiang-rai%2F","bookingProvider":"Hostelworld", city: "Chiang Rai", country: "Thailand",
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
     en: { note: '' }, ja: { note: '' }
   },
   {
-    name: "Rom Casa Hostel Da Nang", "lat":16.04844,"lon":108.2466,"coordinateSource":"https://findit.city/en/vietnam/da-nang/places/hotels/rom-casa-hostel-10747827206", "bookingUrl":"https://www.hostelworld.com/hostels/p/341129/rom-casa-hostel/","bookingProvider":"Hostelworld", city: "Da Nang", country: "Vietnam",
+    name: "Rom Casa Hostel Da Nang", "lat":16.04844,"lon":108.2466,"coordinateSource":"https://findit.city/en/vietnam/da-nang/places/hotels/rom-casa-hostel-10747827206", "bookingUrl":"https://www.hostelworld.com/hostels/p/341129/rom-casa-hostel/","hostelworldAffiliate":"https://hostelworld.prf.hn/click/camref:1011l5R6LD/destination:https%3A%2F%2Fwww.hostelworld.com%2Fhostels%2Fp%2F341129%2From-casa-hostel%2F","bookingProvider":"Hostelworld", city: "Da Nang", country: "Vietnam",
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
     en: { note: '' }, ja: { note: '' }
   },
@@ -178,22 +178,22 @@ const STAYS = [
     en: { note: '' }, ja: { note: '' }
   },
   {
-    name: "The Farm Hostel Nusa Penida", "lat":-8.680426,"lon":115.535746,"coordinateSource":"https://www.travelmyth.fi/Nusa-Penida/Hotellit/The-Farm-Nusa-Party-Hostel_tmid10363582", "bookingUrl":"https://www.hostelworld.com/hostels/p/331175/the-farm-hostel-nusa-penida/","bookingProvider":"Hostelworld", city: "Nusa Penida", country: "Indonesia",
+    name: "The Farm Hostel Nusa Penida", "lat":-8.680426,"lon":115.535746,"coordinateSource":"https://www.travelmyth.fi/Nusa-Penida/Hotellit/The-Farm-Nusa-Party-Hostel_tmid10363582", "bookingUrl":"https://www.hostelworld.com/hostels/p/331175/the-farm-hostel-nusa-penida/","hostelworldAffiliate":"https://hostelworld.prf.hn/click/camref:1011l5R6LD/destination:https%3A%2F%2Fwww.hostelworld.com%2Fhostels%2Fp%2F331175%2Fthe-farm-hostel-nusa-penida%2F","bookingProvider":"Hostelworld", city: "Nusa Penida", country: "Indonesia",
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
     en: { note: '' }, ja: { note: '' }
   },
   {
-    name: "Coco Khao Sok Hostel", "bookingUrl":"https://www.hostelworld.com/hostels/p/272084/coco-khao-sok-hostel/","bookingProvider":"Hostelworld", "lat":8.90859,"lon":98.523207,"coordinateSource":"https://www.ehotelsreviews.com/coco-khao-sok-hostel-1938888-en", city: "Khao Sok", country: "Thailand",
+    name: "Coco Khao Sok Hostel", "bookingUrl":"https://www.hostelworld.com/hostels/p/272084/coco-khao-sok-hostel/","hostelworldAffiliate":"https://hostelworld.prf.hn/click/camref:1011l5R6LD/destination:https%3A%2F%2Fwww.hostelworld.com%2Fhostels%2Fp%2F272084%2Fcoco-khao-sok-hostel%2F","bookingProvider":"Hostelworld", "lat":8.90859,"lon":98.523207,"coordinateSource":"https://www.ehotelsreviews.com/coco-khao-sok-hostel-1938888-en", city: "Khao Sok", country: "Thailand",
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
     en: { note: '' }, ja: { note: '' }
   },
   {
-    name: "Where is hostel - Koh Tao", "lat":10.071,"lon":99.828,"coordinateSource":"https://kohtao-live.com/places/where-is-hostel-koh-tao/", "bookingUrl":"https://www.hostelworld.com/hostels/p/334536/where-is-hostel-koh-tao/","bookingProvider":"Hostelworld", city: "Koh Tao", country: "Thailand",
+    name: "Where is hostel - Koh Tao", "lat":10.071,"lon":99.828,"coordinateSource":"https://kohtao-live.com/places/where-is-hostel-koh-tao/", "bookingUrl":"https://www.hostelworld.com/hostels/p/334536/where-is-hostel-koh-tao/","hostelworldAffiliate":"https://hostelworld.prf.hn/click/camref:1011l5R6LD/destination:https%3A%2F%2Fwww.hostelworld.com%2Fhostels%2Fp%2F334536%2Fwhere-is-hostel-koh-tao%2F","bookingProvider":"Hostelworld", city: "Koh Tao", country: "Thailand",
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
     en: { note: '' }, ja: { note: '' }
   },
   {
-    name: "Nomads Bangkok Khao San Road Hostel", "lat":13.7594513,"lon":100.4976719,"coordinateSource":"https://www.google.com/maps/place/Nomads+Bangkok+Khao+San+Road+Hostel/data=!4m10!3m9!1s0x30e29965d07cb9cd:0xa0663f8faa4d71f4!5m2!4m1!1i2!8m2!3d13.7594513!4d100.4976719!16s%2Fg%2F11z0j8c_rn", "bookingUrl":"https://www.hostelworld.com/hostels/p/337829/nomads-bangkok-khao-san-road-hostel/","bookingProvider":"Hostelworld", city: "Bangkok", country: "Thailand",
+    name: "Nomads Bangkok Khao San Road Hostel", "lat":13.7594513,"lon":100.4976719,"coordinateSource":"https://www.google.com/maps/place/Nomads+Bangkok+Khao+San+Road+Hostel/data=!4m10!3m9!1s0x30e29965d07cb9cd:0xa0663f8faa4d71f4!5m2!4m1!1i2!8m2!3d13.7594513!4d100.4976719!16s%2Fg%2F11z0j8c_rn", "bookingUrl":"https://www.hostelworld.com/hostels/p/337829/nomads-bangkok-khao-san-road-hostel/","hostelworldAffiliate":"https://hostelworld.prf.hn/click/camref:1011l5R6LD/destination:https%3A%2F%2Fwww.hostelworld.com%2Fhostels%2Fp%2F337829%2Fnomads-bangkok-khao-san-road-hostel%2F","bookingProvider":"Hostelworld", city: "Bangkok", country: "Thailand",
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
     en: { note: '' }, ja: { note: '' }
   },
@@ -203,17 +203,17 @@ const STAYS = [
     en: { note: '' }, ja: { note: '' }
   },
   {
-    name: "St Christopher's Paris - Canal", "bookingUrl":"https://www.hostelworld.com/hostels/p/19865/st-christopher-s-paris-canal/","bookingProvider":"Hostelworld", "lat":48.888606,"lon":2.379005,"coordinateSource":"https://www.ehotelsreviews.com/st-christopher-s-paris-494903-en", city: "Paris", country: "France",
+    name: "St Christopher's Paris - Canal", "bookingUrl":"https://www.hostelworld.com/hostels/p/19865/st-christopher-s-paris-canal/","hostelworldAffiliate":"https://hostelworld.prf.hn/click/camref:1011l5R6LD/destination:https%3A%2F%2Fwww.hostelworld.com%2Fhostels%2Fp%2F19865%2Fst-christopher-s-paris-canal%2F","bookingProvider":"Hostelworld", "lat":48.888606,"lon":2.379005,"coordinateSource":"https://www.ehotelsreviews.com/st-christopher-s-paris-494903-en", city: "Paris", country: "France",
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
     en: { note: '' }, ja: { note: '' }
   },
   {
-    name: "Good People Design Hostel", "lat":44.823502,"lon":20.462769,"coordinateSource":"https://yandex.com/maps/10522/belgrade/house/ZkkYcgFiTkMOQFpufXRzcnljZg%3D%3D/", "bookingUrl":"https://www.hostelworld.com/hostels/p/296454/good-people-design-hostel/","bookingProvider":"Hostelworld", city: "Belgrade", country: "Serbia",
+    name: "Good People Design Hostel", "lat":44.823502,"lon":20.462769,"coordinateSource":"https://yandex.com/maps/10522/belgrade/house/ZkkYcgFiTkMOQFpufXRzcnljZg%3D%3D/", "bookingUrl":"https://www.hostelworld.com/hostels/p/296454/good-people-design-hostel/","hostelworldAffiliate":"https://hostelworld.prf.hn/click/camref:1011l5R6LD/destination:https%3A%2F%2Fwww.hostelworld.com%2Fhostels%2Fp%2F296454%2Fgood-people-design-hostel%2F","bookingProvider":"Hostelworld", city: "Belgrade", country: "Serbia",
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
     en: { note: '' }, ja: { note: '' }
   },
   {
-    name: "Key Hostel Serdika", "bookingUrl":"https://www.hostelworld.com/hostels/p/331498/key-hostel-serdika/","bookingProvider":"Hostelworld", "lat":42.69974,"lon":23.319617,"coordinateSource":"https://www.ehotelsreviews.com/key-hostel-serdika-13905389-en", city: "Sofia", country: "Bulgaria",
+    name: "Key Hostel Serdika", "bookingUrl":"https://www.hostelworld.com/hostels/p/331498/key-hostel-serdika/","hostelworldAffiliate":"https://hostelworld.prf.hn/click/camref:1011l5R6LD/destination:https%3A%2F%2Fwww.hostelworld.com%2Fhostels%2Fp%2F331498%2Fkey-hostel-serdika%2F","bookingProvider":"Hostelworld", "lat":42.69974,"lon":23.319617,"coordinateSource":"https://www.ehotelsreviews.com/key-hostel-serdika-13905389-en", city: "Sofia", country: "Bulgaria",
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
     en: { note: '' }, ja: { note: '' }
   },
@@ -261,7 +261,7 @@ const STAYS = [
   {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"Glow SaPa Hotel","lat":22.3394158,"lon":103.843894,"coordinateSource":"https://www.google.com/maps/place/Glow+Sapa+Hotel/data=!4m2!3m1!1s0x36cd4125ba7a6e01:0xa04559dbb1a06fda","city":"Sapa","country":"Vietnam","kind":"hotel","stayed":true,"trip":"tt-sa-pa-hotel-detail-130413469/glow-sapa-hotel/"},
   {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"WOOD WOOD HOSTEL", "lat":17.966459,"lon":102.609492,"coordinateSource":"https://www.ehotelsreviews.com/wood-wood-hostel-14895300-en","city":"Vientiane","country":"Laos","kind":"hostel","stayed":true,"trip":"vientiane-hotel-detail-131740736/wood-wood-hostel/"},
   {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"J Place Hotel", "bookingUrl":"https://www.booking.com/hotel/th/j-place.en-gb.html","bookingProvider":"Booking.com", "lat":13.806285,"lon":100.581042,"coordinateSource":"https://www.ehotelsreviews.com/j-place-hotel-9788132-sv","city":"Bangkok","country":"Thailand","kind":"hotel","stayed":true},
-  {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"Villa Saint Exupéry Beach Hostel", "bookingUrl":"https://www.hostelworld.com/hostels/p/43540/villa-saint-exupery-beach/","bookingProvider":"Hostelworld","lat":43.698868,"lon":7.2703129,"city":"Nice","country":"France","kind":"hostel","stayed":true},
+  {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"Villa Saint Exupéry Beach Hostel", "bookingUrl":"https://www.hostelworld.com/hostels/p/43540/villa-saint-exupery-beach/","hostelworldAffiliate":"https://hostelworld.prf.hn/click/camref:1011l5R6LD/destination:https%3A%2F%2Fwww.hostelworld.com%2Fhostels%2Fp%2F43540%2Fvilla-saint-exupery-beach%2F","bookingProvider":"Hostelworld","lat":43.698868,"lon":7.2703129,"city":"Nice","country":"France","kind":"hostel","stayed":true},
 
   {"name":"The Royal Park Hotel Maihama Resort Tokyo-Bay", "bookingUrl":"https://www.booking.com/hotel/jp/the-royal-park-maihama-resort-tokyo-bay.html","bookingProvider":"Booking.com","lat":35.6267082,"lon":139.8969092,"city":"Maihama","country":"Japan","kind":"hotel","stayed":true,"solo":null,"rating":"","price":"","url":"https://www.royalparkhotels.co.jp/en/the/maihama/","en":{"note":""},"ja":{"note":""}},
 
