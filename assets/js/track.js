@@ -4,7 +4,7 @@
    Events: affiliate-click {partner, page, item?} · waitlist-click · email-click */
 (function () {
   /* a link counts as affiliate when it carries one of her partner markers */
-  var AFF = /Allianceid=|prf\.hn|partner_id=|tag=shiyou|\.tp\.st|safetywing\.com|wise\.com\/invite/i;
+  var AFF = /Allianceid=|prf\.hn|partner_id=|tag=shiyou|\.tp\.st|[?&]referenceID=26503728(?:&|$)|wise\.com\/invite/i;
 
   function send(name, data) {
     try { if (window.umami && typeof window.umami.track === 'function') window.umami.track(name, data); } catch (e) { /* never block a click */ }
@@ -25,7 +25,7 @@
       var data = { partner: host, page: page() };
       // A stable public card ID identifies the placement, not the visitor.
       var card = a.closest('.stay-card[id], .tour[id], .airline-card[id], .deal-card[id], .social-card[id]');
-      if (card && /^(stay|tour|airline|discount|experience)-[a-z0-9-]+$/.test(card.id)) data.item = card.id;
+      if (card && /^(stay|tour|airline|discount|experience|shop)-[a-z0-9-]+$/.test(card.id)) data.item = card.id;
       send('affiliate-click', data);
     }
   }, true);
