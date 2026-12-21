@@ -1,7 +1,7 @@
 /* Analytics events (Umami — no cookies, nothing personal). Page views are counted
    by Umami itself; this adds the clicks the business plan measures. The destination
    quiz sends its own finder-start / finder-complete events from main.js.
-   Events: affiliate-click {partner, page} · waitlist-click · email-click */
+   Events: affiliate-click {partner, page, item?} · waitlist-click · email-click */
 (function () {
   /* a link counts as affiliate when it carries one of her partner markers */
   var AFF = /Allianceid=|prf\.hn|partner_id=|tag=shiyou|\.tp\.st|safetywing\.com|wise\.com\/invite/i;
@@ -22,7 +22,11 @@
     if (AFF.test(href)) {
       var host = '';
       try { host = new URL(href, location.href).hostname.replace(/^www\./, ''); } catch (err) { /* keep empty */ }
-      send('affiliate-click', { partner: host, page: page() });
+      var data = { partner: host, page: page() };
+      // A stable public card ID identifies the placement, not the visitor.
+      var card = a.closest('.stay-card[id], .tour[id], .airline-card[id], .deal-card[id], .social-card[id]');
+      if (card && /^(stay|tour|airline|discount|experience)-[a-z0-9-]+$/.test(card.id)) data.item = card.id;
+      send('affiliate-click', data);
     }
   }, true);
 })();
