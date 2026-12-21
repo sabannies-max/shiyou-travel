@@ -204,6 +204,7 @@ function focusOn(s) {
 
 /* --- List ---------------------------------------------------------------- */
 
+const placeJa = {"Bali":"バリ","Bangkok":"バンコク","Belgrade":"ベオグラード","Canggu":"チャングー","Cappadocia (Uçhisar)":"カッパドキア（ウチヒサル）","Chiang Rai":"チェンライ","Chicago":"シカゴ","Da Nang":"ダナン","Dublin":"ダブリン","Geneva":"ジュネーブ","Genoa":"ジェノヴァ","Ha Giang":"ハザン","Ha Giang City":"ハザン市","Hakuba":"白馬","Hoi An":"ホイアン","Istanbul":"イスタンブール","Khao Sok":"カオソック","Koh Tao":"タオ島","Kyoto":"京都","Maihama":"舞浜","Makati":"マカティ","Malang":"マラン","Nagano":"長野","Nice":"ニース","Nusa Penida":"ヌサペニダ島","Osaka":"大阪","Paris":"パリ","Sapa":"サパ","Shima":"志摩","Siem Reap":"シェムリアップ","Sofia":"ソフィア","Tokyo":"東京","Venice (Mestre)":"ヴェネツィア（メストレ）","Vientiane":"ビエンチャン","Zagreb":"ザグレブ","Bulgaria":"ブルガリア","Cambodia":"カンボジア","Croatia":"クロアチア","France":"フランス","Indonesia":"インドネシア","Ireland":"アイルランド","Italy":"イタリア","Japan":"日本","Laos":"ラオス","Philippines":"フィリピン","Serbia":"セルビア","Switzerland":"スイス","Thailand":"タイ","Türkiye":"トルコ","USA":"アメリカ","Vietnam":"ベトナム","Albisola":"アルビソーラ","Bangkok & Chiang Mai":"バンコク・チェンマイ","Border region":"国境地域","Cappadocia":"カッパドキア","East Java":"東ジャワ","Ha Giang Loop":"ハザンループ","Hai Van Pass":"ハイヴァン峠","Hanoi":"ハノイ","Koh Phangan":"パンガン島","Lombok":"ロンボク島","Luang Prabang":"ルアンパバーン","Siargao":"シアルガオ島","Strasbourg":"ストラスブール","Thakhek":"ターケーク","Vang Vieng":"バンビエン","Argentina":"アルゼンチン","Austria":"オーストリア","Brazil":"ブラジル","Chile":"チリ","China":"中国","Colombia":"コロンビア","Costa Rica":"コスタリカ","Europe":"ヨーロッパ","Greece":"ギリシャ","Laos / Vietnam":"ラオス・ベトナム","Mexico":"メキシコ","Panama":"パナマ","Peru":"ペルー","Portugal":"ポルトガル","Qatar":"カタール","Singapore":"シンガポール","Spain":"スペイン","UK":"イギリス","United States":"アメリカ","Vatican City":"バチカン市国","Worldwide":"世界各地","Huay Xai → Pakbeng → Luang Prabang":"フエサイ → パークベン → ルアンパバーン","Lombok & Flores":"ロンボク・フローレス"};
 function card(s) {
   const L = lang();
   const kind = (STAY_KINDS[s.kind] || STAY_KINDS.other)[L];
@@ -211,6 +212,8 @@ function card(s) {
   const idx = STAYS.indexOf(s);
 
   const where = [s.city, s.country].filter(Boolean).join(', ');
+  // Localize only the display; keep the original location for IDs, maps and links.
+  const displayWhere = L === 'ja' ? [s.city,s.country].filter(Boolean).map(v=>placeJa[v]||v).join('・') : where;
   const maps = 'https://www.google.com/maps/search/?api=1&query=' +
                encodeURIComponent(s.name + ' ' + where);
 
@@ -259,7 +262,7 @@ function card(s) {
     '</div>' +
     '<h3 class="stay-name">' + esc(s.name) + '</h3>' +
     '<p class="stay-where">' +
-      esc(where || (L === 'ja' ? '場所は未確認' : 'Location unconfirmed')) +
+      esc(displayWhere || (L === 'ja' ? '場所は未確認' : 'Location unconfirmed')) +
     '</p>' +
     photo +
     (bits.length ? '<p class="stay-bits">' + bits.join('') + '</p>' : '') +
