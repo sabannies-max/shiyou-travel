@@ -158,7 +158,7 @@ const STAYS = [
 
   /* ---- Additional confirmed Hostelworld history ---------------------- */
   {
-    name: "Get Hi Hostel Chiang Rai", "bookingUrl":"https://www.hostelworld.com/hostels/p/293523/get-hi-hostel-chiang-rai/","bookingProvider":"Hostelworld", city: "Chiang Rai", country: "Thailand",
+    name: "Get Hi Hostel Chiang Rai", "lat":19.9017429,"lon":99.8304352,"coordinateSource":"https://www.visitthailandtoday.com/hotels-resorts/chiang-rai/get-hi-hostel", "bookingUrl":"https://www.hostelworld.com/hostels/p/293523/get-hi-hostel-chiang-rai/","bookingProvider":"Hostelworld", city: "Chiang Rai", country: "Thailand",
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
     en: { note: '' }, ja: { note: '' }
   },
