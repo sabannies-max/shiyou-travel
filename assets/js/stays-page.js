@@ -228,6 +228,10 @@ function card(s) {
                          '" target="_blank" rel="sponsored noopener">' +
                          (L === 'ja' ? 'Trip.com で料金を見る' : 'Check prices on Trip.com') + '</a>');
 
+  if (s.hostelworldAffiliate) links.push('<a href="' + esc(s.hostelworldAffiliate) +
+                         '" target="_blank" rel="sponsored noopener">' +
+                         (L === 'ja' ? 'Hostelworld で予約（紹介リンク）' : 'Book on Hostelworld (affiliate link)') + '</a>');
+
   if (!s.trip && s.bookingUrl) {
     const provider = s.bookingProvider === 'Official' ? (L === 'ja' ? '公式予約' : 'Official booking') : s.bookingProvider;
     links.push('<a href="' + esc(s.bookingUrl) + '" target="_blank" rel="noopener">' +
