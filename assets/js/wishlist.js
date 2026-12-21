@@ -79,10 +79,19 @@ document.addEventListener('DOMContentLoaded', () => {
     bar.append(notice);
     $('#main').prepend(bar);
   }
+  const retiredStayIds = new Set([
+    "stay-bali-lay-day-uluwatu-surf-party-hostel",
+    "stay-gili-lombok-atlas-gili-trawangan",
+    "stay-bali-rhythm-rumble",
+    "stay-kurokawa-kurokawaso",
+    "stay-kurokawa-shinmei-kan",
+    "stay-kurokawa-ikoi-ryokan"
+  ]);
+  const activeSavedId = id => typeof id === 'string' && !retiredStayIds.has(id);
   function read(){
     try{
       const ids=JSON.parse(localStorage.getItem(key)||'[]');
-      if(Array.isArray(ids))return new Set(ids.filter(id=>typeof id==='string'));
+      if(Array.isArray(ids))return new Set(ids.filter(activeSavedId));
     }catch{}
     return null;
   }

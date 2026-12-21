@@ -1,16 +1,13 @@
 /* ==========================================================================
    PLACES TO STAY — Shiyou's recommendations
 
-   This is a CURATED list, not a dump of every place on the map. Everything
-   below is real: the "stayed" entries come from Shiyou's own Google Maps
-   "Favorites" list, the "want" entries from her "Want to go" list, and the
-   operator-run stays come from tours.js.
+   Only include places where Shiyou has stayed.
 
    HOW TO ADD ONE — copy a block and fill it in:
      name    the property's own name
      city    / country   as you'd say them out loud
      kind    'hostel' | 'guesthouse' | 'homestay' | 'ryokan' | 'hotel' | 'other'
-     stayed  true if Shiyou has slept there, false if it's on the list
+     stayed  true for a confirmed stay
      solo    true if she'd send a woman travelling alone there
      rating  Google rating as a string, or '' if unknown
      price   e.g. '¥3,000' a night, or '' — write what you actually paid
@@ -267,48 +264,6 @@ const STAYS = [
 
   {"name":"The Royal Park Hotel Maihama Resort Tokyo-Bay","city":"Maihama","country":"Japan","kind":"hotel","stayed":true,"solo":null,"rating":"","price":"","url":"https://www.royalparkhotels.co.jp/en/the/maihama/","en":{"note":""},"ja":{"note":""}},
 
-  /* ---- On the list ----------------------------------------------------- */
-  {
-    name: 'Lay Day Uluwatu Surf & Party Hostel', city: 'Bali', country: 'Indonesia',
-    kind: 'hostel', stayed: false, solo: null, rating: '4.8', price: '', url: '',
-    lat: -8.815, lon: 115.112,
-    en: { note: '' }, ja: { note: '' }
-  },
-
-  {
-    name: 'Atlas Gili Trawangan', city: 'Gili & Lombok', country: 'Indonesia',
-    kind: 'hostel', stayed: false, solo: null, rating: '4.3', price: '', url: '',
-    lat: -8.353, lon: 116.041,
-    en: { note: '' }, ja: { note: '' }
-  },
-  {
-    trip: 'bali-hotel-detail-54710394/rhythm-rumble/',
-    name: 'Rhythm & Rumble', city: 'Bali', country: 'Indonesia',
-    kind: 'hotel', stayed: false, solo: null, rating: '4.8', price: '', url: '',
-    lat: -8.652, lon: 115.129,
-    en: { note: '' }, ja: { note: '' }
-  },
-  {
-    name: 'Kurokawaso', city: 'Kurokawa', country: 'Japan',
-    kind: 'ryokan', stayed: false, solo: null, rating: '4.4', price: '', url: '',
-    lat: 33.079, lon: 131.136,
-    en: { note: '' }, ja: { note: '' }
-  },
-  {
-    trip: 'minamioguni-hotel-detail-3289422/yama-no-yado-shinmeikan/',
-    name: 'Shinmei-kan', city: 'Kurokawa', country: 'Japan',
-    kind: 'ryokan', stayed: false, solo: null, rating: '4.2', price: '', url: '',
-    lat: 33.078, lon: 131.141,
-    en: { note: '' }, ja: { note: '' }
-  },
-  {
-    trip: 'minamioguni-hotel-detail-17453023/kurokawa-onsen-ikoi-ryokan/',
-    name: 'Ikoi Ryokan', city: 'Kurokawa', country: 'Japan',
-    kind: 'ryokan', stayed: false, solo: null, rating: '4.3', price: '', url: '',
-    lat: 33.077, lon: 131.142,
-    en: { note: '' }, ja: { note: '' }
-  }
-,
   /* Stay confirmed by Shiyou. */
   {"solo":null,"rating":"","price":"","url":"https://www.discoveryprimea.com/","en":{"note":""},"ja":{"note":""},"name":"Discovery Primea","city":"Makati","country":"Philippines","kind":"hotel","stayed":true}
 ];

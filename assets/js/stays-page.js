@@ -24,7 +24,7 @@ const lang = () => document.documentElement.getAttribute('data-lang') || 'en';
 
 /* Only entries with real coordinates get a pin. Mama's Homestay has none on
    purpose — its location is unconfirmed — so it lives in the list alone. */
-/* Only places she has actually stayed get a pin (2026-10-30): the places on her list stay in the list, off the map. */
+/* Keep original indices stable for existing saved places. */
 const pinnable = s => s.stayed === true && typeof s.lat === 'number' && typeof s.lon === 'number';
 
 /* Where each stay is, in the four regions she travels: Japan, USA, Southeast Asia, Europe. */
@@ -42,15 +42,12 @@ const FILTERS = [
   { key: 'us',     en: 'USA',            ja: 'アメリカ' },
   { key: 'sea',    en: 'Southeast Asia', ja: '東南アジア' },
   { key: 'eu',     en: 'Europe',         ja: 'ヨーロッパ' },
-  { key: 'stayed', en: "I've stayed",  ja: '泊まった' },
-  { key: 'want',   en: 'On my list',   ja: '泊まりたい' },
   { key: 'hostel', en: 'Hostels only', ja: 'ホステルのみ' }
 ];
 
 function matchesKey(s, key) {
+  if (s.stayed !== true) return false;
   if (key === 'all')    return true;
-  if (key === 'stayed') return s.stayed === true;
-  if (key === 'want')   return s.stayed === false;
   if (key === 'hostel') return s.kind === 'hostel' || s.kind === 'guesthouse';
   if (key === 'jp' || key === 'us' || key === 'sea' || key === 'eu') return regionOf(s) === key;
   return true;
@@ -90,15 +87,13 @@ function drawPins() {
     const p = project(s.lat, s.lon);
     const colour = STAY_COLOURS[s.kind] || STAY_COLOURS.other;
     const idx = STAYS.indexOf(s);
-    /* Places not yet stayed in read as outlines, stayed places as solid — the
-       distinction survives at any zoom without a legend lookup. */
     /* The active class is baked in here, not applied afterwards: focusOn()
        triggers a redraw, so anything set on the old nodes would be lost. */
     return '<circle class="stay-pin' + (idx === selected ? ' is-active' : '') +
            '" data-i="' + idx + '" tabindex="0" role="button" ' +
            'aria-label="' + esc(s.name) + '" ' +
            'cx="' + p.x.toFixed(2) + '" cy="' + p.y.toFixed(2) + '" r="' + r.toFixed(2) + '" ' +
-           'fill="' + (s.stayed ? colour : 'var(--paper)') + '" ' +
+           'fill="' + colour + '" ' +
            'stroke="' + colour + '" stroke-width="1.4" vector-effect="non-scaling-stroke"/>';
   }).join('');
 }
@@ -219,12 +214,6 @@ function card(s) {
   const maps = 'https://www.google.com/maps/search/?api=1&query=' +
                encodeURIComponent(s.name + ' ' + where);
 
-  const badge = s.stayed
-    ? '<span class="stay-badge stay-badge--been">' +
-        (L === 'ja' ? '泊まった' : "I've stayed here") + '</span>'
-    : '<span class="stay-badge stay-badge--want">' +
-        (L === 'ja' ? '泊まりたい' : 'On my list') + '</span>';
-
   const note = (s[L] && s[L].note) ? '<p class="stay-note">' + esc(s[L].note) + '</p>' : '';
 
   const bits = [];
@@ -242,7 +231,7 @@ function card(s) {
   return '<article class="stay-card' + (s.check ? ' stay-card--check' : '') +
          '" data-i="' + idx + '" style="--kind:' + colour + '">' +
     '<div class="stay-card__top">' +
-      '<span class="stay-kind">' + esc(kind) + '</span>' + badge +
+      '<span class="stay-kind">' + esc(kind) + '</span>' +
     '</div>' +
     '<h3 class="stay-name">' + esc(s.name) + '</h3>' +
     '<p class="stay-where">' +
@@ -285,7 +274,7 @@ function renderFilters() {
 function renderLegend() {
   const L = lang();
   document.getElementById('stay-legend').innerHTML =
-    Object.keys(STAY_KINDS).filter(k => STAYS.some(s => s.kind === k)).map(k =>
+    Object.keys(STAY_KINDS).filter(k => STAYS.some(s => s.stayed && s.kind === k)).map(k =>
       '<span class="stay-key"><i style="background:' + STAY_COLOURS[k] + '"></i>' +
       esc(STAY_KINDS[k][L]) + '</span>'
     ).join('') +
