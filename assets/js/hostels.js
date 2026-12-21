@@ -35,7 +35,7 @@ const STAYS = [
     en: { note: '' }, ja: { note: '' }
   },
   {
-    savedId: 'stay-osaka-candeo-hotels-osaka', name: 'CANDEO HOTELS Osaka The Tower', "bookingUrl":"https://www.booking.com/hotel/jp/candeo-hotels-osaka-the-tower.html","bookingProvider":"Booking.com", "lat":34.695368,"lon":135.500674,"coordinateSource":"https://www.ehotelsreviews.com/candeo-hotels-osaka-the-tower-11250483-en", city: 'Osaka', country: 'Japan',
+    savedId: 'stay-osaka-candeo-hotels-osaka', name: 'CANDEO HOTELS Osaka The Tower', "photo":{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/%E3%82%AB%E3%83%B3%E3%83%87%E3%82%AA%E3%83%9B%E3%83%86%E3%83%AB%E3%82%BA%E5%A4%A7%E9%98%AA%E3%82%B6%E3%83%BB%E3%82%BF%E3%83%AF%E3%83%BC_2025.jpg/960px-%E3%82%AB%E3%83%B3%E3%83%87%E3%82%AA%E3%83%9B%E3%83%86%E3%83%AB%E3%82%BA%E5%A4%A7%E9%98%AA%E3%82%B6%E3%83%BB%E3%82%BF%E3%83%AF%E3%83%BC_2025.jpg","source":"https://commons.wikimedia.org/wiki/File:%E3%82%AB%E3%83%B3%E3%83%87%E3%82%AA%E3%83%9B%E3%83%86%E3%83%AB%E3%82%BA%E5%A4%A7%E9%98%AA%E3%82%B6%E3%83%BB%E3%82%BF%E3%83%AF%E3%83%BC_2025.jpg","author":"Fotoinjp","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","width":960,"height":720,"altEn":"Hotel exterior","altJa":"ホテルの外観"}, "bookingUrl":"https://www.booking.com/hotel/jp/candeo-hotels-osaka-the-tower.html","bookingProvider":"Booking.com", "lat":34.695368,"lon":135.500674,"coordinateSource":"https://www.ehotelsreviews.com/candeo-hotels-osaka-the-tower-11250483-en", city: 'Osaka', country: 'Japan',
     kind: 'hotel', stayed: true, solo: null, rating: '', price: '', url: 'https://www.candeohotels.com/en/osaka-tower/',
     en: { note: '' }, ja: { note: '' }
   },
@@ -85,7 +85,7 @@ const STAYS = [
   },
   {
     trip: 'urayasu-hotel-detail-1497509/oriental-hotel-tokyo-bay/',
-    name: 'Oriental Hotel Tokyo Bay', city: 'Tokyo', country: 'Japan',
+    name: 'Oriental Hotel Tokyo Bay', "photo":{"url":"https://upload.wikimedia.org/wikipedia/commons/5/57/OrientalHotel-tokyo_bay_Entrance.jpg","source":"https://commons.wikimedia.org/wiki/File:OrientalHotel-tokyo_bay_Entrance.jpg","author":"Pedia-City","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/","width":1280,"height":720,"altEn":"Hotel entrance","altJa":"ホテルの入口"}, city: 'Tokyo', country: 'Japan',
     kind: 'hotel', stayed: true, solo: null, rating: '4.1', price: '', url: '',
     lat: 35.651, lon: 139.913,
     en: { note: '' }, ja: { note: '' }
