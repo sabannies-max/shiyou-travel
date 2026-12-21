@@ -240,6 +240,14 @@ function card(s) {
       (L === 'ja' ? '予約先を探す' : 'Find booking options') + '</a>');
   }
 
+  const photo = s.photo ? '<figure class="stay-photo" style="margin:.65rem 0">' +
+    '<img src="' + esc(s.photo.url) + '" alt="' + esc(s.name + ' — ' + (L === 'ja' ? s.photo.altJa : s.photo.altEn)) +
+    '" width="' + Number(s.photo.width) + '" height="' + Number(s.photo.height) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="display:block;width:100%;height:auto;border-radius:8px">' +
+    '<figcaption style="font-size:.72rem;line-height:1.4;margin-top:.25rem;overflow-wrap:anywhere">' +
+    (L === 'ja' ? '写真：' : 'Photo: ') + '<a href="' + esc(s.photo.source) + '" target="_blank" rel="noopener">' +
+    esc(s.photo.author) + ' / Wikimedia Commons</a> · <a href="' + esc(s.photo.licenseUrl) + '" target="_blank" rel="noopener">' +
+    esc(s.photo.license) + '</a></figcaption></figure>' : '';
+
   return '<article class="stay-card' + (s.check ? ' stay-card--check' : '') +
          '" data-i="' + idx + '" style="--kind:' + colour + '">' +
     '<div class="stay-card__top">' +
@@ -249,6 +257,7 @@ function card(s) {
     '<p class="stay-where">' +
       esc(where || (L === 'ja' ? '場所は未確認' : 'Location unconfirmed')) +
     '</p>' +
+    photo +
     (bits.length ? '<p class="stay-bits">' + bits.join('') + '</p>' : '') +
     note +
     '<p class="stay-links">' + links.join('') + '</p>' +
