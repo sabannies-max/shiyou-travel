@@ -75,7 +75,7 @@ const SHOP_ITEMS = [
 
   /* --- Flights --- */
   {
-    id: 'google-flights', icon: 'plane', img: 'assets/img/brands/google-flights.png', category: 'fly', price: '', url: 'https://www.google.com/travel/flights',
+    id: 'google-flights', icon: 'plane', img: 'assets/img/brands/google-flights.png', category: 'fly', price: '', url: 'https://www.google.com/travel/flights', affiliate: false,
     en: { name: 'Google Flights',
       what: 'Flight search and price-tracking — it doesn’t sell tickets itself, it points you to the airline or agent with the fare.',
       why: 'You can see when and where is cheap, and the cheapest options show up first!' },
@@ -135,7 +135,7 @@ const SHOP_ITEMS = [
       why: '1か月以上の長期の旅なら、一番安い部類の海外旅行保険。4週間ごとの支払いなので旅をしている分だけ払えて、いつでも止められるし、出発したあとからでも入れます！' }
   },
   {
-    id: 'epos-card', icon: 'card', img: 'assets/img/brands/epos.png', category: 'money', price: '', url: 'https://www.eposcard.co.jp/',
+    id: 'epos-card', icon: 'card', img: 'assets/img/brands/epos.png', category: 'money', price: '', url: 'https://www.eposcard.co.jp/', affiliate: false,
     en: { name: 'Epos card',
       what: 'A Japanese credit card from the Marui group.',
       why: 'Overseas travel insurance comes with it, and points are easy to collect!' },
@@ -184,7 +184,7 @@ const SHOP_ITEMS = [
       why: '空気を抜いて、衣類を小さくまとめられます！' }
   },
   {
-    id: 'uniqlo-round-mini-shoulder-bag', icon: 'daypack', img: 'assets/img/brands/uniqlo.png', category: 'bag', price: '', url: 'https://www.uniqlo.com/us/en/products/E481610-000/00?colorDisplayCode=75&sizeDisplayCode=999',
+    id: 'uniqlo-round-mini-shoulder-bag', icon: 'daypack', img: 'assets/img/brands/uniqlo.png', category: 'bag', price: '', url: 'https://www.uniqlo.com/us/en/products/E481610-000/00?colorDisplayCode=75&sizeDisplayCode=999', affiliate: false,
     en: { name: 'UNIQLO Round Mini Shoulder Bag',
       what: 'A small round shoulder bag from UNIQLO. My day bag.',
       why: 'Really handy when you don’t need a backpack. Almost every traveller has one!',
