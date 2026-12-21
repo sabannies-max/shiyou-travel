@@ -56,7 +56,7 @@ function renderTours() {
       heading = '<h3 class="tours__group-heading">' + tEsc(groupName) + '</h3>';
     }
     lastGroup = groupName;
-    return heading + '<article class="tour" data-region="' + t.region + '"' +
+    return heading + '<article class="tour" id="tour-' + tEsc(t.id) + '" data-region="' + t.region + '"' +
       (album ? ' data-album="' + album + '"' : '') + '>' +
       (t.check && tourLocal ? '<span class="tour__draft">' + draftLabel + '</span>' : '') +
       '<span class="card__country">' + tEsc(c.where) + '</span>' +
