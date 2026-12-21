@@ -143,7 +143,7 @@ const STAYS = [
     ja: {"note":""}
   },
   {
-    name: "Wanderlust Inn", "bookingUrl":"https://www.booking.com/hotel/tr/wanderlust-inn-cappadocia.html","bookingProvider":"Booking.com",
+    name: "Wanderlust Inn", "lat":38.6302355,"lon":34.8006091,"coordinateSource":"https://www.google.com/maps/place/Wanderlustinn/data=!4m2!3m1!1s0x152a6f0aeb9b1691:0x567afbffeb63117e", "bookingUrl":"https://www.booking.com/hotel/tr/wanderlust-inn-cappadocia.html","bookingProvider":"Booking.com",
     city: "Cappadocia (Uçhisar)",
     country: "Türkiye",
     url: "https://www.wanderlustinn.com/",
@@ -193,7 +193,7 @@ const STAYS = [
     en: { note: '' }, ja: { note: '' }
   },
   {
-    name: "Nomads Bangkok Khao San Road Hostel", "lat":13.759301184313276,"lon":100.49744440504234,"coordinateSource":"https://nomadsworld.com/thailand/nomads-hostel-bangkok/","coordinateAccuracy":"approximate: official map centre", "bookingUrl":"https://www.hostelworld.com/hostels/p/337829/nomads-bangkok-khao-san-road-hostel/","bookingProvider":"Hostelworld", city: "Bangkok", country: "Thailand",
+    name: "Nomads Bangkok Khao San Road Hostel", "lat":13.7594513,"lon":100.4976719,"coordinateSource":"https://www.google.com/maps/place/Nomads+Bangkok+Khao+San+Road+Hostel/data=!4m10!3m9!1s0x30e29965d07cb9cd:0xa0663f8faa4d71f4!5m2!4m1!1i2!8m2!3d13.7594513!4d100.4976719!16s%2Fg%2F11z0j8c_rn", "bookingUrl":"https://www.hostelworld.com/hostels/p/337829/nomads-bangkok-khao-san-road-hostel/","bookingProvider":"Hostelworld", city: "Bangkok", country: "Thailand",
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
     en: { note: '' }, ja: { note: '' }
   },
@@ -258,7 +258,7 @@ const STAYS = [
 
   /* Additional completed stays supplied by Shiyou; booking identifiers and dates omitted. */
   {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"White Penny Hostel", "lat":-8.681173,"lon":115.15342,"coordinateSource":"https://www.travelmyth.com/Seminyak/Hotels/White-Penny-Bali_tmid5848665", "bookingUrl":"https://www.hostelworld.com/hostels/p/317746/white-penny-hostel/","bookingProvider":"Hostelworld","city":"Bali","country":"Indonesia","kind":"hostel","stayed":true},
-  {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"Glow SaPa Hotel","city":"Sapa","country":"Vietnam","kind":"hotel","stayed":true,"trip":"tt-sa-pa-hotel-detail-130413469/glow-sapa-hotel/"},
+  {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"Glow SaPa Hotel","lat":22.3394158,"lon":103.843894,"coordinateSource":"https://www.google.com/maps/place/Glow+Sapa+Hotel/data=!4m2!3m1!1s0x36cd4125ba7a6e01:0xa04559dbb1a06fda","city":"Sapa","country":"Vietnam","kind":"hotel","stayed":true,"trip":"tt-sa-pa-hotel-detail-130413469/glow-sapa-hotel/"},
   {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"WOOD WOOD HOSTEL", "lat":17.966459,"lon":102.609492,"coordinateSource":"https://www.ehotelsreviews.com/wood-wood-hostel-14895300-en","city":"Vientiane","country":"Laos","kind":"hostel","stayed":true,"trip":"vientiane-hotel-detail-131740736/wood-wood-hostel/"},
   {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"J Place Hotel", "bookingUrl":"https://www.booking.com/hotel/th/j-place.en-gb.html","bookingProvider":"Booking.com", "lat":13.806285,"lon":100.581042,"coordinateSource":"https://www.ehotelsreviews.com/j-place-hotel-9788132-sv","city":"Bangkok","country":"Thailand","kind":"hotel","stayed":true},
   {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"Villa Saint Exupéry Beach Hostel", "bookingUrl":"https://www.hostelworld.com/hostels/p/43540/villa-saint-exupery-beach/","bookingProvider":"Hostelworld","lat":43.698868,"lon":7.2703129,"city":"Nice","country":"France","kind":"hostel","stayed":true},
