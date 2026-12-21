@@ -226,7 +226,7 @@ const STAYS = [
 
   /* ---- Operator-run stays, carried over from the tours page ------------ */
   {
-    trip: 'ha-giang-2-hotel-detail-5708346/bong-hostel-ha-giang-loop/',
+    trip: 'ha-giang-hotel-detail-5708346/bong-hostel-ha-giang-loop/',
     name: 'Bong Hostels & Tours', city: 'Ha Giang City', country: 'Vietnam',
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '',
     url: 'https://bongbackpackerhostel.com/',
@@ -257,7 +257,7 @@ const STAYS = [
 
   /* Additional completed stays supplied by Shiyou; booking identifiers and dates omitted. */
   {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"White Penny Hostel","city":"Bali","country":"Indonesia","kind":"hostel","stayed":true},
-  {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"Glow SaPa Hotel","city":"Sapa","country":"Vietnam","kind":"hotel","stayed":true,"trip":"sapa-hotel-detail-130413469/glow-sapa-hotel/"},
+  {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"Glow SaPa Hotel","city":"Sapa","country":"Vietnam","kind":"hotel","stayed":true,"trip":"tt-sa-pa-hotel-detail-130413469/glow-sapa-hotel/"},
   {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"WOOD WOOD HOSTEL","city":"Vientiane","country":"Laos","kind":"hostel","stayed":true,"trip":"vientiane-hotel-detail-131740736/wood-wood-hostel/"},
   {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"J Place Hotel","city":"Bangkok","country":"Thailand","kind":"hotel","stayed":true},
   {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"Villa Saint Exupéry Beach Hostel","lat":43.698868,"lon":7.2703129,"city":"Nice","country":"France","kind":"hostel","stayed":true},
