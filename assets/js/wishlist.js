@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if(!list){
     const bar=document.createElement('nav');
     bar.className='wish-row container';
-    bar.innerHTML='<a href="stays.html"><span class="en">Stays</span><span class="ja">泊まる</span></a><a href="tours.html"><span class="en">Activities</span><span class="ja">遊ぶ</span></a><a href="saved.html">♥ <span class="en">Saved</span><span class="ja">保存済み</span> <span data-total></span></a>';
+    bar.innerHTML='<a href="stays.html"><span class="en">Stays</span><span class="ja">泊まる</span></a><a href="tours.html"><span class="en">Activities</span><span class="ja">遊ぶ</span></a><button type="button" onclick="event.stopPropagation();location.assign(&quot;saved.html&quot;)">♥ <span class="en">Saved</span><span class="ja">保存済み</span> <span data-total></span></button>';
     notice.setAttribute('role','status');
     bar.append(notice);
     $('#main').prepend(bar);

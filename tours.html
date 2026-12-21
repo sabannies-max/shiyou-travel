@@ -1,17 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-lang="en">
 <head>
-<script>
-// Keep internal wishlist navigation in this tab when referral scripts handle clicks.
-window.addEventListener('click', function(event) {
-  if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  const link = event.target.closest?.('a[href="saved.html"]');
-  if (!link) return;
-  event.preventDefault();
-  event.stopImmediatePropagation();
-  location.assign('saved.html');
-}, true);
-</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-title-en="Tours I'd book — Shiyou" data-title-ja="おすすめのツアー — Shiyou">Tours I'd book — Shiyou</title>
@@ -102,7 +91,7 @@ html[data-lang="ja"] .social-card h3{font-family:"Zen Kaku Gothic New",sans-seri
 <!-- GROUP BAR — four paths, the same on every page; the row under it shows only the current path -->
 <nav class="inspire-bar" aria-label="Sections" data-aria-en="Sections" data-aria-ja="サイトメニュー">
   <ul class="inspire-bar__list">
-<li><a class="inspire-bar__btn" href="saved.html" style="background:#FFAFEB;color:#411a42">♥ <span class="en">Saved</span><span class="ja">保存済み</span><span data-total></span></a></li>
+<li><button class="inspire-bar__btn" type="button" onclick="event.stopPropagation();location.assign(&quot;saved.html&quot;)" style="background:#FFAFEB;color:#411a42;cursor:pointer;border:none">♥ <span class="en">Saved</span><span class="ja">保存済み</span><span data-total></span></button></li>
     <li><a class="inspire-bar__btn" href="index.html#finder"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg></span><span><span class="en">Find a place</span><span class="ja">行き先を決める</span></span></a></li>
     <li><a class="inspire-bar__btn" href="shop.html"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></svg></span><span><span class="en">Get ready</span><span class="ja">準備する</span></span></a></li>
     <li><a class="inspire-bar__btn" aria-current="page" href="stays.html"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19V6M3 15h18v4M21 15v-2.5a3 3 0 0 0-3-3h-7V15"/><circle cx="7" cy="11.5" r="1.7"/></svg></span><span><span class="en">Stay & do</span><span class="ja">泊まる・遊ぶ</span></span></a></li>
