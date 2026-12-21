@@ -34,7 +34,7 @@ const STAYS = [
     en: { note: '' }, ja: { note: '' }
   },
   {
-    savedId: 'stay-osaka-candeo-hotels-osaka', name: 'CANDEO HOTELS Osaka The Tower', city: 'Osaka', country: 'Japan',
+    savedId: 'stay-osaka-candeo-hotels-osaka', name: 'CANDEO HOTELS Osaka The Tower', "lat":34.695368,"lon":135.500674,"coordinateSource":"https://www.ehotelsreviews.com/candeo-hotels-osaka-the-tower-11250483-en", city: 'Osaka', country: 'Japan',
     kind: 'hotel', stayed: true, solo: null, rating: '', price: '', url: 'https://www.candeohotels.com/en/osaka-tower/',
     en: { note: '' }, ja: { note: '' }
   },
@@ -99,7 +99,7 @@ const STAYS = [
 
   /* ---- Confirmed by Shiyou's Hostelworld trip history screenshot -------- */
   {
-    name: "Ostello Bello Genova",
+    name: "Ostello Bello Genova", "lat":44.416316,"lon":8.923508,"coordinateSource":"https://www.ehotelsreviews.com/ostello-bello-genova-7403954-en",
     city: "Genoa",
     country: "Italy",
     url: "https://ostellobello.com/en/hostel/genoa/",
@@ -182,7 +182,7 @@ const STAYS = [
     en: { note: '' }, ja: { note: '' }
   },
   {
-    name: "Coco Khao Sok Hostel", city: "Khao Sok", country: "Thailand",
+    name: "Coco Khao Sok Hostel", "lat":8.90859,"lon":98.523207,"coordinateSource":"https://www.ehotelsreviews.com/coco-khao-sok-hostel-1938888-en", city: "Khao Sok", country: "Thailand",
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
     en: { note: '' }, ja: { note: '' }
   },
@@ -197,12 +197,12 @@ const STAYS = [
     en: { note: '' }, ja: { note: '' }
   },
   {
-    name: "Latroupe Jacobs Inn", city: "Dublin", country: "Ireland",
+    name: "Latroupe Jacobs Inn", "lat":53.350718,"lon":-6.251553,"coordinateSource":"https://www.ehotelsreviews.com/latroupe-jacobs-inn-40302-en", city: "Dublin", country: "Ireland",
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
     en: { note: '' }, ja: { note: '' }
   },
   {
-    name: "St Christopher's Paris - Canal", city: "Paris", country: "France",
+    name: "St Christopher's Paris - Canal", "lat":48.888606,"lon":2.379005,"coordinateSource":"https://www.ehotelsreviews.com/st-christopher-s-paris-494903-en", city: "Paris", country: "France",
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
     en: { note: '' }, ja: { note: '' }
   },
@@ -212,7 +212,7 @@ const STAYS = [
     en: { note: '' }, ja: { note: '' }
   },
   {
-    name: "Key Hostel Serdika", city: "Sofia", country: "Bulgaria",
+    name: "Key Hostel Serdika", "lat":42.69974,"lon":23.319617,"coordinateSource":"https://www.ehotelsreviews.com/key-hostel-serdika-13905389-en", city: "Sofia", country: "Bulgaria",
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
     en: { note: '' }, ja: { note: '' }
   },
@@ -258,8 +258,8 @@ const STAYS = [
   /* Additional completed stays supplied by Shiyou; booking identifiers and dates omitted. */
   {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"White Penny Hostel","city":"Bali","country":"Indonesia","kind":"hostel","stayed":true},
   {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"Glow SaPa Hotel","city":"Sapa","country":"Vietnam","kind":"hotel","stayed":true,"trip":"tt-sa-pa-hotel-detail-130413469/glow-sapa-hotel/"},
-  {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"WOOD WOOD HOSTEL","city":"Vientiane","country":"Laos","kind":"hostel","stayed":true,"trip":"vientiane-hotel-detail-131740736/wood-wood-hostel/"},
-  {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"J Place Hotel","city":"Bangkok","country":"Thailand","kind":"hotel","stayed":true},
+  {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"WOOD WOOD HOSTEL", "lat":17.966459,"lon":102.609492,"coordinateSource":"https://www.ehotelsreviews.com/wood-wood-hostel-14895300-en","city":"Vientiane","country":"Laos","kind":"hostel","stayed":true,"trip":"vientiane-hotel-detail-131740736/wood-wood-hostel/"},
+  {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"J Place Hotel", "lat":13.806285,"lon":100.581042,"coordinateSource":"https://www.ehotelsreviews.com/j-place-hotel-9788132-sv","city":"Bangkok","country":"Thailand","kind":"hotel","stayed":true},
   {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"Villa Saint Exupéry Beach Hostel","lat":43.698868,"lon":7.2703129,"city":"Nice","country":"France","kind":"hostel","stayed":true},
 
   {"name":"The Royal Park Hotel Maihama Resort Tokyo-Bay","lat":35.6267082,"lon":139.8969092,"city":"Maihama","country":"Japan","kind":"hotel","stayed":true,"solo":null,"rating":"","price":"","url":"https://www.royalparkhotels.co.jp/en/the/maihama/","en":{"note":""},"ja":{"note":""}},
