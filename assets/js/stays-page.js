@@ -228,6 +228,12 @@ function card(s) {
                          '" target="_blank" rel="sponsored noopener">' +
                          (L === 'ja' ? 'Trip.com で料金を見る' : 'Check prices on Trip.com') + '</a>');
 
+  if (!s.trip) {
+    const search = 'https://www.google.com/search?q=' + encodeURIComponent(s.name + ' ' + where + ' accommodation booking');
+    links.push('<a href="' + esc(search) + '" target="_blank" rel="noopener">' +
+      (L === 'ja' ? '予約先を探す' : 'Find booking options') + '</a>');
+  }
+
   return '<article class="stay-card' + (s.check ? ' stay-card--check' : '') +
          '" data-i="' + idx + '" style="--kind:' + colour + '">' +
     '<div class="stay-card__top">' +
