@@ -60,7 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
     "city": "Border region"
   }
 ];
-  const stayId=s=>'stay-'+(s.city+'-'+s.name).toLowerCase().replace(/[^a-z0-9]+/g,'-');
+  const stayId=s=>s.savedId||'stay-'+(s.city+'-'+s.name).toLowerCase().replace(/[^a-z0-9]+/g,'-');
   if(typeof STAYS!=='undefined') for(const s of STAYS){
     const id=stayId(s);
     items.set(id,{id,kind:'stay',en:s.name,ja:s.name,city:s.city,country:s.country});

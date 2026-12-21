@@ -37,9 +37,8 @@ const STAYS = [
     en: { note: '' }, ja: { note: '' }
   },
   {
-    /* From her TikTok (2025-12-14): near Umeda / Yodoyabashi, rooftop spa. Confirm which branch. */
-    name: 'Candeo Hotels Osaka', city: 'Osaka', country: 'Japan',
-    kind: 'hotel', stayed: true, solo: null, rating: '', price: '', url: '',
+    savedId: 'stay-osaka-candeo-hotels-osaka', name: 'CANDEO HOTELS Osaka The Tower', city: 'Osaka', country: 'Japan',
+    kind: 'hotel', stayed: true, solo: null, rating: '', price: '', url: 'https://www.candeohotels.com/en/osaka-tower/',
     en: { note: '' }, ja: { note: '' }
   },
   {
@@ -101,6 +100,133 @@ const STAYS = [
     en: { note: '' }, ja: { note: '' }
   },
 
+  /* ---- Confirmed by Shiyou's Hostelworld trip history screenshot -------- */
+  {
+    name: "Ostello Bello Genova",
+    city: "Genoa",
+    country: "Italy",
+    url: "https://ostellobello.com/en/hostel/genoa/",
+    kind: "hostel",
+    stayed: true,
+    solo: null,
+    rating: "",
+    price: "",
+    en: {"note":""},
+    ja: {"note":""}
+  },
+  {
+    name: "Anda Venice",
+    city: "Venice (Mestre)",
+    country: "Italy",
+    url: "https://www.andavenice.com/hostel-mestre-station/",
+    kind: "hostel",
+    lat: 45.48335,
+    lon: 12.23321,
+    stayed: true,
+    solo: null,
+    rating: "",
+    price: "",
+    en: {"note":""},
+    ja: {"note":""}
+  },
+  {
+    name: "Whole Wide World Hostel & Bar",
+    city: "Zagreb",
+    country: "Croatia",
+    url: "https://www-hostel.com/",
+    kind: "hostel",
+    lat: 45.81206,
+    lon: 15.96426,
+    stayed: true,
+    solo: null,
+    rating: "",
+    price: "",
+    en: {"note":""},
+    ja: {"note":""}
+  },
+  {
+    name: "Wanderlust Inn",
+    city: "Cappadocia (Uçhisar)",
+    country: "Türkiye",
+    url: "https://www.wanderlustinn.com/",
+    kind: "hostel",
+    stayed: true,
+    solo: null,
+    rating: "",
+    price: "",
+    en: {"note":""},
+    ja: {"note":""}
+  },
+
+  /* ---- Additional confirmed Hostelworld history ---------------------- */
+  {
+    name: "Get Hi Hostel Chiang Rai", city: "Chiang Rai", country: "Thailand",
+    kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
+    en: { note: '' }, ja: { note: '' }
+  },
+  {
+    name: "Rom Casa Hostel Da Nang", city: "Da Nang", country: "Vietnam",
+    kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
+    en: { note: '' }, ja: { note: '' }
+  },
+  {
+    name: "Fuse Old Town Hoi An", city: "Hoi An", country: "Vietnam",
+    kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
+    en: { note: '' }, ja: { note: '' }
+  },
+  {
+    name: "Onederz Siem Reap", city: "Siem Reap", country: "Cambodia",
+    kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
+    en: { note: '' }, ja: { note: '' }
+  },
+  {
+    name: "The Farm Hostel Nusa Penida", city: "Nusa Penida", country: "Indonesia",
+    kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
+    en: { note: '' }, ja: { note: '' }
+  },
+  {
+    name: "Coco Khao Sok Hostel", city: "Khao Sok", country: "Thailand",
+    kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
+    en: { note: '' }, ja: { note: '' }
+  },
+  {
+    name: "Where is hostel - Koh Tao", city: "Koh Tao", country: "Thailand",
+    kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
+    en: { note: '' }, ja: { note: '' }
+  },
+  {
+    name: "Nomads Bangkok Khao San Road Hostel", city: "Bangkok", country: "Thailand",
+    kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
+    en: { note: '' }, ja: { note: '' }
+  },
+  {
+    name: "Latroupe Jacobs Inn", city: "Dublin", country: "Ireland",
+    kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
+    en: { note: '' }, ja: { note: '' }
+  },
+  {
+    name: "St Christopher's Paris - Canal", city: "Paris", country: "France",
+    kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
+    en: { note: '' }, ja: { note: '' }
+  },
+  {
+    name: "Good People Design Hostel", city: "Belgrade", country: "Serbia",
+    kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
+    en: { note: '' }, ja: { note: '' }
+  },
+  {
+    name: "Key Hostel Serdika", city: "Sofia", country: "Bulgaria",
+    kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
+    en: { note: '' }, ja: { note: '' }
+  },
+
+  {
+    savedId: 'stay-bali-the-farm-hostel', name: 'The Farm Hostel', city: 'Canggu', country: 'Indonesia',
+    kind: 'hostel', stayed: true, solo: null, rating: '4.4', price: '', url: '',
+    lat: -8.646, lon: 115.138,
+    en: { note: '' }, ja: { note: '' }
+  },
+
   /* ---- Operator-run stays, carried over from the tours page ------------ */
   {
     trip: 'ha-giang-2-hotel-detail-5708346/bong-hostel-ha-giang-loop/',
@@ -132,6 +258,15 @@ const STAYS = [
     en: { note: '' }, ja: { note: '' }
   },
 
+  /* Additional completed stays supplied by Shiyou; booking identifiers and dates omitted. */
+  {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"White Penny Hostel","city":"Bali","country":"Indonesia","kind":"hostel","stayed":true},
+  {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"Glow SaPa Hotel","city":"Sapa","country":"Vietnam","kind":"hotel","stayed":true,"trip":"sapa-hotel-detail-130413469/glow-sapa-hotel/"},
+  {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"WOOD WOOD HOSTEL","city":"Vientiane","country":"Laos","kind":"hostel","stayed":true,"trip":"vientiane-hotel-detail-131740736/wood-wood-hostel/"},
+  {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"J Place Hotel","city":"Bangkok","country":"Thailand","kind":"hotel","stayed":true},
+  {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"Villa Saint Exupéry Beach Hostel","city":"Nice","country":"France","kind":"hostel","stayed":true},
+
+  {"name":"The Royal Park Hotel Maihama Resort Tokyo-Bay","city":"Maihama","country":"Japan","kind":"hotel","stayed":true,"solo":null,"rating":"","price":"","url":"https://www.royalparkhotels.co.jp/en/the/maihama/","en":{"note":""},"ja":{"note":""}},
+
   /* ---- On the list ----------------------------------------------------- */
   {
     name: 'Lay Day Uluwatu Surf & Party Hostel', city: 'Bali', country: 'Indonesia',
@@ -139,12 +274,7 @@ const STAYS = [
     lat: -8.815, lon: 115.112,
     en: { note: '' }, ja: { note: '' }
   },
-  {
-    name: 'The Farm Hostel', city: 'Bali', country: 'Indonesia',
-    kind: 'hostel', stayed: false, solo: null, rating: '4.4', price: '', url: '',
-    lat: -8.646, lon: 115.138,
-    en: { note: '' }, ja: { note: '' }
-  },
+
   {
     name: 'Atlas Gili Trawangan', city: 'Gili & Lombok', country: 'Indonesia',
     kind: 'hostel', stayed: false, solo: null, rating: '4.3', price: '', url: '',
@@ -178,7 +308,9 @@ const STAYS = [
     lat: 33.077, lon: 131.142,
     en: { note: '' }, ja: { note: '' }
   }
-
+,
+  /* Stay confirmed by Shiyou. */
+  {"solo":null,"rating":"","price":"","url":"https://www.discoveryprimea.com/","en":{"note":""},"ja":{"note":""},"name":"Discovery Primea","city":"Makati","country":"Philippines","kind":"hotel","stayed":true}
 ];
 
 /* Labels for each kind, in both languages. */

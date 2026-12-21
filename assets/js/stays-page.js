@@ -32,7 +32,7 @@ const REGIONS = [
   { key: 'jp',  en: 'Japan',          ja: '日本',       countries: ['Japan'] },
   { key: 'us',  en: 'USA',            ja: 'アメリカ',   countries: ['USA'] },
   { key: 'sea', en: 'Southeast Asia', ja: '東南アジア', countries: ['Vietnam', 'Thailand', 'Indonesia', 'Philippines', 'Cambodia', 'Laos', 'Malaysia', 'Singapore'] },
-  { key: 'eu',  en: 'Europe',         ja: 'ヨーロッパ', countries: ['Switzerland', 'Türkiye', 'France', 'Italy', 'Ireland', 'Germany', 'Spain', 'UK', 'Netherlands', 'Austria'] }
+  { key: 'eu',  en: 'Europe',         ja: 'ヨーロッパ', countries: ['Switzerland', 'Türkiye', 'France', 'Italy', 'Ireland', 'Germany', 'Spain', 'UK', 'Netherlands', 'Austria', 'Croatia', 'Serbia', 'Bulgaria'] }
 ];
 const regionOf = s => { const r = REGIONS.find(x => x.countries.indexOf(s.country) > -1); return r ? r.key : 'other'; };
 
