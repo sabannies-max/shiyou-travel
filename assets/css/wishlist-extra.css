@@ -1,0 +1,9 @@
+#main :is(.airline-card,.deal-card,#destination-grid article.card){position:relative;scroll-margin-top:160px}
+#main .wish-heart{position:absolute;top:8px;right:8px;z-index:5;background:#fff;color:#b62d79;font:30px/1 Arial,sans-serif;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #edd6e8;border-radius:50%;cursor:pointer}
+#main .wish-heart[aria-pressed=true]{background:#ffebfa}
+#main .wish-heart:focus-visible{outline:3px solid #7758a3}
+#main :is(.airline-card,.deal-card) h3 {padding-right:44px}
+#main .wish-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-block:20px}
+#main .wish-row :is(a,button){font:inherit;min-height:44px;padding:10px 15px;border:1px solid #d7cae5;border-radius:40px;background:#fff;color:#24172d;text-decoration:none}
+#main .wish-row p:empty{display:none}
+#main article:target{outline:2px solid #7758a3;outline-offset:-2px}
