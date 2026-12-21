@@ -63,7 +63,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const stayId=s=>s.savedId||'stay-'+(s.city+'-'+s.name).toLowerCase().replace(/[^a-z0-9]+/g,'-');
   if(typeof STAYS!=='undefined') for(const s of STAYS){
     const id=stayId(s);
-    items.set(id,{id,kind:'stay',en:s.name,ja:s.name,city:s.city,country:s.country});
+    const mapUrl=s.stayed ? null : 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([s.name,s.city,s.country].join(', '));
+    items.set(id,{id,mapUrl,kind:'stay',en:s.name,ja:s.name,city:s.city,country:s.country});
   }
   if(typeof TOURS!=='undefined') for(const t of TOURS){
     const id='tour-'+t.id;
@@ -137,8 +138,8 @@ document.addEventListener('DOMContentLoaded', () => {
       card.className='wish-card '+x.kind;
       const a=document.createElement('a'), tag=document.createElement('small'), place=document.createElement('p');
       tag.textContent=label(x.kind);
-      a.href=(x.kind==='stay'?'stays.html':'tours.html')+'#'+x.id;
-      a.textContent=tr(x.en,x.ja)+' ↗';
+      a.href=x.mapUrl || (x.kind==='stay'?'stays.html':'tours.html')+'#'+x.id;
+      a.textContent=tr(x.en,x.ja)+(x.mapUrl?tr(' · Google Maps',' · Google マップ'):'')+' ↗';
       place.textContent=x.city+' · '+x.country;
       card.append(tag,a,place);
       heart(card,x);
