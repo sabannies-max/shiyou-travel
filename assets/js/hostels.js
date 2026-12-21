@@ -30,7 +30,7 @@ const STAYS = [
   /* ---- Stayed ---------------------------------------------------------- */
   {
     trip: 'istanbul-hotel-detail-15930114/cheers-vintage-hostel/',
-    name: 'Cheers Vintage Hostel', city: 'Istanbul', country: 'Türkiye',
+    name: 'Cheers Vintage Hostel', "lat":41.005938,"lon":28.979865,"coordinateSource":"https://www.travelmyth.com/Istanbul/Hotels/Cheers-Vintage-Hostel_tmid3562993", city: 'Istanbul', country: 'Türkiye',
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
     en: { note: '' }, ja: { note: '' }
   },
@@ -163,22 +163,22 @@ const STAYS = [
     en: { note: '' }, ja: { note: '' }
   },
   {
-    name: "Rom Casa Hostel Da Nang", "bookingUrl":"https://www.hostelworld.com/hostels/p/341129/rom-casa-hostel/","bookingProvider":"Hostelworld", city: "Da Nang", country: "Vietnam",
+    name: "Rom Casa Hostel Da Nang", "lat":16.04844,"lon":108.2466,"coordinateSource":"https://findit.city/en/vietnam/da-nang/places/hotels/rom-casa-hostel-10747827206", "bookingUrl":"https://www.hostelworld.com/hostels/p/341129/rom-casa-hostel/","bookingProvider":"Hostelworld", city: "Da Nang", country: "Vietnam",
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
     en: { note: '' }, ja: { note: '' }
   },
   {
-    name: "Fuse Old Town Hoi An", "bookingUrl":"https://www.hostelworld.com/hostels/p/317286/fuse-old-town-hoi-an/","bookingProvider":"Hostelworld", city: "Hoi An", country: "Vietnam",
+    name: "Fuse Old Town Hoi An", "lat":15.881632,"lon":108.329106,"coordinateSource":"https://www.travelmyth.com/Hoi-An/Hotels/Fuse-Old-Town-Hoi-An_tmid6131229", "bookingUrl":"https://www.hostelworld.com/hostels/p/317286/fuse-old-town-hoi-an/","bookingProvider":"Hostelworld", city: "Hoi An", country: "Vietnam",
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
     en: { note: '' }, ja: { note: '' }
   },
   {
-    name: "Onederz Siem Reap", "bookingUrl":"https://www.hostelworld.com/hostels/p/102800/onederz-siem-reap/","bookingProvider":"Hostelworld", city: "Siem Reap", country: "Cambodia",
+    name: "Onederz Siem Reap", "lat":13.356189,"lon":103.852516,"coordinateSource":"https://zf.maps.me/maps/country-brhraajaannaackr-kmbujaa/city-krungsiemraap-257838557/", "bookingUrl":"https://www.hostelworld.com/hostels/p/102800/onederz-siem-reap/","bookingProvider":"Hostelworld", city: "Siem Reap", country: "Cambodia",
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
     en: { note: '' }, ja: { note: '' }
   },
   {
-    name: "The Farm Hostel Nusa Penida", "bookingUrl":"https://www.hostelworld.com/hostels/p/331175/the-farm-hostel-nusa-penida/","bookingProvider":"Hostelworld", city: "Nusa Penida", country: "Indonesia",
+    name: "The Farm Hostel Nusa Penida", "lat":-8.680426,"lon":115.535746,"coordinateSource":"https://www.travelmyth.fi/Nusa-Penida/Hotellit/The-Farm-Nusa-Party-Hostel_tmid10363582", "bookingUrl":"https://www.hostelworld.com/hostels/p/331175/the-farm-hostel-nusa-penida/","bookingProvider":"Hostelworld", city: "Nusa Penida", country: "Indonesia",
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
     en: { note: '' }, ja: { note: '' }
   },
@@ -188,12 +188,12 @@ const STAYS = [
     en: { note: '' }, ja: { note: '' }
   },
   {
-    name: "Where is hostel - Koh Tao", "bookingUrl":"https://www.hostelworld.com/hostels/p/334536/where-is-hostel-koh-tao/","bookingProvider":"Hostelworld", city: "Koh Tao", country: "Thailand",
+    name: "Where is hostel - Koh Tao", "lat":10.071,"lon":99.828,"coordinateSource":"https://kohtao-live.com/places/where-is-hostel-koh-tao/", "bookingUrl":"https://www.hostelworld.com/hostels/p/334536/where-is-hostel-koh-tao/","bookingProvider":"Hostelworld", city: "Koh Tao", country: "Thailand",
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
     en: { note: '' }, ja: { note: '' }
   },
   {
-    name: "Nomads Bangkok Khao San Road Hostel", "bookingUrl":"https://www.hostelworld.com/hostels/p/337829/nomads-bangkok-khao-san-road-hostel/","bookingProvider":"Hostelworld", city: "Bangkok", country: "Thailand",
+    name: "Nomads Bangkok Khao San Road Hostel", "lat":13.759301184313276,"lon":100.49744440504234,"coordinateSource":"https://nomadsworld.com/thailand/nomads-hostel-bangkok/","coordinateAccuracy":"approximate: official map centre", "bookingUrl":"https://www.hostelworld.com/hostels/p/337829/nomads-bangkok-khao-san-road-hostel/","bookingProvider":"Hostelworld", city: "Bangkok", country: "Thailand",
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
     en: { note: '' }, ja: { note: '' }
   },
@@ -208,7 +208,7 @@ const STAYS = [
     en: { note: '' }, ja: { note: '' }
   },
   {
-    name: "Good People Design Hostel", "bookingUrl":"https://www.hostelworld.com/hostels/p/296454/good-people-design-hostel/","bookingProvider":"Hostelworld", city: "Belgrade", country: "Serbia",
+    name: "Good People Design Hostel", "lat":44.823502,"lon":20.462769,"coordinateSource":"https://yandex.com/maps/10522/belgrade/house/ZkkYcgFiTkMOQFpufXRzcnljZg%3D%3D/", "bookingUrl":"https://www.hostelworld.com/hostels/p/296454/good-people-design-hostel/","bookingProvider":"Hostelworld", city: "Belgrade", country: "Serbia",
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
     en: { note: '' }, ja: { note: '' }
   },
@@ -257,7 +257,7 @@ const STAYS = [
   },
 
   /* Additional completed stays supplied by Shiyou; booking identifiers and dates omitted. */
-  {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"White Penny Hostel", "bookingUrl":"https://www.hostelworld.com/hostels/p/317746/white-penny-hostel/","bookingProvider":"Hostelworld","city":"Bali","country":"Indonesia","kind":"hostel","stayed":true},
+  {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"White Penny Hostel", "lat":-8.681173,"lon":115.15342,"coordinateSource":"https://www.travelmyth.com/Seminyak/Hotels/White-Penny-Bali_tmid5848665", "bookingUrl":"https://www.hostelworld.com/hostels/p/317746/white-penny-hostel/","bookingProvider":"Hostelworld","city":"Bali","country":"Indonesia","kind":"hostel","stayed":true},
   {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"Glow SaPa Hotel","city":"Sapa","country":"Vietnam","kind":"hotel","stayed":true,"trip":"tt-sa-pa-hotel-detail-130413469/glow-sapa-hotel/"},
   {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"WOOD WOOD HOSTEL", "lat":17.966459,"lon":102.609492,"coordinateSource":"https://www.ehotelsreviews.com/wood-wood-hostel-14895300-en","city":"Vientiane","country":"Laos","kind":"hostel","stayed":true,"trip":"vientiane-hotel-detail-131740736/wood-wood-hostel/"},
   {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"J Place Hotel", "bookingUrl":"https://www.booking.com/hotel/th/j-place.en-gb.html","bookingProvider":"Booking.com", "lat":13.806285,"lon":100.581042,"coordinateSource":"https://www.ehotelsreviews.com/j-place-hotel-9788132-sv","city":"Bangkok","country":"Thailand","kind":"hotel","stayed":true},
