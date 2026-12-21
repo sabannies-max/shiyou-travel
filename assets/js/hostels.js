@@ -260,12 +260,12 @@ const STAYS = [
   {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"Glow SaPa Hotel","city":"Sapa","country":"Vietnam","kind":"hotel","stayed":true,"trip":"sapa-hotel-detail-130413469/glow-sapa-hotel/"},
   {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"WOOD WOOD HOSTEL","city":"Vientiane","country":"Laos","kind":"hostel","stayed":true,"trip":"vientiane-hotel-detail-131740736/wood-wood-hostel/"},
   {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"J Place Hotel","city":"Bangkok","country":"Thailand","kind":"hotel","stayed":true},
-  {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"Villa Saint Exupéry Beach Hostel","city":"Nice","country":"France","kind":"hostel","stayed":true},
+  {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"Villa Saint Exupéry Beach Hostel","lat":43.698868,"lon":7.2703129,"city":"Nice","country":"France","kind":"hostel","stayed":true},
 
-  {"name":"The Royal Park Hotel Maihama Resort Tokyo-Bay","city":"Maihama","country":"Japan","kind":"hotel","stayed":true,"solo":null,"rating":"","price":"","url":"https://www.royalparkhotels.co.jp/en/the/maihama/","en":{"note":""},"ja":{"note":""}},
+  {"name":"The Royal Park Hotel Maihama Resort Tokyo-Bay","lat":35.6267082,"lon":139.8969092,"city":"Maihama","country":"Japan","kind":"hotel","stayed":true,"solo":null,"rating":"","price":"","url":"https://www.royalparkhotels.co.jp/en/the/maihama/","en":{"note":""},"ja":{"note":""}},
 
   /* Stay confirmed by Shiyou. */
-  {"solo":null,"rating":"","price":"","url":"https://www.discoveryprimea.com/","en":{"note":""},"ja":{"note":""},"name":"Discovery Primea","city":"Makati","country":"Philippines","kind":"hotel","stayed":true}
+  {"solo":null,"rating":"","price":"","url":"https://www.discoveryprimea.com/","en":{"note":""},"ja":{"note":""},"name":"Discovery Primea","lat":14.5537613,"lon":121.0269433,"city":"Makati","country":"Philippines","kind":"hotel","stayed":true}
 ];
 
 /* Labels for each kind, in both languages. */
