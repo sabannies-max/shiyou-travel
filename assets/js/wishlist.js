@@ -2,6 +2,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const key='shiyou-wishlist-v1', $=s=>document.querySelector(s);
   const tr=(en,ja)=>document.documentElement.dataset.lang==='ja'?ja:en;
   const list=$('#wish-list'), kind=$('#kind'), country=$('#country'), city=$('#city');
+  // Translate display labels without changing stored IDs or filter values.
+  const placeJa={"Bali":"バリ","Bangkok":"バンコク","Belgrade":"ベオグラード","Canggu":"チャングー","Cappadocia (Uçhisar)":"カッパドキア（ウチヒサル）","Chiang Rai":"チェンライ","Chicago":"シカゴ","Da Nang":"ダナン","Dublin":"ダブリン","Geneva":"ジュネーブ","Genoa":"ジェノヴァ","Ha Giang":"ハザン","Ha Giang City":"ハザン市","Hakuba":"白馬","Hoi An":"ホイアン","Istanbul":"イスタンブール","Khao Sok":"カオソック","Koh Tao":"タオ島","Kyoto":"京都","Maihama":"舞浜","Makati":"マカティ","Malang":"マラン","Nagano":"長野","Nice":"ニース","Nusa Penida":"ヌサペニダ島","Osaka":"大阪","Paris":"パリ","Sapa":"サパ","Shima":"志摩","Siem Reap":"シェムリアップ","Sofia":"ソフィア","Tokyo":"東京","Venice (Mestre)":"ヴェネツィア（メストレ）","Vientiane":"ビエンチャン","Zagreb":"ザグレブ","Bulgaria":"ブルガリア","Cambodia":"カンボジア","Croatia":"クロアチア","France":"フランス","Indonesia":"インドネシア","Ireland":"アイルランド","Italy":"イタリア","Japan":"日本","Laos":"ラオス","Philippines":"フィリピン","Serbia":"セルビア","Switzerland":"スイス","Thailand":"タイ","Türkiye":"トルコ","USA":"アメリカ","Vietnam":"ベトナム","Albisola":"アルビソーラ","Bangkok & Chiang Mai":"バンコク・チェンマイ","Border region":"国境地域","Cappadocia":"カッパドキア","East Java":"東ジャワ","Ha Giang Loop":"ハザンループ","Hai Van Pass":"ハイヴァン峠","Hanoi":"ハノイ","Koh Phangan":"パンガン島","Lombok":"ロンボク島","Luang Prabang":"ルアンパバーン","Siargao":"シアルガオ島","Strasbourg":"ストラスブール","Thakhek":"ターケーク","Vang Vieng":"バンビエン","Argentina":"アルゼンチン","Austria":"オーストリア","Brazil":"ブラジル","Chile":"チリ","China":"中国","Colombia":"コロンビア","Costa Rica":"コスタリカ","Europe":"ヨーロッパ","Greece":"ギリシャ","Laos / Vietnam":"ラオス・ベトナム","Mexico":"メキシコ","Panama":"パナマ","Peru":"ペルー","Portugal":"ポルトガル","Qatar":"カタール","Singapore":"シンガポール","Spain":"スペイン","UK":"イギリス","United States":"アメリカ","Vatican City":"バチカン市国","Worldwide":"世界各地","Huay Xai → Pakbeng → Luang Prabang":"フエサイ → パークベン → ルアンパバーン","Lombok & Flores":"ロンボク・フローレス"};
+  const placeLabel=v=>tr(v,placeJa[v]||v);
   const items=new Map(), extras=[
   {
     "id": "experience-full-moon-party",
@@ -136,9 +139,9 @@ document.addEventListener('DOMContentLoaded', () => {
     let rows=[...saved].reverse().map(id=>items.get(id)).filter(Boolean);
     options(kind,tr('All types','すべて'),['stay','play','destination','airline','discount'],label);
     if(kind.value)rows=rows.filter(x=>x.kind===kind.value);
-    options(country,tr('All countries','すべての国'),rows.map(x=>x.country));
+    options(country,tr('All countries','すべての国'),rows.map(x=>x.country).filter(Boolean),placeLabel);
     if(country.value)rows=rows.filter(x=>x.country===country.value);
-    options(city,tr('All cities & areas','すべての都市・地域'),rows.map(x=>x.city).filter(Boolean));
+    options(city,tr('All cities & areas','すべての都市・地域'),rows.map(x=>x.city).filter(Boolean),placeLabel);
     if(city.value)rows=rows.filter(x=>x.city===city.value);
     list.replaceChildren();
     notice.textContent=rows.length?'':saved.size?tr('No matches. Try all types.','該当なし。「すべて」を選んでください。'):tr('Tap ♡ to save stays, activities, destinations, airlines or discounts.','宿・体験・旅先・航空会社・割引の ♡ を押すと、ここに保存されます。');
@@ -150,7 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
       tag.textContent=label(x.kind);
       a.href=x.href||(x.kind==='stay'?'stays.html':'tours.html')+'#'+x.id;
       a.textContent=tr(x.en,x.ja)+' ↗';
-      place.textContent=[x.city,x.country].filter(Boolean).join(' · ');
+      place.textContent=[x.city,x.country].filter(Boolean).map(placeLabel).join(tr(' · ','・'));
       card.append(tag,a,place);
       heart(card,x);
       list.append(card);
