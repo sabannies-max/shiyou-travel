@@ -2,8 +2,7 @@
    first link, so the Destination Finder is one tap away from anywhere. */
 (function () {
   if (document.getElementById('qlinks')) return;
-  var home = /(^|\/)(index\.html)?$/.test(location.pathname);
-  var f = home ? '#finder' : 'index.html#finder';
+  var f = 'finder.html';
   var items = [
     [f, 'Find your destination', '行き先を診断する', true],
     ['recommend.html', 'My picks', '私のおすすめ'],

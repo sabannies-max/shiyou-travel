@@ -21,6 +21,7 @@
     refresh();
   }
   function init(){
+    document.querySelectorAll('a[href="index.html#finder"],a[href="/#finder"]').forEach(a=>a.href='finder.html');
     if(root.hasAttribute('data-lang-fallback')){
       let saved='en';try{saved=localStorage.getItem('shiyou-lang')||'en';}catch(e){}
       document.querySelectorAll('.lang__btn').forEach(btn=>btn.addEventListener('click',()=>setFallback(btn.dataset.lang)));

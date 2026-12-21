@@ -551,6 +551,7 @@ function initNav() {
 const quiz = { step: 0, answers: {}, finished: false, results: [] };
 
 const els = {};
+let advanceTimer;
 
 function initFinder() {
   els.progress = document.querySelector('.finder__bar span');
@@ -586,8 +587,9 @@ function initFinder() {
     });
     els.next.disabled = false;
     // Auto-advance after a beat so the selection is visible
-    window.setTimeout(function () {
-      if (quiz.answers[QUESTIONS[quiz.step].key] !== btn.dataset.value) return;
+    clearTimeout(advanceTimer);
+    advanceTimer = window.setTimeout(function () {
+      if (quiz.finished || quiz.answers[QUESTIONS[quiz.step].key] !== btn.dataset.value) return;
       if (quiz.step < QUESTIONS.length - 1) { quiz.step++; renderQuestion(); }
       else { finish(); }
     }, 340);
@@ -608,7 +610,10 @@ function initFinder() {
 }
 
 function renderQuestion() {
+  clearTimeout(advanceTimer);
   if (!els.question) return;
+  const moving = els.form.contains(document.activeElement);
+  if (moving) els.question.focus({preventScroll:true});
   const L = currentLang();
   const q = QUESTIONS[quiz.step];
   const copy = q[L];
@@ -616,7 +621,7 @@ function renderQuestion() {
   els.question.innerHTML =
     '<span class="label">' + (L === 'ja' ? '質問' : 'Question') + ' 0' + (quiz.step + 1) +
     ' / 0' + QUESTIONS.length + '</span>' +
-    '<h3 class="display display--m">' + copy.q + '</h3>' +
+    '<h2 class="display display--m">' + copy.q + '</h2>' +
     '<p class="lede" style="margin-top:.6rem">' + copy.hint + '</p>';
 
   els.options.innerHTML = q.options.map(function (o) {
@@ -628,10 +633,11 @@ function renderQuestion() {
            '</button>';
   }).join('');
 
-  const pct = (quiz.step / QUESTIONS.length) * 100;
+  const pct = ((quiz.step+1) / QUESTIONS.length) * 100;
   els.progress.style.width = pct + '%';
   els.count.textContent = (quiz.step + 1) + ' / ' + QUESTIONS.length;
 
+  if (moving && els.question.getBoundingClientRect().top < 95) document.querySelector('#finder').scrollIntoView({block:'start'});
   els.back.disabled = quiz.step === 0;
   els.next.disabled = !quiz.answers[q.key];
   els.next.querySelector('.en').textContent =
@@ -662,6 +668,8 @@ function score(dest) {
 }
 
 function finish() {
+  clearTimeout(advanceTimer);
+  if (quiz.finished) return;
   /* drafts (check: true) still have "[Add …]" placeholders — keep them out of results */
   quiz.results = DESTINATIONS
     .filter(function (d) { return !d.check; })
@@ -671,7 +679,8 @@ function finish() {
   if (window.umami) window.umami.track('finder-complete', { top: quiz.results[0] && quiz.results[0].d.id });
   els.form.style.display = 'none';
   showResult();
-  els.result.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  els.result.focus({preventScroll:true});
+  els.result.scrollIntoView({ block: 'start', behavior: 'smooth' });
 }
 
 /* Official safety sources, kept apart from Shiyou's personal notes (2026-11-01:
@@ -741,7 +750,7 @@ function showResult() {
         '</div>' +
         '<div class="result__ctas">' +
           (gTop ? '<a class="btn btn--primary" href="' + gTop + '" data-umami-event="guide-click" data-umami-event-id="' + GUIDE_FOR[top.id] + '" data-umami-event-from="finder-top">' + t.guide + '</a>' : '') +
-          '<a class="btn btn--ghost" href="#contact">' + t.cta + '</a>' +
+          '<a class="btn btn--ghost" href="index.html#contact">' + t.cta + '</a>' +
         '</div>' +
       '</div>' +
     '</div>' +
@@ -1035,5 +1044,6 @@ document.addEventListener('DOMContentLoaded', function () {
   initWorldMap();
   setLang(saved);
 
-  document.querySelector('#year').textContent = new Date().getFullYear();
+  const year = document.querySelector('#year');
+  if(year) year.textContent = new Date().getFullYear();
 });

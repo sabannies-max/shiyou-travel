@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en" data-lang="en">
 <head>
+<script>
+function openLegacyFinder(){if(location.hash==='#finder')location.replace('finder.html'+location.search)}
+openLegacyFinder();
+addEventListener('hashchange',openLegacyFinder);
+window.addEventListener('click',function(e){
+  if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!e.target.closest?.('a[href="finder.html"]'))return;
+  e.preventDefault();e.stopImmediatePropagation();location.assign('finder.html');
+},true);
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-title-en="Shiyou Travel — Travel with confidence. Discover more. Connect with others." data-title-ja="Shiyou Travel — 自分にぴったりの旅を見つけよう">Shiyou Travel — Travel with confidence. Discover more. Connect with others.</title>
@@ -81,7 +90,7 @@
   <ul class="inspire-bar__list">
 <li><button class="inspire-bar__btn" type="button" onclick="event.stopPropagation();location.assign(&quot;saved.html&quot;)" style="background:#FFAFEB;color:#411a42;cursor:pointer;border:none">♥ <span class="en">Saved</span><span class="ja">保存済み</span><span data-total></span></button></li>
     <li><a class="inspire-bar__btn" href="budget.html"><span class="en">Travel Budget</span></a><a class="inspire-bar__btn" href="budget-ja.html"><span class="ja">旅行予算</span></a></li>
-    <li><a class="inspire-bar__btn" href="index.html#finder"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg></span><span><span class="en">Find a place</span><span class="ja">行き先を決める</span></span></a></li>
+    <li><a class="inspire-bar__btn" href="finder.html"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg></span><span><span class="en">Find a place</span><span class="ja">行き先を決める</span></span></a></li>
     <li><a class="inspire-bar__btn" href="shop.html"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></svg></span><span><span class="en">Get ready</span><span class="ja">準備する</span></span></a></li>
     <li><a class="inspire-bar__btn" href="stays.html"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19V6M3 15h18v4M21 15v-2.5a3 3 0 0 0-3-3h-7V15"/><circle cx="7" cy="11.5" r="1.7"/></svg></span><span><span class="en">Stay & do</span><span class="ja">泊まる・遊ぶ</span></span></a></li>
     <li><a class="inspire-bar__btn" href="airlines.html"><span class="quick__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></svg></span><span><span class="en">Airlines</span><span class="ja">航空会社</span></span></a></li>
@@ -122,7 +131,7 @@
       </p>
 
       <div class="hero__actions">
-        <a class="btn btn--primary" href="#finder">
+        <a class="btn btn--primary" href="finder.html">
           <span class="en">Find your destination</span><span class="ja">行き先を診断する</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
@@ -193,7 +202,7 @@ document.querySelectorAll('.vfilm__play').forEach(function(b){b.addEventListener
   <div class="container band band--paths">
     <h2 class="band__title paths__title"><span class="en">What do you want to do?</span><span class="ja">いま、何をしたい？</span></h2>
     <ul class="paths" role="list">
-      <li><a class="path path--1" href="#finder"><span class="path__n">1</span><span class="path__t"><span class="en">Find a place</span><span class="ja">行き先を決める</span></span><span class="path__d"><span class="en">Quiz, favourite places, routes, map</span><span class="ja">診断・お気に入り・ルート・地図</span></span></a></li>
+      <li><a class="path path--1" href="finder.html"><span class="path__n">1</span><span class="path__t"><span class="en">Find a place</span><span class="ja">行き先を決める</span></span><span class="path__d"><span class="en">Quiz, favourite places, routes, map</span><span class="ja">診断・お気に入り・ルート・地図</span></span></a></li>
       <li><a class="path path--2" href="shop.html"><span class="path__n">2</span><span class="path__t"><span class="en">Get ready</span><span class="ja">準備する</span></span><span class="path__d"><span class="en">5 steps, checklist, shop</span><span class="ja">5ステップ・チェックリスト・ショップ</span></span></a></li>
       <li><a class="path path--3" href="stays.html"><span class="path__n">3</span><span class="path__t"><span class="en">Stay &amp; do</span><span class="ja">泊まる・遊ぶ</span></span><span class="path__d"><span class="en">Stays and tours</span><span class="ja">宿とツアー</span></span></a></li>
       <li><a class="path path--4" href="#safety"><span class="path__n">4</span><span class="path__t"><span class="en">Stay safe</span><span class="ja">安心して行く</span></span><span class="path__d"><span class="en">Safety guide and the notebook</span><span class="ja">安全情報とノート</span></span></a></li>
@@ -201,47 +210,7 @@ document.querySelectorAll('.vfilm__play').forEach(function(b){b.addEventListener
   </div>
 </section>
 
-<!-- ======================================================================
-     DESTINATION FINDER (quiz)
-     ====================================================================== -->
-<section class="section section--sand" id="finder">
-  <div class="container">
-    <div class="sec-head reveal">
-      <span class="sec-head__num">02</span>
-      <h2 class="display display--l">
-        <span class="en">Find my<br><em>destination</em></span>
-        <span class="ja">行き先<em>診断</em></span>
-      </h2>
-      <p class="sec-head__aside lede">
-        <span class="en">Matched against places I have actually travelled solo.</span>
-        <span class="ja">実際に私が一人で旅した場所のみでの診断です。</span>
-      </p>
-    </div>
 
-    <div class="finder reveal">
-      <div class="finder__progress">
-        <div class="finder__bar"><span></span></div>
-        <span class="finder__count">1 / 5</span>
-      </div>
-
-      <div id="finder-form">
-        <div class="finder__q" id="finder-question"></div>
-        <div class="options" id="finder-options"></div>
-
-        <div class="finder__nav">
-          <button type="button" class="btn btn--ghost btn--sm" id="finder-back" disabled>
-            <span class="en">Back</span><span class="ja">戻る</span>
-          </button>
-          <button type="button" class="btn btn--primary btn--sm" id="finder-next" disabled>
-            <span class="en">Next</span><span class="ja">次へ</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="result" id="finder-result" aria-live="polite"></div>
-    </div>
-  </div>
-</section>
 
 <!-- ======================================================================
      DESTINATION GUIDES
@@ -465,7 +434,7 @@ document.querySelectorAll('.vfilm__play').forEach(function(b){b.addEventListener
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span class="en">Safety &amp; emergency guides</span><span class="ja">安全・緊急ガイド</span></li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span class="en">Scam database</span><span class="ja">詐欺データベース</span></li>
         </ul>
-        <a class="btn btn--ghost" href="#finder"><span class="en">Start the quiz</span><span class="ja">診断をはじめる</span></a>
+        <a class="btn btn--ghost" href="finder.html"><span class="en">Start the quiz</span><span class="ja">診断をはじめる</span></a>
       </div>
 
       <!-- Membership -->
@@ -578,7 +547,7 @@ document.querySelectorAll('.vfilm__play').forEach(function(b){b.addEventListener
       <span class="ja">診断を受けてもいいし、ずっと抱えている疑問をそのままDMに送ってくれても大丈夫です！</span>
     </p>
     <div class="cta__actions">
-      <a class="btn btn--light" href="#finder">
+      <a class="btn btn--light" href="finder.html">
         <span class="en">Find your destination</span><span class="ja">行き先を診断する</span>
       </a>
       <a class="btn btn--ghost" href="mailto:sabannies@gmail.com">
@@ -635,7 +604,7 @@ if(r&&d&&r.parentElement)r.parentElement.addEventListener('scroll',function(){va
       <div>
         <h3 class="footer__h"><span class="en">Plan</span><span class="ja">計画する</span></h3>
         <ul>
-          <li><a href="#finder"><span class="en">Destination Finder</span><span class="ja">行き先診断</span></a></li>
+          <li><a href="finder.html"><span class="en">Destination Finder</span><span class="ja">行き先診断</span></a></li>
           <li><a href="#destinations"><span class="en">Destination guides</span><span class="ja">行き先ガイド</span></a></li>
           <li><a href="budget.html"><span class="en">Budget calculators</span></a><a href="budget-ja.html"><span class="ja">予算計算</span></a></li>
           <li><a href="#pricing"><span class="en">Accommodation picks</span><span class="ja">宿の推薦</span></a></li>
@@ -681,10 +650,10 @@ if(r&&d&&r.parentElement)r.parentElement.addEventListener('scroll',function(){va
 <script src="assets/js/photos.js?v=20260914e"></script>
 <script src="assets/js/gallery.js?v=20260914e"></script>
 <script src="assets/js/passport.js?v=20261101a"></script>
-<script src="assets/js/main.js?v=20261101b"></script>
+<script src="assets/js/main.js?v=quiz1"></script>
 
-<script src="assets/js/search.js?v=20261219" defer></script>
-<script defer src="assets/js/qlinks.js?v=20261104a"></script>
+<script src="assets/js/search.js?v=quiz1" defer></script>
+<script defer src="assets/js/qlinks.js?v=quiz1"></script>
 <script defer src="assets/js/site-language.js?v=20261219"></script>
 <script>addEventListener('pageshow',()=>{const retiredStayIds = new Set([
   "stay-bali-lay-day-uluwatu-surf-party-hostel",

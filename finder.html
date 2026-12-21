@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-title-ja="行き先診断 | Shiyou Travel" data-title-en="Destination Finder | Shiyou Travel">Destination Finder | Shiyou Travel</title>
+<meta name="description" content="Answer five questions to find your next solo trip. 5つの質問で、あなたにぴったりの旅先を診断。">
+<link rel="canonical" href="https://shiyou-travel.pages.dev/finder">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Fraunces carries the SOFT + WONK axes that give the retro swash feel -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Shippori+Mincho+B1:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/css/style.css?v=20261104c">
+
+<style>
+body.page-finder{background:#fffaf5;color:#30233e;--poppy:#7758A3;--paper-3:#ffafeb}
+.page-finder .header{background:#fff}
+#finder{scroll-margin-top:90px;padding-bottom:44px}
+#finder:before{content:"";display:block;height:15px;background:radial-gradient(circle,#201922 2px,transparent 2.4px) center/16px 16px white}
+#finder .container{max-width:950px}
+.quiz-intro{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:clamp(20px,4vw,42px) auto 24px;max-width:900px}
+.quiz-intro h1{color:#684899;font:700 clamp(1.85rem,4.5vw,3.6rem)/1.16 Fraunces,serif;letter-spacing:-.035em;margin:10px 0;text-wrap:balance}
+.quiz-intro p{line-height:1.6;font-size:.98rem}
+.quiz-intro small{font:600 .76rem/1.4 monospace;letter-spacing:.11em;color:#513072;background:#F6C45C;padding:5px 10px;border-radius:20px}
+.quiz-photos{display:flex;padding:8px 12px 8px 0}
+.quiz-photos img{width:clamp(88px,10vw,127px);aspect-ratio:4/5;object-fit:cover;border:5px solid white;box-shadow:0 3px 13px #36205026;transform:rotate(-7deg)}
+.quiz-photos img+img{transform:rotate(7deg);margin-left:-24px}
+#finder .finder{background:white;border:1.5px solid #533570;padding:clamp(17px,3.2vw,32px);box-shadow:6px 6px #ffafeb}
+#finder .finder__bar{background:#eee7fa;height:8px}
+#finder .finder__bar span{background:#7758A3}
+#finder .finder__q .label{display:none}
+#finder .finder__q h2{font-size:clamp(1.3rem,3vw,2rem);line-height:1.4}
+#finder .finder__q p:empty{display:none}
+#finder .options{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#finder .option{background:#fcfaff;border:1px solid #d4c6e9;color:#30233e;min-height:72px;border-radius:16px}
+#finder .option:hover,#finder .option[aria-pressed=true]{background:#ede4ff;border-color:#7758a3;box-shadow:inset 4px 0 #7758a3}
+#finder .option__sub{color:#534766}
+#finder :focus-visible{outline:3px solid #3874b8;outline-offset:3px}
+#finder .finder__q:focus,#finder-result:focus{outline:none}
+#finder .finder__nav{margin-top:20px}
+#finder .btn--primary{background:#7758a3;color:white}
+#finder-result{scroll-margin-top:115px;overflow-wrap:anywhere}
+.quiz-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:32px 0;color:#604485;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:680px){.quiz-photos{display:none}#finder .options{grid-template-columns:1fr;gap:9px}#finder .option{padding:12px;min-height:56px}#finder .finder__progress,#finder .finder__q{margin-bottom:15px}.quiz-intro h1{font-size:1.8rem}.quiz-intro{margin:20px 0}.quiz-links{font-size:.88rem}}
+</style>
+</head><body class="page-finder">
+<header class="header">
+  <div class="container header__inner">
+
+    <a class="logo" href="index.html">
+      <svg class="logo__mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2c1.6 4 3.4 6 7 7-3.6 1-5.4 3-7 7-1.6-4-3.4-6-7-7 3.6-1 5.4-3 7-7Z" fill="currentColor"/>
+        <circle cx="19.5" cy="18.5" r="2" fill="currentColor" opacity=".55"/>
+      </svg>
+      Shiyou
+      <span class="logo__tag">
+        <span class="en">Solo travel to know the world</span><span class="ja">世界を知るための一人旅</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Main" data-aria-en="Main" data-aria-ja="メインナビゲーション">
+      <ul class="nav__list" id="nav-list">
+<li><a class="nav__link" href="budget.html"><span class="en">Travel Budget</span></a><a class="nav__link" href="budget-ja.html"><span class="ja">旅行予算</span></a></li>
+        <li><a class="nav__link" href="about.html"><span class="en">About me</span><span class="ja">私について</span></a></li>
+      </ul>
+
+      <div class="lang" role="group" aria-label="Language" data-aria-en="Language" data-aria-ja="言語選択">
+        <button class="lang__btn" data-lang="en" aria-pressed="true">EN</button>
+        <button class="lang__btn" data-lang="ja" aria-pressed="false">日本語</button>
+      </div>
+
+      <a class="btn btn--primary btn--sm" href="index.html#contact">
+        <span class="en">Ask Shiyou</span><span class="ja">相談する</span>
+      </a>
+    </nav>
+
+  </div>
+</header>
+
+<main id="main"><section id="finder"><div class="container">
+<div class="quiz-intro"><div>
+<small>SHIYOU TRAVEL · <span class="ja">全5問</span><span class="en">5 QUESTIONS</span></small>
+<h1><span class="ja">あなたにぴったりの旅先は？</span><span class="en">Where should you go next?</span></h1>
+<p><span class="ja">旅の好みや予算から、私が一人で旅した場所の中でぴったりの行き先を見つけよう。</span><span class="en">Find a match for your travel style and budget from places I’ve explored solo.</span></p>
+</div><div class="quiz-photos" aria-hidden="true"><img src="assets/img/hoi-an.jpg" alt=""><img src="assets/img/cappadocia.jpg" alt=""></div></div>
+<noscript><span class="ja">診断にはJavaScriptを有効にしてください。</span><span class="en">Enable JavaScript to take the quiz.</span></noscript>
+<div class="finder">
+      <div class="finder__progress">
+        <div class="finder__bar"><span></span></div>
+        <span class="finder__count">1 / 5</span>
+      </div>
+
+      <div id="finder-form">
+        <div class="finder__q" id="finder-question" aria-live="polite" tabindex="-1"></div>
+        <div class="options" id="finder-options"></div>
+
+        <div class="finder__nav">
+          <button type="button" class="btn btn--ghost btn--sm" id="finder-back" disabled>
+            <span class="en">Back</span><span class="ja">戻る</span>
+          </button>
+          <button type="button" class="btn btn--primary btn--sm" id="finder-next" disabled>
+            <span class="en">Next</span><span class="ja">次へ</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="result" id="finder-result" tabindex="-1" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+<nav class="quiz-links"><a href="index.html">← <span class="ja">ホーム</span><span class="en">Home</span></a><a href="index.html#destinations"><span class="ja">旅先ガイド</span><span class="en">Destination guides</span></a><a class="ja" href="budget-ja.html">旅行予算</a><a class="en" href="budget.html">Travel budget</a></nav>
+</main>
+<script src="assets/js/main.js?v=quiz1"></script>
+<script defer src="assets/js/site-language.js?v=quiz1"></script></body></html>
