@@ -168,12 +168,12 @@ const STAYS = [
     en: { note: '' }, ja: { note: '' }
   },
   {
-    name: "Fuse Old Town Hoi An", "lat":15.881632,"lon":108.329106,"coordinateSource":"https://www.travelmyth.com/Hoi-An/Hotels/Fuse-Old-Town-Hoi-An_tmid6131229", "bookingUrl":"https://www.hostelworld.com/hostels/p/317286/fuse-old-town-hoi-an/","bookingProvider":"Hostelworld", city: "Hoi An", country: "Vietnam",
+    name: "Fuse Old Town Hoi An", "hostelworldAffiliate":"https://hostelworld.prf.hn/click/camref:1011l5R6LD/destination:https%3A%2F%2Fwww.hostelworld.com%2Fhostels%2Fp%2F317286%2Ffuse-old-town-hoi-an%2F", "lat":15.881632,"lon":108.329106,"coordinateSource":"https://www.travelmyth.com/Hoi-An/Hotels/Fuse-Old-Town-Hoi-An_tmid6131229", "bookingUrl":"https://www.hostelworld.com/hostels/p/317286/fuse-old-town-hoi-an/","bookingProvider":"Hostelworld", city: "Hoi An", country: "Vietnam",
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
     en: { note: '' }, ja: { note: '' }
   },
   {
-    name: "Onederz Siem Reap", "lat":13.356189,"lon":103.852516,"coordinateSource":"https://zf.maps.me/maps/country-brhraajaannaackr-kmbujaa/city-krungsiemraap-257838557/", "bookingUrl":"https://www.hostelworld.com/hostels/p/102800/onederz-siem-reap/","bookingProvider":"Hostelworld", city: "Siem Reap", country: "Cambodia",
+    name: "Onederz Siem Reap", "hostelworldAffiliate":"https://hostelworld.prf.hn/click/camref:1011l5R6LD/destination:https%3A%2F%2Fwww.hostelworld.com%2Fhostels%2Fp%2F102800%2Fonederz-hostel-siem-reap%2F", "lat":13.356189,"lon":103.852516,"coordinateSource":"https://zf.maps.me/maps/country-brhraajaannaackr-kmbujaa/city-krungsiemraap-257838557/", "bookingUrl":"https://www.hostelworld.com/hostels/p/102800/onederz-siem-reap/","bookingProvider":"Hostelworld", city: "Siem Reap", country: "Cambodia",
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
     en: { note: '' }, ja: { note: '' }
   },
@@ -198,7 +198,7 @@ const STAYS = [
     en: { note: '' }, ja: { note: '' }
   },
   {
-    name: "Latroupe Jacobs Inn", "bookingUrl":"https://www.hostelworld.com/hostels/p/110/latroupe-jacobs-inn/","bookingProvider":"Hostelworld", "lat":53.350718,"lon":-6.251553,"coordinateSource":"https://www.ehotelsreviews.com/latroupe-jacobs-inn-40302-en", city: "Dublin", country: "Ireland",
+    name: "Latroupe Jacobs Inn", "hostelworldAffiliate":"https://hostelworld.prf.hn/click/camref:1011l5R6LD/destination:https%3A%2F%2Fwww.hostelworld.com%2Fhostels%2Fp%2F110%2Flatroupe-jacobs-inn%2F", "bookingUrl":"https://www.hostelworld.com/hostels/p/110/latroupe-jacobs-inn/","bookingProvider":"Hostelworld", "lat":53.350718,"lon":-6.251553,"coordinateSource":"https://www.ehotelsreviews.com/latroupe-jacobs-inn-40302-en", city: "Dublin", country: "Ireland",
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
     en: { note: '' }, ja: { note: '' }
   },
@@ -219,7 +219,7 @@ const STAYS = [
   },
 
   {
-    savedId: 'stay-bali-the-farm-hostel', name: 'The Farm Hostel', "bookingUrl":"https://www.hostelworld.com/hostels/p/101104/the-farm-hostel/","bookingProvider":"Hostelworld", city: 'Canggu', country: 'Indonesia',
+    savedId: 'stay-bali-the-farm-hostel', name: 'The Farm Hostel', "hostelworldAffiliate":"https://hostelworld.prf.hn/click/camref:1011l5R6LD/destination:https%3A%2F%2Fwww.hostelworld.com%2Fhostels%2Fp%2F101104%2Fthe-farm-hostel%2F", "bookingUrl":"https://www.hostelworld.com/hostels/p/101104/the-farm-hostel/","bookingProvider":"Hostelworld", city: 'Canggu', country: 'Indonesia',
     kind: 'hostel', stayed: true, solo: null, rating: '4.4', price: '', url: '',
     lat: -8.646, lon: 115.138,
     en: { note: '' }, ja: { note: '' }
@@ -235,7 +235,7 @@ const STAYS = [
     en: { note: '' }, ja: { note: '' }
   },
   {
-    name: 'Mador Hostel', "bookingUrl":"https://www.hostelworld.com/hostels/p/275227/mador-malang-dorm-hostel/","bookingProvider":"Hostelworld", city: 'Malang', country: 'Indonesia',
+    name: 'Mador Hostel', "hostelworldAffiliate":"https://hostelworld.prf.hn/click/camref:1011l5R6LD/destination:https%3A%2F%2Fwww.hostelworld.com%2Fhostels%2Fp%2F275227%2Fmador-malang-dorm-hostel%2F", "bookingUrl":"https://www.hostelworld.com/hostels/p/275227/mador-malang-dorm-hostel/","bookingProvider":"Hostelworld", city: 'Malang', country: 'Indonesia',
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '',
     url: 'https://www.madorhostel.com/',
     lat: -7.966, lon: 112.632,
@@ -257,7 +257,7 @@ const STAYS = [
   },
 
   /* Additional completed stays supplied by Shiyou; booking identifiers and dates omitted. */
-  {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"White Penny Hostel", "lat":-8.681173,"lon":115.15342,"coordinateSource":"https://www.travelmyth.com/Seminyak/Hotels/White-Penny-Bali_tmid5848665", "bookingUrl":"https://www.hostelworld.com/hostels/p/317746/white-penny-hostel/","bookingProvider":"Hostelworld","city":"Bali","country":"Indonesia","kind":"hostel","stayed":true},
+  {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"White Penny Hostel", "hostelworldAffiliate":"https://hostelworld.prf.hn/click/camref:1011l5R6LD/destination:https%3A%2F%2Fwww.hostelworld.com%2Fhostels%2Fp%2F317746%2Fwhite-penny-hostel%2F", "lat":-8.681173,"lon":115.15342,"coordinateSource":"https://www.travelmyth.com/Seminyak/Hotels/White-Penny-Bali_tmid5848665", "bookingUrl":"https://www.hostelworld.com/hostels/p/317746/white-penny-hostel/","bookingProvider":"Hostelworld","city":"Bali","country":"Indonesia","kind":"hostel","stayed":true},
   {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"Glow SaPa Hotel","lat":22.3394158,"lon":103.843894,"coordinateSource":"https://www.google.com/maps/place/Glow+Sapa+Hotel/data=!4m2!3m1!1s0x36cd4125ba7a6e01:0xa04559dbb1a06fda","city":"Sapa","country":"Vietnam","kind":"hotel","stayed":true,"trip":"tt-sa-pa-hotel-detail-130413469/glow-sapa-hotel/"},
   {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"WOOD WOOD HOSTEL", "lat":17.966459,"lon":102.609492,"coordinateSource":"https://www.ehotelsreviews.com/wood-wood-hostel-14895300-en","city":"Vientiane","country":"Laos","kind":"hostel","stayed":true,"trip":"vientiane-hotel-detail-131740736/wood-wood-hostel/"},
   {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"J Place Hotel", "bookingUrl":"https://www.booking.com/hotel/th/j-place.en-gb.html","bookingProvider":"Booking.com", "lat":13.806285,"lon":100.581042,"coordinateSource":"https://www.ehotelsreviews.com/j-place-hotel-9788132-sv","city":"Bangkok","country":"Thailand","kind":"hotel","stayed":true},
