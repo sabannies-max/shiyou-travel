@@ -35,7 +35,7 @@ const STAYS = [
     en: { note: '' }, ja: { note: '' }
   },
   {
-    savedId: 'stay-osaka-candeo-hotels-osaka', name: 'CANDEO HOTELS Osaka The Tower', "photo":{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/%E3%82%AB%E3%83%B3%E3%83%87%E3%82%AA%E3%83%9B%E3%83%86%E3%83%AB%E3%82%BA%E5%A4%A7%E9%98%AA%E3%82%B6%E3%83%BB%E3%82%BF%E3%83%AF%E3%83%BC_2025.jpg/960px-%E3%82%AB%E3%83%B3%E3%83%87%E3%82%AA%E3%83%9B%E3%83%86%E3%83%AB%E3%82%BA%E5%A4%A7%E9%98%AA%E3%82%B6%E3%83%BB%E3%82%BF%E3%83%AF%E3%83%BC_2025.jpg","source":"https://commons.wikimedia.org/wiki/File:%E3%82%AB%E3%83%B3%E3%83%87%E3%82%AA%E3%83%9B%E3%83%86%E3%83%AB%E3%82%BA%E5%A4%A7%E9%98%AA%E3%82%B6%E3%83%BB%E3%82%BF%E3%83%AF%E3%83%BC_2025.jpg","author":"Fotoinjp","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","width":960,"height":720,"altEn":"Hotel exterior","altJa":"ホテルの外観"}, "bookingUrl":"https://www.booking.com/hotel/jp/candeo-hotels-osaka-the-tower.html","bookingProvider":"Booking.com", "lat":34.695368,"lon":135.500674,"coordinateSource":"https://www.ehotelsreviews.com/candeo-hotels-osaka-the-tower-11250483-en", city: 'Osaka', country: 'Japan',
+    savedId: 'stay-osaka-candeo-hotels-osaka', name: 'CANDEO HOTELS Osaka The Tower', "tripAffiliate":"https://www.trip.com/hotels/osaka-hotel-detail-117477710/candeo-hotels-osaka-the-tower/?Allianceid=10931222&SID=332915878&trip_sub1=&trip_sub3=D22501040", "photo":{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/%E3%82%AB%E3%83%B3%E3%83%87%E3%82%AA%E3%83%9B%E3%83%86%E3%83%AB%E3%82%BA%E5%A4%A7%E9%98%AA%E3%82%B6%E3%83%BB%E3%82%BF%E3%83%AF%E3%83%BC_2025.jpg/960px-%E3%82%AB%E3%83%B3%E3%83%87%E3%82%AA%E3%83%9B%E3%83%86%E3%83%AB%E3%82%BA%E5%A4%A7%E9%98%AA%E3%82%B6%E3%83%BB%E3%82%BF%E3%83%AF%E3%83%BC_2025.jpg","source":"https://commons.wikimedia.org/wiki/File:%E3%82%AB%E3%83%B3%E3%83%87%E3%82%AA%E3%83%9B%E3%83%86%E3%83%AB%E3%82%BA%E5%A4%A7%E9%98%AA%E3%82%B6%E3%83%BB%E3%82%BF%E3%83%AF%E3%83%BC_2025.jpg","author":"Fotoinjp","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","width":960,"height":720,"altEn":"Hotel exterior","altJa":"ホテルの外観"}, "bookingUrl":"https://www.booking.com/hotel/jp/candeo-hotels-osaka-the-tower.html","bookingProvider":"Booking.com", "lat":34.695368,"lon":135.500674,"coordinateSource":"https://www.ehotelsreviews.com/candeo-hotels-osaka-the-tower-11250483-en", city: 'Osaka', country: 'Japan',
     kind: 'hotel', stayed: true, solo: null, rating: '', price: '', url: 'https://www.candeohotels.com/en/osaka-tower/',
     en: { note: '' }, ja: { note: '' }
   },
@@ -78,7 +78,7 @@ const STAYS = [
     ja: { note: '朝食がおいしくて、島にあるホテルです。プールは無料で使えます。' }
   },
   {
-    name: 'Sakaeya Ryokan', "bookingUrl":"https://www.booking.com/hotel/jp/sakaeya.html","bookingProvider":"Booking.com", city: 'Nagano', country: 'Japan',
+    name: 'Sakaeya Ryokan', "tripAffiliate":"https://www.trip.com/hotels/shiga-kogen-hotel-detail-705616/sakaeya/?Allianceid=10931222&SID=332915878&trip_sub1=&trip_sub3=D22501040", "bookingUrl":"https://www.booking.com/hotel/jp/sakaeya.html","bookingProvider":"Booking.com", city: 'Nagano', country: 'Japan',
     kind: 'ryokan', stayed: true, solo: null, rating: '4.7', price: '', url: '',
     lat: 36.735, lon: 138.432,
     en: { note: '' }, ja: { note: '' }
@@ -143,7 +143,7 @@ const STAYS = [
     ja: {"note":""}
   },
   {
-    name: "Wanderlust Inn", "lat":38.6302355,"lon":34.8006091,"coordinateSource":"https://www.google.com/maps/place/Wanderlustinn/data=!4m2!3m1!1s0x152a6f0aeb9b1691:0x567afbffeb63117e", "bookingUrl":"https://www.booking.com/hotel/tr/wanderlust-inn-cappadocia.html","bookingProvider":"Booking.com",
+    name: "Wanderlust Inn", "tripAffiliate":"https://www.trip.com/hotels/uchisar-hotel-detail-129929207/wanderlust-inn-cappadocia/?Allianceid=10931222&SID=332915878&trip_sub1=&trip_sub3=D22501040", "lat":38.6302355,"lon":34.8006091,"coordinateSource":"https://www.google.com/maps/place/Wanderlustinn/data=!4m2!3m1!1s0x152a6f0aeb9b1691:0x567afbffeb63117e", "bookingUrl":"https://www.booking.com/hotel/tr/wanderlust-inn-cappadocia.html","bookingProvider":"Booking.com",
     city: "Cappadocia (Uçhisar)",
     country: "Türkiye",
     url: "https://www.wanderlustinn.com/",
@@ -249,7 +249,7 @@ const STAYS = [
     en: { note: '' }, ja: { note: '' }
   },
   {
-    name: 'Khao Sok Smiley Lakehouse', "bookingUrl":"https://khaosok-smiley.com/bookings/","bookingProvider":"Official", city: 'Khao Sok', country: 'Thailand',
+    name: 'Khao Sok Smiley Lakehouse', "tripAffiliate":"https://www.trip.com/hotels/ban-tha-khun-hotel-detail-21851513/smiley-lakehouse/?Allianceid=10931222&SID=332915878&trip_sub1=&trip_sub3=D22501040", "bookingUrl":"https://khaosok-smiley.com/bookings/","bookingProvider":"Official", city: 'Khao Sok', country: 'Thailand',
     kind: 'other', stayed: true, solo: null, rating: '', price: '',
     url: 'https://khaosok-smiley.com/', check: true,
     lat: 8.913, lon: 98.527,
@@ -260,13 +260,13 @@ const STAYS = [
   {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"White Penny Hostel", "hostelworldAffiliate":"https://hostelworld.prf.hn/click/camref:1011l5R6LD/destination:https%3A%2F%2Fwww.hostelworld.com%2Fhostels%2Fp%2F317746%2Fwhite-penny-hostel%2F", "lat":-8.681173,"lon":115.15342,"coordinateSource":"https://www.travelmyth.com/Seminyak/Hotels/White-Penny-Bali_tmid5848665", "bookingUrl":"https://www.hostelworld.com/hostels/p/317746/white-penny-hostel/","bookingProvider":"Hostelworld","city":"Bali","country":"Indonesia","kind":"hostel","stayed":true},
   {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"Glow SaPa Hotel","lat":22.3394158,"lon":103.843894,"coordinateSource":"https://www.google.com/maps/place/Glow+Sapa+Hotel/data=!4m2!3m1!1s0x36cd4125ba7a6e01:0xa04559dbb1a06fda","city":"Sapa","country":"Vietnam","kind":"hotel","stayed":true,"trip":"tt-sa-pa-hotel-detail-130413469/glow-sapa-hotel/"},
   {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"WOOD WOOD HOSTEL", "lat":17.966459,"lon":102.609492,"coordinateSource":"https://www.ehotelsreviews.com/wood-wood-hostel-14895300-en","city":"Vientiane","country":"Laos","kind":"hostel","stayed":true,"trip":"vientiane-hotel-detail-131740736/wood-wood-hostel/"},
-  {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"J Place Hotel", "bookingUrl":"https://www.booking.com/hotel/th/j-place.en-gb.html","bookingProvider":"Booking.com", "lat":13.806285,"lon":100.581042,"coordinateSource":"https://www.ehotelsreviews.com/j-place-hotel-9788132-sv","city":"Bangkok","country":"Thailand","kind":"hotel","stayed":true},
+  {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"J Place Hotel", "tripAffiliate":"https://www.trip.com/hotels/bangkok-hotel-detail-106245445/j-place-hotel/?Allianceid=10931222&SID=332915878&trip_sub1=&trip_sub3=D22501040", "bookingUrl":"https://www.booking.com/hotel/th/j-place.en-gb.html","bookingProvider":"Booking.com", "lat":13.806285,"lon":100.581042,"coordinateSource":"https://www.ehotelsreviews.com/j-place-hotel-9788132-sv","city":"Bangkok","country":"Thailand","kind":"hotel","stayed":true},
   {"solo":null,"rating":"","price":"","url":"","en":{"note":""},"ja":{"note":""},"name":"Villa Saint Exupéry Beach Hostel", "bookingUrl":"https://www.hostelworld.com/hostels/p/43540/villa-saint-exupery-beach/","hostelworldAffiliate":"https://hostelworld.prf.hn/click/camref:1011l5R6LD/destination:https%3A%2F%2Fwww.hostelworld.com%2Fhostels%2Fp%2F43540%2Fvilla-saint-exupery-beach%2F","bookingProvider":"Hostelworld","lat":43.698868,"lon":7.2703129,"city":"Nice","country":"France","kind":"hostel","stayed":true},
 
-  {"name":"The Royal Park Hotel Maihama Resort Tokyo-Bay", "bookingUrl":"https://www.booking.com/hotel/jp/the-royal-park-maihama-resort-tokyo-bay.html","bookingProvider":"Booking.com","lat":35.6267082,"lon":139.8969092,"city":"Maihama","country":"Japan","kind":"hotel","stayed":true,"solo":null,"rating":"","price":"","url":"https://www.royalparkhotels.co.jp/en/the/maihama/","en":{"note":""},"ja":{"note":""}},
+  {"name":"The Royal Park Hotel Maihama Resort Tokyo-Bay", "tripAffiliate":"https://www.trip.com/hotels/urayasu-hotel-detail-128830901/the-royal-park-hotel-maihama-resort-tokyo-bay/?Allianceid=10931222&SID=332915878&trip_sub1=&trip_sub3=D22501040", "bookingUrl":"https://www.booking.com/hotel/jp/the-royal-park-maihama-resort-tokyo-bay.html","bookingProvider":"Booking.com","lat":35.6267082,"lon":139.8969092,"city":"Maihama","country":"Japan","kind":"hotel","stayed":true,"solo":null,"rating":"","price":"","url":"https://www.royalparkhotels.co.jp/en/the/maihama/","en":{"note":""},"ja":{"note":""}},
 
   /* Stay confirmed by Shiyou. */
-  {"solo":null,"rating":"","price":"","url":"https://www.discoveryprimea.com/","en":{"note":""},"ja":{"note":""},"name":"Discovery Primea", "bookingUrl":"https://www.booking.com/hotel/ph/discovery-primea.html","bookingProvider":"Booking.com","lat":14.5537613,"lon":121.0269433,"city":"Makati","country":"Philippines","kind":"hotel","stayed":true}
+  {"solo":null,"rating":"","price":"","url":"https://www.discoveryprimea.com/","en":{"note":""},"ja":{"note":""},"name":"Discovery Primea", "tripAffiliate":"https://ph.trip.com/hotels/makati-hotel-detail-2019272/discovery-primea/?Allianceid=10931222&SID=332915878&trip_sub1=&trip_sub3=D22501040", "bookingUrl":"https://www.booking.com/hotel/ph/discovery-primea.html","bookingProvider":"Booking.com","lat":14.5537613,"lon":121.0269433,"city":"Makati","country":"Philippines","kind":"hotel","stayed":true}
 ];
 
 /* Labels for each kind, in both languages. */
