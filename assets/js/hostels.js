@@ -242,7 +242,7 @@ const STAYS = [
     en: { note: '' }, ja: { note: '' }
   },
   {
-    name: "Mama's Homestay", "bookingUrl":"https://www.booking.com/hotel/vn/mamas-homestay.en-gb.html","bookingProvider":"Booking.com", city: 'Ha Giang', country: 'Vietnam',
+    name: "Mama's Homestay", "tripAffiliate":"https://www.trip.com/hotels/ha-giang-1-hotel-detail-22156397/mama-s-homestay/?Allianceid=10931222&SID=332915878&trip_sub1=&trip_sub3=D22501040", "bookingUrl":"https://www.booking.com/hotel/vn/mamas-homestay.en-gb.html","bookingProvider":"Booking.com", city: 'Ha Giang', country: 'Vietnam',
     kind: 'homestay', stayed: true, solo: null, rating: '', price: '',
     url: 'https://mamashomestay.com/',
     lat: 22.826, lon: 104.978,
