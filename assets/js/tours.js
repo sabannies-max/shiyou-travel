@@ -19,20 +19,20 @@ const TOURS = [
     price: '', nights: '3–4 days',
     en: { name: 'Ha Giang Motor Ventures', where: 'Ha Giang, Vietnam', kind: 'Ha Giang Loop · easy rider',
       what: 'Small-group runs of the Ha Giang Loop with experienced local easy riders.',
-      why: 'Small groups is the part that matters. The loop is three to four days of switchbacks and you will be with these people the whole time — a group of six is a different trip to a group of twenty.' },
+      why: 'Group size matters on the Ha Giang Loop. You’ll spend three or four days with the same people, so a group of six feels very different from a group of twenty.' },
     ja: { name: 'Ha Giang Motor Ventures', where: 'ハザン（ベトナム）', kind: 'ハザンループ・イージーライダー',
-      what: '経験豊富な地元のイージーライダーと少人数で走るベトナム、ハザンのループ。',
-      why: '3〜4日、その間ずっと同じメンバーで北ベトナムを巡回し、景色、ご飯を楽しみます。' }
+      what: '経験豊富な地元のイージーライダーと、少人数でハザンループを巡るツアー。',
+      why: 'ハザンループは3〜4日、同じメンバーと過ごす旅。6人のグループと20人のグループでは旅の雰囲気も変わるので、人数も確認してね。' }
   },
   {
     id: 'roadkings', region: 'vietnam', group: { en: 'Ha Giang Loop', ja: 'ハザンループ' }, url: 'https://www.roadkingshagiang.com/',
     price: '', nights: '3–4 days',
     en: { name: 'Road Kings Ha Giang', where: 'Ha Giang, Vietnam', kind: 'Ha Giang Loop · easy rider',
       what: 'Ha Giang Loop tours that include protective gear and rain equipment for every rider.',
-      why: 'The gear is the reason to look at this one. It rains on the loop more often than people expect, and being cold and wet on day two of four ruins the rest of it.' },
+      why: 'Protective gear and rainwear are worth checking when you book. Getting cold and soaked early in a multi-day trip can take the fun out of the rest of it.' },
     ja: { name: 'Road Kings Ha Giang', where: 'ハザン（ベトナム）', kind: 'ハザンループ・イージーライダー',
       what: '全員にプロテクターとレインウェアが付くハザンループツアー。',
-      why: '装備が付くのが選ぶ理由です。ループは思っている以上に雨が降ります。4日のうち2日目で濡れて冷えると、残りが台無しになります。' }
+      why: '予約前にプロテクターとレインウェアが含まれるか確認してね。数日間の旅の序盤で濡れて体が冷えると、残りの旅も楽しみにくくなるから。' }
   },
   {
     id: 'bong', region: 'vietnam', group: { en: 'Ha Giang Loop', ja: 'ハザンループ' }, url: 'https://bongbackpackerhostel.com/',
@@ -69,30 +69,30 @@ const TOURS = [
     price: '', nights: '2 days',
     en: { name: 'The slow boat to Luang Prabang', where: 'Huay Xai → Pakbeng → Luang Prabang', kind: 'River boat · 2 days',
       what: 'Two days down the Mekong from the Thai border, with an overnight stop in Pakbeng.',
-      why: 'Take it if you have the time. It is the trip, not the transport. Bring a cushion, food and a book — and do not take the speedboat instead.' },
+      why: 'If you have the time, this is more than just getting from A to B. Bring a cushion, some food and a book. I’d choose the slow boat over the speedboat.' },
     ja: { name: 'ラオスへのスローボート', where: 'フエサイ → パークベン → ルアンパバーン', kind: '川船・2日間',
       what: 'タイ国境からメコン川を2日かけて下り、パークベンで一泊します。',
-      why: '時間があるなら必ず。移動ではなく、それ自体が旅です。クッションと食べ物と本を持っていくこと。スピードボートは選ばないように。' }
+      why: '時間があるなら、移動そのものを楽しんでほしい！ クッション、食べ物、本を持っていってね。私はスピードボートよりスローボートをおすすめします。' }
   },
   {
     id: 'komodo', region: 'indonesia', url: 'https://www.komodopirates.com/',
     price: '', nights: '2–4 days',
     en: { name: 'Komodo Pirates', where: 'Lombok & Flores, Indonesia', kind: 'Komodo boat trip',
       what: 'Multi-day boat trips through the Komodo islands, sailing from Lombok or Flores, with whale shark stops.',
-      why: 'A boat trip is the only sensible way to see Komodo — the islands are too spread out to day-trip. Sleeping on deck is part of it.' },
+      why: 'A multi-day boat trip is worth considering because the islands are spread out. If your trip includes sleeping on deck, that can be part of the experience too.' },
     ja: { name: 'Komodo Pirates', where: 'ロンボク・フローレス（インドネシア）', kind: 'コモド諸島クルーズ',
       what: 'ロンボクまたはフローレスから出るコモド諸島の数日間クルーズ。ジンベエザメのポイントにも寄ります。',
-      why: 'コモドは船で回るのが唯一現実的です。島が離れすぎていて日帰りでは無理があります。デッキで眠るのも旅の一部。' }
+      why: '島々が離れているので、数日かけて船で巡るツアーも検討してみてね。デッキで眠るプランなら、それも旅の思い出になりそう。' }
   },
   {
     id: 'mador', region: 'indonesia', group: { en: 'East Java Tour', ja: '東ジャワツアー' }, url: 'https://www.madorhostel.com/',
     price: '', nights: '',
     en: { name: 'Mador Hostel', where: 'Malang, East Java', kind: 'Hostel',
       what: 'An affordable hostel in Malang, the usual base for climbing Mount Bromo.',
-      why: 'Malang is where the Bromo sunrise trips leave from, and they leave in the middle of the night. Stay somewhere cheap and close rather than somewhere nice and far.' },
+      why: 'Malang is where the Bromo sunrise trips leave from, and they leave in the middle of the night. For an early departure, I’d prioritise somewhere affordable and close to the pickup point.' },
     ja: { name: 'Mador Hostel', where: 'マラン（東ジャワ）', kind: 'ホステル',
       what: 'ブロモ山登山の拠点になるマランの安価なホステル。',
-      why: 'ブロモのサンライズツアーはマランを深夜に出発します。遠くて良い宿より、近くて安い宿を選ぶべき場所です。' }
+      why: 'ブロモのサンライズツアーはマランを深夜に出発します。深夜出発なら、集合場所に近くて予算に合う宿を優先するのがおすすめ。' }
   },
   {
     id: 'philippines', region: 'philippines', url: '', check: true,

@@ -437,8 +437,8 @@ function homeFavourites() {
 const QUESTIONS = [
   {
     key: 'vibe',
-    en: { q: 'What do you want this trip to feel like?', hint: 'Pick the one you would choose on a bad week.' },
-    ja: { q: 'どんな旅にしたいですか？', hint: '' },
+    en: { q: 'What do you want this trip to feel like?', hint: 'Choose what you’d most enjoy right now.' },
+    ja: { q: 'どんな旅にしたいですか？', hint: '今の自分が一番楽しめそうなものを選んでね。' },
     options: [
       { value: 'chill',     en: ['Slow and quiet', 'Cafés, long walks, no rush'],       ja: ['ゆっくり静か', 'カフェや散歩、予定を詰め込まない旅'] },
       { value: 'social',    en: ['People and nights out', 'Hostels, dive schools, new friends'], ja: ['人との出会い', 'ホステル、ダイビング、新しい友達作り'] },
@@ -448,12 +448,12 @@ const QUESTIONS = [
   },
   {
     key: 'level',
-    en: { q: 'Have you travelled alone before?', hint: 'Be honest — this changes the recommendation the most.' },
-    ja: { q: '一人旅の経験はありますか？', hint: '' },
+    en: { q: 'Have you travelled alone before?', hint: 'Choose the answer that best describes your experience.' },
+    ja: { q: '一人旅の経験はありますか？', hint: '今までの旅の経験に一番近いものを選んでね。' },
     options: [
       { value: 'first',       en: ['This would be my first', 'Somewhere easy to get around'],   ja: ['今回が初めて', '初めてでも移動しやすい場所がいい'] },
       { value: 'some',        en: ['One or two trips', 'I can handle an airport alone'],       ja: ['1〜2回ある', '空港は一人で大丈夫'] },
-      { value: 'experienced', en: ['Many — I want harder', 'Give me something with friction'], ja: ['何度もある', 'もっと冒険に出たい'] }
+      { value: 'experienced', en: ['Several trips — ready for a challenge', 'I’m up for a less predictable trip'], ja: ['何度もある', 'もう少し冒険してみたい'] }
     ]
   },
   {
@@ -461,9 +461,9 @@ const QUESTIONS = [
     en: { q: 'What can you spend per day?', hint: 'Accommodation, food and getting around — not flights.' },
     ja: { q: '1日あたりの予算は？', hint: '宿・食事・移動の合計。（航空券除外）' },
     options: [
-      { value: 'low',  en: ['Under ¥9,000', 'Hostels and street food'],       ja: ['9,000円以下', 'ホステルと屋台'] },
-      { value: 'mid',  en: ['¥9,000–16,000', 'Private rooms, some comfort'],  ja: ['9,000〜16,000円', '個室、そこそこ快適に'] },
-      { value: 'high', en: ['¥16,000+', 'Hotels, trains, no compromises'],    ja: ['16,000円以上', 'ホテル・鉄道・妥協なし'] }
+      { value: 'low',  en: ['Under ¥9,000', 'Hostels and street food'],       ja: ['9,000円未満', 'ホステルと屋台'] },
+      { value: 'mid',  en: ['¥9,000 to under ¥16,000', 'Private rooms, some comfort'],  ja: ['9,000円以上〜16,000円未満', '個室、そこそこ快適に'] },
+      { value: 'high', en: ['¥16,000+', 'More room for hotels and train travel'],    ja: ['16,000円以上', 'ホテルや鉄道にも予算をかけたい'] }
     ]
   },
   {
@@ -474,13 +474,13 @@ const QUESTIONS = [
       { value: 'short', en: ['3–5 days', 'A long weekend'],           ja: ['3〜5日', '連休で行ける範囲'] },
       { value: 'week',  en: ['6–9 days', 'A standard trip'],          ja: ['6〜9日', '標準的な旅行'] },
       { value: 'long',  en: ['10–16 days', 'Enough to slow down'],    ja: ['10〜16日', 'ゆっくりできる長さ'] },
-      { value: 'slow',  en: ['17+ days', 'I have real time'],         ja: ['17日以上', '本当に時間がある'] }
+      { value: 'slow',  en: ['17+ days', 'I can take my time'],         ja: ['17日以上', '時間に余裕がある'] }
     ]
   },
   {
     key: 'season',
-    en: { q: 'When are you going?', hint: 'Season matters more than most people expect.' },
-    ja: { q: 'いつ行きますか？', hint: '' },
+    en: { q: 'When are you going?', hint: 'The season can change which destinations suit your trip.' },
+    ja: { q: 'いつ行きますか？', hint: '季節によって、おすすめの行き先も変わるよ。' },
     options: [
       { value: 'spring', en: ['Spring', 'Mar – May'],  ja: ['春', '3〜5月'] },
       { value: 'summer', en: ['Summer', 'Jun – Aug'],  ja: ['夏', '6〜8月'] },
