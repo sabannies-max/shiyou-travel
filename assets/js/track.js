@@ -11,7 +11,8 @@
   }
   function page() { return location.pathname.replace(/^\//, '') || 'index.html'; }
 
-  document.addEventListener('click', function (e) {
+  function onClick(e) {
+    if (e.type === 'auxclick' && e.button !== 1) return;
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
     var href = a.getAttribute('href') || '';
@@ -19,7 +20,7 @@
       send(/membership/i.test(href) ? 'waitlist-click' : 'email-click', { page: page() });
       return;
     }
-    if (AFF.test(href)) {
+    if (AFF.test(href) || /(?:^|\s)sponsored(?:\s|$)/i.test(a.getAttribute('rel') || '')) {
       var host = '';
       try { host = new URL(href, location.href).hostname.replace(/^www\./, ''); } catch (err) { /* keep empty */ }
       var data = { partner: host, page: page() };
@@ -28,5 +29,7 @@
       if (card && /^(stay|tour|airline|discount|experience|shop)-[a-z0-9-]+$/.test(card.id)) data.item = card.id;
       send('affiliate-click', data);
     }
-  }, true);
+  }
+  document.addEventListener('click', onClick, true);
+  document.addEventListener('auxclick', onClick, true);
 })();
