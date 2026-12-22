@@ -17,13 +17,13 @@ const EUROPE_ROUTES = [
     en: {
       name: 'Alsace & the Rhine',
       country: 'France',
-      desc: 'Storybook villages an hour apart by train, and the single easiest route in Europe to do alone as a woman. Once you get the hang of it, French public transport is really easy.',
+      desc: 'Storybook villages about an hour apart by train. I find this one of the easier European routes to explore on your own once you get used to the French transport system.',
       note: 'Base yourself in Strasbourg rather than Colmar — Colmar is an easy day trip by train from there.'
     },
     ja: {
       name: 'アルザスとライン',
       country: 'フランス',
-      desc: '絵本のような村々が電車で1時間ずつの距離。ヨーロッパで女性が一人で回るのに最も簡単なルートです。コツさえ掴めばフランスの交通機関はとても簡単です。',
+      desc: '絵本のような村々が電車で約1時間の距離にあります。フランスの交通機関に慣れれば、一人でも比較的周りやすいヨーロッパのルートだと思います。',
       note: 'コルマールよりストラスブールを拠点にするのがおすすめ。コルマールへは電車で日帰りできます。'
     }
   },
@@ -55,14 +55,14 @@ const EUROPE_ROUTES = [
     en: {
       name: 'Balkans overland',
       country: 'Croatia · Serbia · Bulgaria',
-      desc: 'Three countries by bus and train, at a fraction of Western European prices. The least touristed route on this list and the one that changes how people think about Europe.',
-      note: 'Buses are better than trains here. Book the long legs a day ahead in person at the station, not online.'
+      desc: 'Three countries by bus and train, with the potential to spend less than in Western Europe. It offers a different side of Europe and tends to be less crowded with tourists.',
+      note: 'I’d compare buses and trains here. For longer journeys, check availability in advance and whether the station sells tickets directly.'
     },
     ja: {
       name: 'バルカン陸路',
       country: 'クロアチア・セルビア・ブルガリア',
-      desc: 'バスと鉄道で3か国を、西欧の何分の一かの費用で。このリストで最も観光地化されておらず、ヨーロッパの見方が変わるルートです。',
-      note: 'ここでは鉄道よりバスが便利。長距離区間はオンラインではなく、前日に駅の窓口で押さえるのが確実です。'
+      desc: 'バスと鉄道で3か国を巡る旅。西ヨーロッパより予算を抑えやすく、観光客の比較的少ない場所で、また違ったヨーロッパの一面を楽しめます。',
+      note: 'ここではバスと鉄道を比較してみてね。長距離移動は事前に空き状況を確認して、駅の窓口で買えるかも調べておこう。'
     }
   },
   {

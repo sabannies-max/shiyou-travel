@@ -49,10 +49,10 @@ const SHOP_ITEMS = [
     id: 'hostelworld', icon: 'bed', img: 'assets/img/brands/hostelworld.png', category: 'stay', price: '', url: 'https://hostelworld.prf.hn/click/camref:1011l5R6LD',
     en: { name: 'Hostelworld',
       what: 'The biggest hostel-booking site — strongest for dorms, mixed rooms and reading other solo travellers’ reviews before you commit.',
-      why: 'You can check all the reviews and events, and connect with people staying at the same hostel, or in the same city or country. Sometimes you can get a discount on it too!' },
+      why: 'You can check reviews and events, meet people staying in the same hostel or travelling in the same area, and sometimes find discounts.' },
     ja: { name: 'Hostelworld',
       what: '最大手のホステル予約サイト。ドミトリーや相部屋に強く、他の一人旅行者のレビューを事前に読めます。',
-      why: '口コミもイベントも全部チェックできて、同じホステルや同じ街・同じ国に泊まっている人ともつながれます。割引になることもあります！' }
+      why: '口コミやイベントを確認できて、同じホステルや近くを旅している人ともつながれます。割引が見つかることもあるよ！' }
   },
   {
     id: 'agoda', icon: 'hotel', img: 'assets/img/brands/agoda.png', category: 'stay', price: '', url: 'https://www.agoda.com/', affiliate: false,
@@ -67,10 +67,10 @@ const SHOP_ITEMS = [
     id: 'triptcom', icon: 'hotel', img: 'assets/img/brands/triptcom.png', category: 'stay', price: '', url: 'https://www.trip.com/?Allianceid=10931222&SID=332915878&trip_sub1=shop',
     en: { name: 'Trip.com',
       what: 'Flights, hotels and trains in one app — particularly strong for booking trains and flights within Asia.',
-      why: 'When it’s cheap, it’s really cheap. I especially recommend it for flights!' },
+      why: 'I like comparing flights here because some fares can be surprisingly affordable.' },
     ja: { name: 'Trip.com',
       what: '航空券・ホテル・鉄道をまとめて予約できるアプリ。特にアジア域内の鉄道・航空券予約に強いです。',
-      why: '安いときは、とても安いです。特に航空券におすすめです！' }
+      why: '航空券の比較におすすめ。時々びっくりするくらい安い運賃が見つかるよ！' }
   },
 
   /* --- Flights --- */
@@ -98,10 +98,10 @@ const SHOP_ITEMS = [
     id: 'flixbus', icon: 'bus', img: 'assets/img/brands/flixbus.png', category: 'move', price: '', url: 'https://www.flixbus.com/', affiliate: false,
     en: { name: 'FlixBus',
       what: 'Long-distance coach network across Europe (and the US) — usually the cheapest way to move between cities.',
-      why: 'Cheap, safe overnight buses!' },
+      why: 'An option for comparing affordable overnight buses.' },
     ja: { name: 'FlixBus',
       what: 'ヨーロッパ（と米国）を結ぶ長距離バス網。都市間移動では大抵最安の手段です。',
-      why: '安くて安心な夜行バス！' }
+      why: '予算を抑えたいときの夜行バス比較に。' }
   },
   {
     id: 'grab', icon: 'taxi', img: 'assets/img/brands/grab.png', category: 'move', price: '', url: 'https://www.grab.com/', affiliate: false,
