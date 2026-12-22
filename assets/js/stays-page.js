@@ -227,7 +227,7 @@ function card(s) {
                  (L === 'ja' ? 'Google マップ' : 'Google Maps') + '</a>'];
   if (s.url) links.unshift('<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' +
                            (L === 'ja' ? '公式サイト' : 'Their site') + '</a>');
-  if (s.trip) links.push('<a href="' + esc('https://www.trip.com/hotels/' + s.trip + TRIP_AFF) +
+  if (s.trip || s.tripAffiliate) links.push('<a href="' + esc(s.tripAffiliate || ('https://www.trip.com/hotels/' + s.trip + TRIP_AFF)) +
                          '" target="_blank" rel="sponsored noopener">' +
                          (L === 'ja' ? 'Trip.com で料金を見る' : 'Check prices on Trip.com') + '</a>');
 
