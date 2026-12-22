@@ -42,7 +42,7 @@ const STAYS = [
   {
     /* Added 2026-10-14 from her message. Coordinates are the building at 24 E Congress Pkwy (approx.). */
     trip: 'chicago-hotel-detail-2193571/hi-chicago-hostel/',
-    name: 'HI Chicago, The J. Ira & Nicki Harris Family Hostel', city: 'Chicago', country: 'USA',
+    name: 'HI Chicago, The J. Ira & Nicki Harris Family Hostel', photo: {"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/HI-Chicago_Hostel.JPG/500px-HI-Chicago_Hostel.JPG","source":"https://commons.wikimedia.org/wiki/File:HI-Chicago_Hostel.JPG","author":"Hied5","license":"Public domain","licenseUrl":"https://commons.wikimedia.org/wiki/File:HI-Chicago_Hostel.JPG#Licensing","width":500,"height":750,"altEn":"Hostel photo (2007)","altJa":"宿の写真（2007年）"}, city: 'Chicago', country: 'USA',
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
     lat: 41.876, lon: -87.626,
     en: { note: '4 stars from me. There weren’t many events that everyone seemed to join.' },
@@ -113,7 +113,7 @@ const STAYS = [
     ja: {"note":""}
   },
   {
-    name: "Anda Venice", "bookingUrl":"https://www.hostelworld.com/hostels/p/285768/anda-venice/","hostelworldAffiliate":"https://hostelworld.prf.hn/click/camref:1011l5R6LD/destination:https%3A%2F%2Fwww.hostelworld.com%2Fhostels%2Fp%2F285768%2Fanda-venice%2F","bookingProvider":"Hostelworld",
+    name: "Anda Venice", photo: {"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Anda_Venice.jpg/960px-Anda_Venice.jpg","source":"https://commons.wikimedia.org/wiki/File:Anda_Venice.jpg","author":"Luca.favorido","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/","width":960,"height":720,"altEn":"Hostel photo (2023)","altJa":"宿の写真（2023年）"}, "bookingUrl":"https://www.hostelworld.com/hostels/p/285768/anda-venice/","hostelworldAffiliate":"https://hostelworld.prf.hn/click/camref:1011l5R6LD/destination:https%3A%2F%2Fwww.hostelworld.com%2Fhostels%2Fp%2F285768%2Fanda-venice%2F","bookingProvider":"Hostelworld",
     city: "Venice (Mestre)",
     country: "Italy",
     url: "https://www.andavenice.com/hostel-mestre-station/",
