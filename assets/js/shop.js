@@ -48,20 +48,20 @@ const SHOP_ITEMS = [
   {
     id: 'hostelworld', icon: 'bed', img: 'assets/img/brands/hostelworld.png', category: 'stay', price: '', url: 'https://hostelworld.prf.hn/click/camref:1011l5R6LD',
     en: { name: 'Hostelworld',
-      what: 'The biggest hostel-booking site — strongest for dorms, mixed rooms and reading other solo travellers’ reviews before you commit.',
+      what: 'A hostel-booking site where you can compare dorms and shared rooms and read reviews from other travellers.',
       why: 'You can check reviews and events, meet people staying in the same hostel or travelling in the same area, and sometimes find discounts.' },
     ja: { name: 'Hostelworld',
-      what: '最大手のホステル予約サイト。ドミトリーや相部屋に強く、他の一人旅行者のレビューを事前に読めます。',
+      what: 'ドミトリーや相部屋を比較したり、ほかの旅行者の口コミを読んだりできるホステル予約サイトです。',
       why: '口コミやイベントを確認できて、同じホステルや近くを旅している人ともつながれます。割引が見つかることもあるよ！' }
   },
   {
     id: 'agoda', icon: 'hotel', img: 'assets/img/brands/agoda.png', category: 'stay', price: '', url: 'https://www.agoda.com/', affiliate: false,
     en: { name: 'Agoda',
-      what: 'Hotel and hostel booking that’s usually cheapest specifically in Asia, with same-day and last-minute deals.',
-      why: 'It’s often cheaper. I recommend it for booking hotels rather than hostels!' },
+      what: 'A hotel and hostel booking site worth comparing for trips in Asia, including last-minute stays.',
+      why: 'I like using it to compare hotel prices rather than hostel dorms.' },
     ja: { name: 'Agoda',
-      what: 'ホテル・ホステル予約サイト。特にアジアで最安値になることが多く、当日・直前予約にも強いです。',
-      why: '安くなっていることが多いです。ホステルより、ホテルの予約におすすめです！' }
+      what: 'ホテル・ホステル予約サイト。アジアの宿や当日・直前予約も比較してみてね。',
+      why: '私はホステルより、ホテルの料金を比較するときにおすすめします。' }
   },
   {
     id: 'triptcom', icon: 'hotel', img: 'assets/img/brands/triptcom.png', category: 'stay', price: '', url: 'https://www.trip.com/?Allianceid=10931222&SID=332915878&trip_sub1=shop',
@@ -78,10 +78,10 @@ const SHOP_ITEMS = [
     id: 'google-flights', icon: 'plane', img: 'assets/img/brands/google-flights.png', category: 'fly', price: '', url: 'https://www.google.com/travel/flights', affiliate: false,
     en: { name: 'Google Flights',
       what: 'Flight search and price-tracking — it doesn’t sell tickets itself, it points you to the airline or agent with the fare.',
-      why: 'You can see when and where is cheap, and the cheapest options show up first!' },
+      why: 'It’s handy for comparing destinations and travel dates when you don’t have a fixed plan.' },
     ja: { name: 'Google Flights',
       what: '航空券の検索・価格追跡ツール。予約自体は行わず、航空会社や代理店のページへ案内します。',
-      why: 'いつ、どこが格安かが見られて、一番安いものが出てきます！' }
+      why: 'まだ行き先や日程が決まっていないときに、料金を見比べるのに便利だよ。' }
   },
 
   /* --- Getting around --- */
@@ -97,31 +97,31 @@ const SHOP_ITEMS = [
   {
     id: 'flixbus', icon: 'bus', img: 'assets/img/brands/flixbus.png', category: 'move', price: '', url: 'https://www.flixbus.com/', affiliate: false,
     en: { name: 'FlixBus',
-      what: 'Long-distance coach network across Europe (and the US) — usually the cheapest way to move between cities.',
+      what: 'A long-distance coach network across Europe and the US, worth comparing with trains and flights.',
       why: 'An option for comparing affordable overnight buses.' },
     ja: { name: 'FlixBus',
-      what: 'ヨーロッパ（と米国）を結ぶ長距離バス網。都市間移動では大抵最安の手段です。',
+      what: 'ヨーロッパやアメリカの長距離バス。都市間の移動では鉄道や航空券と比較してみてね。',
       why: '予算を抑えたいときの夜行バス比較に。' }
   },
   {
     id: 'grab', icon: 'taxi', img: 'assets/img/brands/grab.png', category: 'move', price: '', url: 'https://www.grab.com/', affiliate: false,
     en: { name: 'Grab',
       what: 'Southeast Asia’s ride-hailing and delivery super-app — taxis, bikes and food all through one account.',
-      why: 'A taxi app that shows the price before you ride, so you don’t get ripped off. When it rains everyone uses it, so it’s safer to have a few taxi apps!' },
+      why: 'Seeing the fare before requesting a ride helps avoid surprises. Demand can be high when it rains, so I’d keep another transport option in mind.' },
     ja: { name: 'Grab',
       what: '東南アジアの配車・デリバリーアプリ。タクシー、バイクタクシー、フードデリバリーを1つのアプリで。',
-      why: 'タクシーアプリで、配車の値段が先にわかるので、ぼったくりに合いません。雨が降っているときはみんなが使うので、タクシーアプリは何個か持っておいたほうが安心です！' }
+      why: '乗車を依頼する前に料金が分かるので、予想外の出費を避けやすいよ。雨の日は混みやすいから、ほかの移動手段も考えておくと安心。' }
   },
 
   /* --- Money --- */
   {
     id: 'wise', icon: 'card', img: 'assets/img/brands/wise.png', category: 'money', price: '', url: 'https://wise.com/invite/dic/ohtakes', affiliate: true,
     en: { name: 'Wise',
-      what: 'A multi-currency card and international transfers at the real exchange rate, without the usual card markup.',
-      why: 'Hardly any fees get taken, and it’s a debit card, so you can use it with peace of mind!' },
+      what: 'A multi-currency card and international transfer service. Check the exchange rate and applicable fees.',
+      why: 'A debit card option worth comparing for overseas spending. Check the applicable fees for your trip.' },
     ja: { name: 'Wise',
-      what: '実際の為替レートで使える多通貨カード・海外送金サービス。通常のカードにある為替手数料の上乗せがありません。',
-      why: '手数料がほぼほぼ取られず、デビットカードなので安心して使えます！' }
+      what: '多通貨カードと海外送金のサービス。為替レートと利用時の手数料を確認してね。',
+      why: '海外での支払いに使うデビットカードの選択肢。自分の旅にかかる手数料を比較してみてね。' }
   },
   {
     /* Added 2026-10-23 — she uses SafetyWing for travel medical insurance and wants the affiliate.
@@ -129,19 +129,19 @@ const SHOP_ITEMS = [
     id: 'safetywing', icon: 'shield', img: 'assets/img/brands/safetywing.png', category: 'money', price: '', url: 'https://safetywing.com/nomad-insurance?referenceID=26503728&utm_source=26503728&utm_medium=Ambassador',
     en: { name: 'SafetyWing',
       what: 'Travel medical insurance made for long trips — you can sign up even after you have left home, and it is billed every 4 weeks.',
-      why: 'For trips of a month or longer, one of the cheapest travel insurances out there. You pay every 4 weeks, so you only pay for the time you are actually away, you can stop whenever you like, and you can even sign up after you have already left!' },
+      why: 'For longer trips, it’s an option to compare. Check the four-week billing, cancellation terms and coverage for your itinerary before signing up.' },
     ja: { name: 'SafetyWing',
       what: '長期旅行向けの海外旅行医療保険。出発したあとからでも入れて、4週間ごとの支払いです。',
-      why: '1か月以上の長期の旅なら、一番安い部類の海外旅行保険。4週間ごとの支払いなので旅をしている分だけ払えて、いつでも止められるし、出発したあとからでも入れます！' }
+      why: '長期旅行なら比較してみたい選択肢。加入前に4週間ごとの支払い、解約条件、自分の旅に必要な補償内容を確認してね。' }
   },
   {
     id: 'epos-card', icon: 'card', img: 'assets/img/brands/epos.png', category: 'money', price: '', url: 'https://www.eposcard.co.jp/', affiliate: false,
     en: { name: 'Epos card',
       what: 'A Japanese credit card from the Marui group.',
-      why: 'Overseas travel insurance comes with it, and points are easy to collect!' },
+      why: 'Compare its overseas travel insurance conditions and point programme before choosing a card.' },
     ja: { name: 'エポスカード',
       what: '丸井グループのクレジットカード。',
-      why: '海外保険がついてきます。ポイントが貯まりやすいです！' }
+      why: 'カードを選ぶ前に、海外旅行保険の適用条件やポイント制度を比較してね。' }
   },
 
   /* --- Food delivery --- */
@@ -198,10 +198,10 @@ const SHOP_ITEMS = [
     id: 'airalo', icon: 'esim', img: 'assets/img/brands/airalo.png', category: 'tech', price: '', url: 'https://airalo.tp.st/2HxIwP2I',
     en: { name: 'Airalo',
       what: 'An eSIM marketplace — buy a data plan for your destination before you land, no physical SIM swap or airport queue.',
-      why: 'The connection is easy to get, and with the packs it’s easy to get connected anywhere. I recommend it!' },
+      why: 'I like checking regional and country-specific data plans before a trip. Compare coverage for the places you’ll visit.' },
     ja: { name: 'Airalo',
       what: 'eSIMのマーケットプレイス。着陸前に行き先のデータプランを購入でき、物理SIMの入れ替えや空港での行列が不要です。',
-      why: 'つながりやすく、パックでどこでもつながりやすいので、おすすめです！' }
+      why: '出発前に国別・地域別のデータプランを確認してみてね。行き先で使える通信エリアも比較しよう。' }
   },
   {
     id: 'apple-airtag', icon: 'airtag', img: 'assets/img/brands/apple.png', category: 'tech', price: '', url: 'https://www.amazon.co.jp/Apple-AirTag%EF%BC%88%E7%AC%AC2%E4%B8%96%E4%BB%A3%EF%BC%89%EF%BC%9A%E7%B4%9B%E5%A4%B1%E9%98%B2%E6%AD%A2%E3%82%BF%E3%82%B0%E3%80%81%E9%9F%B3%E3%81%A7%E6%8E%A2%E3%81%9B%E3%82%8B%E3%80%81%E8%80%90%E6%B0%B4-iPhone-iPad%E3%80%8C%E6%8E%A2%E3%81%99%E3%80%8D%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E5%AF%BE%E5%BF%9C%E3%80%81%E6%8E%A2%E3%81%9B%E3%82%8B%E7%AF%84%E5%9B%B2%E3%81%8C%E6%9C%80%E5%A4%A71-5-%E5%80%8D%E3%81%AB%E5%BA%83%E3%81%8C%E3%81%A3%E3%81%9F%E3%80%8C%E6%AD%A3%E7%A2%BA%E3%81%AA%E5%A0%B4%E6%89%80%E3%82%92%E8%A6%8B%E3%81%A4%E3%81%91%E3%82%8B%E3%80%8D%E6%A9%9F%E8%83%BD%E6%90%AD%E8%BC%89/dp/B0GJTW9CL8?linkCode=ll2&tag=shiyoutrave0d-22&linkId=694c2058f176e5c40a983c23a97c1249&ref_=as_li_ss_tl',
@@ -216,10 +216,10 @@ const SHOP_ITEMS = [
     id: 'apple-earpods', icon: 'headphones', img: 'assets/img/brands/apple.png', category: 'tech', price: '', url: 'https://www.amazon.co.jp/Apple-%E3%82%A2%E3%83%83%E3%83%97%E3%83%AB-MYQY3FE-A-EarPods/dp/B0DCJGJ1K8?linkCode=ll2&tag=shiyoutrave0d-22&linkId=3748075a3c5297c5e4b4c147b86a7212&ref_=as_li_ss_tl',
     en: { name: 'Apple EarPods',
       what: 'Apple’s wired earphones — no battery to charge, and a plug that fits the phone directly.',
-      why: 'The battery never runs out, and they’re cheap, so it’s fine if you lose them. They don’t fly off when you’re on a motorbike, either. If you do the Ha Giang Loop and love music, definitely bring a pair!' },
+      why: 'Wired earphones are useful on long trips because there’s no separate battery to charge. I like taking a pair for downtime between activities.' },
     ja: { name: 'Apple EarPods',
       what: 'Appleの有線イヤホン。充電が要らず、スマホに直接つなげます。',
-      why: '電池が切れず、なくしても値段が安いので安心できます。バイクに乗っていても飛んでいかないので、おすすめです！ハザンループをする方で音楽好きな方は、絶対に持っていたほうがいいです！' }
+      why: '有線イヤホンは別途充電する必要がないので、長旅に便利。アクティビティの合間に音楽を楽しみたいときにおすすめだよ。' }
   },
   {
     id: 'kindle-paperwhite', icon: 'ereader', img: 'assets/img/brands/amazon.png', category: 'tech', price: '', url: 'https://www.amazon.co.jp/Kindle-Paperwhite-7%E3%82%A4%E3%83%B3%E3%83%81%E3%83%87%E3%82%A3%E3%82%B9%E3%83%97%E3%83%AC%E3%82%A4-%E9%9B%BB%E5%AD%90%E6%9B%B8%E7%B1%8D%E3%83%AA%E3%83%BC%E3%83%80%E3%83%BC-16GB-%E8%89%B2%E8%AA%BF%E8%AA%BF%E7%AF%80%E3%83%A9%E3%82%A4%E3%83%88-12%E9%80%B1%E9%96%93%E6%8C%81%E7%B6%9A%E3%83%90%E3%83%83%E3%83%86%E3%83%AA%E3%83%BC-%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E5%BA%83%E5%91%8A%E3%81%AA%E3%81%97-%E3%83%87%E3%83%B3%E3%82%B7%E3%82%B7%E3%83%A7%E3%82%BB%E3%82%AD/dp/B0CFPL6CFY?linkCode=ll2&tag=shiyoutrave0d-22&linkId=9cf36733015043130913fdd08253d664&ref_=as_li_ss_tl',
@@ -263,10 +263,10 @@ const SHOP_ITEMS = [
     id: 'mediqtto-compression-socks', icon: 'socks', img: 'assets/img/brands/amazon.png', category: 'wear', price: '', url: 'https://www.amazon.co.jp/%E3%80%90Amazon-co-jp-%E9%99%90%E5%AE%9A%E3%80%91%E7%9D%80%E5%9C%A7%E3%82%BD%E3%83%83%E3%82%AF%E3%82%B9-%E3%83%A1%E3%83%87%E3%82%A3%E3%82%AD%E3%83%A5%E3%83%83%E3%83%88-%E5%AF%9D%E3%81%AA%E3%81%8C%E3%82%89-%E3%81%8A%E3%81%BE%E3%81%91%E4%BB%98%E3%81%8D/dp/B0BSTXBHXN?linkCode=ll2&tag=shiyoutrave0d-22&linkId=29ca1432f6ecb8793e89c055d3234bb5&ref_=as_li_ss_tl',
     en: { name: 'MediQttO compression socks (overnight)',
       what: 'Overnight compression socks (Medi Qtto) that gently squeeze the legs to ease swelling after long flights.',
-      why: 'If your legs get tired easily, or you get worn out from travelling, the swelling goes down quickly. I recommend them!' },
+      why: 'If you’re considering compression socks for travel, check whether the product is suitable for you and follow the instructions.' },
     ja: { name: 'メディキュット 着圧ソックス（寝ながら）',
       what: 'メディキュットの着圧ソックス（寝ながらタイプ）。足を軽く締めて、長時間フライト後のむくみをやわらげます。',
-      why: '足が疲れやすい方や、移動で疲れやすい方は、むくみがすぐ取れるのでおすすめです！' }
+      why: '旅行用に着圧ソックスを選ぶなら、自分に合う商品かを確認して、使用上の注意も読んでね。' }
   },
   {
     id: '4monster-quick-dry-towel', icon: 'towel', img: 'assets/img/brands/amazon.png', category: 'wear', price: '', url: 'https://www.amazon.co.jp/4Monster-%E3%82%B3%E3%83%B3%E3%83%91%E3%82%AF%E3%83%88%E3%82%BF%E3%82%AA%E3%83%AB-%E3%83%9E%E3%82%A4%E3%82%AF%E3%83%AD%E3%83%95%E3%82%A1%E3%82%A4%E3%83%90%E3%83%BC%E3%82%BF%E3%82%AA%E3%83%AB-%E5%8F%8E%E7%B4%8D%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E4%BB%98%E3%81%8D-%E3%82%B8%E3%83%A0%E3%83%BB%E3%83%90%E3%83%83%E3%82%AF%E3%83%91%E3%83%83%E3%82%AD%E3%83%B3%E3%82%B0%E3%83%BB%E6%97%85%E8%A1%8C%E3%83%BB%E6%B0%B4%E6%B3%B3%E3%83%BB%E7%99%BB%E5%B1%B1%E9%81%8B%E5%8B%95%E3%83%BB%E3%83%95%E3%82%A3%E3%83%83%E3%83%88%E3%83%8D%E3%82%B9%E3%83%BB%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%97%E3%81%AB%E6%9C%80%E9%81%A9/dp/B081C239C6?linkCode=ll2&tag=shiyoutrave0d-22&linkId=70d90fafa6de35ea2947694931028d21&ref_=as_li_ss_tl',

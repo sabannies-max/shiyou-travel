@@ -136,8 +136,8 @@ const PLACE_GUIDE = {
    }
   ],
   "note": {
-   "en": "Book the hostel pub crawl!",
-   "ja": "ホステルのpub crawl を予約!"
+   "en": "If you’d like to meet people, check whether your hostel organises a group night out.",
+   "ja": "旅仲間と交流したいなら、宿の飲み歩きイベントもチェックしてみてね。"
   },
   "skip": {
    "en": "",
@@ -249,8 +249,8 @@ const PLACE_GUIDE = {
    }
   ],
   "note": {
-   "en": "If you are not confident riding, do not drive Ha Giang yourself. The easy riders were very safe — I never felt scared!",
-   "ja": "運転に自信がなければハザンを自分で運転しないこと。イージーライダーはとても安全で怖い思いはしなかったです！"
+   "en": "If you’re not confident riding, don’t drive the Ha Giang Loop yourself. I personally felt comfortable with my easy rider, but that doesn’t make the route risk-free.",
+   "ja": "運転に自信がなければ、ハザンループを自分で運転しないでね。私自身はイージーライダーの運転で安心して過ごせたけど、事故の危険がないわけではありません。"
   },
   "skip": {
    "en": "",
@@ -275,15 +275,15 @@ const PLACE_GUIDE = {
    },
    {
     "t": {
-     "ja": "東南アジア最高のコスパ飯",
-     "en": "The best-value food in Southeast Asia"
+     "ja": "手頃な価格のローカル料理",
+     "en": "Affordable local food"
     },
     "q": "Hoi An food"
    },
    {
     "t": {
-     "ja": "世界格安のオーダーメイド洋服と小物",
-     "en": "Made-to-order clothes and small goods, the cheapest in the world"
+     "ja": "オーダーメイドの服や小物の料金を比較",
+     "en": "Compare prices for made-to-order clothes and accessories"
     },
     "q": "Hoi An tailor"
    },
@@ -296,8 +296,8 @@ const PLACE_GUIDE = {
    }
   ],
   "note": {
-   "en": "Great for anyone who is tired, too! Rent a bicycle, get clothes made, and even four days of doing nothing is fun.",
-   "ja": "疲れている人にもオススメ！自転車を借りて、服を仕立てて、4日間何もしなくても楽しめます"
+   "en": "If you need a break, rent a bicycle, get some clothes made or simply enjoy a few slow days.",
+   "ja": "少し休みたい人にもおすすめ！自転車で街を巡ったり、服を仕立てたり、何もしない日を楽しんでもいいよ。"
   },
   "skip": {
    "en": "",
@@ -442,8 +442,8 @@ const PLACE_GUIDE = {
    }
   ],
   "note": {
-   "en": "Sunrise at Angkor Wat isn’t guaranteed to be beautiful, but it is absolutely worth going! Maybe even ride around by scooter on your own?",
-   "ja": "アンコールワットの日の出は綺麗に見れるとは限らないけど、行く価値絶対にあり！バイクで一人で回ってもいいかも？"
+   "en": "A clear sunrise isn’t guaranteed, but I’d still make time for Angkor Wat. Plan how to get around the temples before you go.",
+   "ja": "きれいな朝日が見られるとは限らないけど、アンコールワットはぜひ訪れてほしい場所。遺跡を巡る移動手段も事前に考えておいてね。"
   },
   "skip": {
    "en": "",

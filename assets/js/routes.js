@@ -93,14 +93,14 @@ const EUROPE_ROUTES = [
     en: {
       name: 'Dublin to the west coast',
       country: 'Ireland',
-      desc: 'Fine even if the language barrier scares you! The people are so kind, and enjoying the pubs is a must!',
-      note: 'Book the hostel pub crawl!'
+      desc: 'If you’re nervous about the language barrier, Dublin is worth considering. I loved the friendly atmosphere and the pub culture.',
+      note: 'If you’d like to meet people, check whether your hostel organises a group night out.'
     },
     ja: {
       name: 'ダブリンから西海岸へ',
       country: 'アイルランド',
-      desc: '言語の壁が怖い方でも大丈夫！みんな優しいお国柄で、パブを堪能するのは外せない！',
-      note: 'ホステルのpub crawl を予約!'
+      desc: '言葉の壁が不安な人も、ダブリンを候補に入れてみてね。親しみやすい雰囲気とパブ文化が魅力でした。',
+      note: '旅仲間と交流したいなら、宿の飲み歩きイベントもチェックしてみてね。'
     }
   },
   {
@@ -136,14 +136,14 @@ const ASIA_ROUTES = [
     en: {
       name: 'Northern Thailand',
       country: 'Thailand',
-      desc: 'A very gentle place for a first solo trip. You can meet elephants, get around within walking distance, find plenty of cafés, and the hostel culture makes friends for you.',
+      desc: 'Northern Thailand is a welcoming option for a first solo trip: cafés, walkable areas, elephant experiences and hostels where you can meet other travellers.',
       note: 'Pai is for people who want to party.',
       dos: ['Take the slow boat to Laos']
     },
     ja: {
       name: 'タイ北部',
       country: 'タイ',
-      desc: '初めての一人旅に、とても優しい場所、ゾウに会えたり、徒歩範囲での移動が可能、沢山のカフェ、勝手に友達ができるホステル文化です',
+      desc: 'タイ北部は初めての一人旅にもおすすめ。歩いて回れるエリアやカフェ、ゾウと出会える体験、旅仲間と交流しやすいホステルがあります。',
       note: 'パイはパーティーをしたい方向けです',
       dos: ['ラオスへスローボートで行く']
     }
@@ -158,13 +158,13 @@ const ASIA_ROUTES = [
       name: 'Northern Vietnam loop',
       country: 'Vietnam',
       desc: 'The hardest and best route I have done. Three to four days through limestone mountains on the back of a bike, then rice terraces and the quiet of Ninh Binh to recover.',
-      note: 'If you are not confident riding, do not drive Ha Giang yourself. The easy riders were very safe — I never felt scared!'
+      note: 'If you’re not confident riding, don’t drive the Ha Giang Loop yourself. I personally felt comfortable with my easy rider, but that doesn’t make the route risk-free.'
     },
     ja: {
       name: 'ベトナム北部ループ',
       country: 'ベトナム',
       desc: 'バイクの後ろに乗ってベトナムの田舎を3〜4日回ります！グループでパーティーをしたり、美味しい伝統料理を食べたり人生を変える経験です。',
-      note: '運転に自信がなければハザンを自分で運転しないこと。イージーライダーはとても安全で怖い思いはしなかったです！'
+      note: '運転に自信がなければ、ハザンループを自分で運転しないでね。私自身はイージーライダーの運転で安心して過ごせたけど、事故の危険がないわけではありません。'
     }
   },
   {
@@ -176,14 +176,14 @@ const ASIA_ROUTES = [
     en: {
       name: 'Central Vietnam',
       country: 'Vietnam',
-      desc: 'Lantern-lit old town, a beach fifteen minutes away, and the best food-per-yen in Southeast Asia. You can have made-to-order clothes and accessories for less than anywhere in the world.',
-      note: 'Great for anyone who is tired, too! Rent a bicycle, get clothes made, and even four days of doing nothing is fun.'
+      desc: 'Lantern-lit streets, a beach about fifteen minutes away, affordable food and made-to-order clothes and accessories. Hoi An is a lovely place to slow down.',
+      note: 'If you need a break, rent a bicycle, get some clothes made or simply enjoy a few slow days.'
     },
     ja: {
       name: 'ベトナム中部',
       country: 'ベトナム',
-      desc: 'ランタンの旧市街、15分でビーチ、東南アジア最高のコスパ飯。世界格安のオーダーメイド洋服と小物が作れちゃいます',
-      note: '疲れている人にもオススメ！自転車を借りて、服を仕立てて、4日間何もしなくても楽しめます'
+      desc: 'ランタンが灯る旧市街、約15分で行けるビーチ、手頃な食事やオーダーメイドの服・小物。ホイアンはのんびり過ごすのにぴったりです。',
+      note: '少し休みたい人にもおすすめ！自転車で街を巡ったり、服を仕立てたり、何もしない日を楽しんでもいいよ。'
     }
   },
   {
@@ -195,13 +195,13 @@ const ASIA_ROUTES = [
     en: {
       name: 'Laos, slowly',
       country: 'Laos',
-      desc: 'At the end of the slow boat, enjoy a lovely mix of French and Lao streets! And the waterfalls are packed with things to see!',
+      desc: 'At the end of the slow boat journey, explore Luang Prabang’s mix of Lao and French-influenced architecture and make time for the waterfalls.',
       note: 'Take the two-day slow boat in if you have the time. It is not just transport but a trip in itself, and you get to meet lots of people.'
     },
     ja: {
       name: 'ラオスをゆっくり',
       country: 'ラオス',
-      desc: 'スローボートの終点でフランスとラオスの街並みの可愛いコンビネーションが堪能できます！滝は見どころ沢山！',
+      desc: 'スローボートの終点、ルアンパバーンでは、ラオスとフランスの文化が混ざった街並みを楽しめます。滝を見に行く時間も作ってみてね。',
       note: '時間があるなら2日間のスローボートで。移動ではなく、それ自体が旅になり、沢山の人に会うことができます。'
     }
   },
@@ -214,13 +214,13 @@ const ASIA_ROUTES = [
     en: {
       name: 'Bangkok to the islands',
       country: 'Thailand',
-      desc: 'The cheapest place in the world to get your diving licence — the island where you suddenly realise you\'ve stayed three weeks!',
+      desc: 'An island worth considering for affordable diving courses — the kind of place where you suddenly realise you’ve stayed three weeks!',
       note: 'I really recommend doing the Open Water course — it makes it easy to make friends too!'
     },
     ja: {
       name: 'バンコクから島へ',
       country: 'タイ',
-      desc: 'ダイビングのライセンスが世界で一番安い場所。気づいたら3週間いる島です！',
+      desc: 'ダイビングの資格を予算を抑えて取りたい人におすすめ。気づいたら3週間も滞在してしまうような島です！',
       note: 'オープンウォーターを取るのがとてもお勧め、友達も作りやすいです！'
     }
   },
@@ -233,13 +233,13 @@ const ASIA_ROUTES = [
     en: {
       name: 'Bali & the islands east',
       country: 'Indonesia',
-      desc: 'If you go to Bali, please go somewhere other than Kuta too! Kuta is the biggest tourist spot, so everything is expensive and it isn\'t very safe. Go without a fixed plan and take the slow boat to where you\'re heading — it\'s the easiest way to travel without worrying about time!',
+      desc: 'If you visit Bali, explore beyond Kuta too. Tourist areas can be more expensive and busy. If your schedule allows, compare boat routes and leave some time to explore at your own pace.',
       note: 'Penida roads are genuinely rough — hire a driver for the day instead of a scooter.'
     },
     ja: {
       name: 'バリと東の島々',
       country: 'インドネシア',
-      desc: 'バリに行ったらクタ以外の場所にも行ってください！クタは一番の観光地なので全てが高く治安もあまり良くありません。予定を立てずに行って、スローボートで目的地に行くのが一番時間を気にせずに行きやすいです！',
+      desc: 'バリに行くならクタ以外の場所にも足を延ばしてみてね。観光地は混みやすく、料金も高いことがあります。時間に余裕があれば、船のルートを比較しながら自分のペースで旅しよう。',
       note: 'ペニダの道は本当に悪いので、バイクではなく1日ドライバーを雇うこと。'
     }
   },
@@ -252,15 +252,15 @@ const ASIA_ROUTES = [
     en: {
       name: 'Angkor and south',
       country: 'Cambodia',
-      desc: 'Sunrise at Angkor Wat is stunning! Even if you miss it, the people of Cambodia are so kind! Pay a local guide privately and you\'ll have a really great experience.',
-      note: 'Sunrise at Angkor Wat isn’t guaranteed to be beautiful, but it is absolutely worth going! Maybe even ride around by scooter on your own?',
+      desc: 'Sunrise at Angkor Wat is a highlight. I enjoyed meeting people in Cambodia, and hiring a local guide is a great way to learn more about the places you visit.',
+      note: 'A clear sunrise isn’t guaranteed, but I’d still make time for Angkor Wat. Plan how to get around the temples before you go.',
       dos: ['Café culture', 'Croissant and iced coffee, most mornings', 'Lunch for next to nothing']
     },
     ja: {
       name: 'アンコールから南へ',
       country: 'カンボジア',
-      desc: 'アンコールワットの朝日は絶景！見れなくてもカンボジアの人たちはとても優しいです！個人でお金を払ってツアーガイドをローカルの人に頼んだら、とてもいい経験ができます。',
-      note: 'アンコールワットの日の出は綺麗に見れるとは限らないけど、行く価値絶対にあり！バイクで一人で回ってもいいかも？',
+      desc: 'アンコールワットの朝日は見どころの一つ。カンボジアでの人との出会いも素敵でした。現地ガイドに案内してもらうと、訪れる場所をもっと深く知ることができるよ。',
+      note: 'きれいな朝日が見られるとは限らないけど、アンコールワットはぜひ訪れてほしい場所。遺跡を巡る移動手段も事前に考えておいてね。',
       dos: ['カフェ文化', 'ほぼ毎朝、クロワッサンとアイスコーヒー', 'ほとんどお金のかからないランチ']
     }
   }

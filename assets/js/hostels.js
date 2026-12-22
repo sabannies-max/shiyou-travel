@@ -65,8 +65,8 @@ const STAYS = [
     name: 'From P', city: 'Hakuba', country: 'Japan',
     kind: 'glamping', stayed: true, solo: null, rating: '', price: '', url: '',
     lat: 36.6950, lon: 137.8490,
-    en: { note: 'The views are stunning, and getting around is easy. Hot springs, saunas, skiing, restaurants and bars — everything is there.' },
-    ja: { note: '景色が本当にきれいで、アクセスもすごくいいです。温泉もサウナもスキーも、飲食店もバーもあります。' }
+    en: { note: 'Beautiful views and easy access to hot springs, saunas, skiing, restaurants and bars.' },
+    ja: { note: '景色が本当にきれいで、温泉やサウナ、スキー、飲食店やバーにもアクセスしやすかったです。' }
   },
   {
     /* Added 2026-10-17 — she stayed here (Mie trip, Aug 2023). Coordinates approx. (Ago Bay, Shima). */

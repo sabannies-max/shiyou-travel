@@ -25,17 +25,17 @@ const DESTINATIONS = [
     seasons: ['winter', 'autumn'],
     en: {
       name: 'Chiang Mai', country: 'Thailand',
-      blurb: 'The softest possible landing for a first solo trip. Rental bikes are everywhere even without a scooter, a walkable old city, cafés you can relax alone in, and a hostel scene that makes friends for you.',
+      blurb: 'A gentle place to start solo travelling: a walkable old city, rental bicycles, cafés where you can relax on your own and hostels where you can meet people.',
       daily: '¥6,000–9,000', transport: 'Very easy', accom: 'Social hostels & guesthouses',
       route: 'Chiang Mai → Chiang Rai → Pai', best: 'Nov–Feb (cool, dry)',
-      verdict: 'If you have never travelled alone before, start here. It is a city that is very easy to get around on your own, and cheap.'
+      verdict: 'If this is your first solo trip, Chiang Mai is a good place to consider. Getting around is relatively easy and you can keep your budget modest.'
     },
     ja: {
       name: 'チェンマイ', country: 'タイ',
-      blurb: '初めての一人旅に、これ以上ないやさしい場所です。バイクがなくてもレンタル自転車が沢山あり、歩ける旧市街、一人でもリラックスできるカフェ、勝手に友達ができるホステル文化。',
-      daily: '6,000〜9,000円', transport: 'とても簡単', accom: '人との出会いホステル・ゲストハウス',
+      blurb: '初めての一人旅におすすめ。歩いて回れる旧市街、自転車レンタル、一人でのんびりできるカフェ、旅仲間と出会えるホステルが魅力です。',
+      daily: '6,000〜9,000円', transport: 'とても簡単', accom: '交流しやすいホステル・ゲストハウス',
       route: 'チェンマイ → チェンライ → パーイ', best: '11〜2月（涼しく乾燥）',
-      verdict: '一人旅が初めてなら、まずここ。一人でもとても行きやすく安い都市です'
+      verdict: '初めての一人旅なら、チェンマイを候補に入れてみてね。一人でも比較的移動しやすく、予算を抑えやすい街です。'
     }
   },
   {
@@ -51,14 +51,14 @@ const DESTINATIONS = [
       blurb: 'Three to four days riding on the back of a bike through the Vietnamese countryside! Parties with the group, delicious traditional food — a life-changing experience.',
       daily: '¥5,000–8,000', transport: 'Hard — easy rider recommended', accom: 'Homestays',
       route: 'Hanoi → Ha Giang → Dong Van → Meo Vac', best: 'Sep–Nov (rice terraces, dry roads)',
-      verdict: 'If you are not confident riding, do not drive Ha Giang yourself. The easy riders were very safe — I never felt scared!'
+      verdict: 'If you’re not confident riding, don’t drive the Ha Giang Loop yourself. I personally felt comfortable with my easy rider, but that doesn’t make the route risk-free.'
     },
     ja: {
       name: 'ハザン・ループ', country: 'ベトナム',
       blurb: 'バイクの後ろに乗ってベトナムの田舎を3〜4日回ります！グループでパーティーをしたり、美味しい伝統料理を食べたり人生を変える経験です。',
       daily: '5,000〜8,000円', transport: '難しい（イージーライダー推奨）', accom: 'ホームステイ',
       route: 'ハノイ → ハザン → ドンヴァン → メオヴァック', best: '9〜11月（棚田・乾いた道）',
-      verdict: '運転に自信がなければハザンを自分で運転しないこと。イージーライダーはとても安全で怖い思いはしなかったです！'
+      verdict: '運転に自信がなければ、ハザンループを自分で運転しないでね。私自身はイージーライダーの運転で安心して過ごせたけど、事故の危険がないわけではありません。'
     }
   },
   {
@@ -71,17 +71,17 @@ const DESTINATIONS = [
     seasons: ['spring', 'summer'],
     en: {
       name: 'Hoi An', country: 'Vietnam',
-      blurb: 'Lantern-lit old town, a beach fifteen minutes away, and the best food-per-yen in Southeast Asia. You can have made-to-order clothes and accessories for less than anywhere in the world.',
+      blurb: 'Lantern-lit streets, a beach about fifteen minutes away, affordable food and made-to-order clothes and accessories. Hoi An is a lovely place to slow down.',
       daily: '¥5,000–8,000', transport: 'Easy', accom: 'Family homestays with pools',
       route: 'Da Nang → Hoi An → Hue', best: 'Feb–May (before the rain)',
-      verdict: 'Great for anyone who is tired, too! Rent a bicycle, get clothes made, and even four days of doing nothing is fun.'
+      verdict: 'If you need a break, rent a bicycle, get some clothes made or simply enjoy a few slow days.'
     },
     ja: {
       name: 'ホイアン', country: 'ベトナム',
-      blurb: 'ランタンの旧市街、15分でビーチ、東南アジア最高のコスパ飯。世界格安のオーダーメイド洋服と小物が作れちゃいます',
+      blurb: 'ランタンが灯る旧市街、約15分で行けるビーチ、手頃な食事やオーダーメイドの服・小物。ホイアンはのんびり過ごすのにぴったりです。',
       daily: '5,000〜8,000円', transport: '簡単', accom: 'プール付き家族経営ホームステイ',
       route: 'ダナン → ホイアン → フエ', best: '2〜5月（雨季の前）',
-      verdict: '疲れている人にもオススメ！自転車を借りて、服を仕立てて、4日間何もしなくても楽しめます'
+      verdict: '少し休みたい人にもおすすめ！自転車で街を巡ったり、服を仕立てたり、何もしない日を楽しんでもいいよ。'
     }
   },
   {
@@ -94,14 +94,14 @@ const DESTINATIONS = [
     seasons: ['winter', 'autumn'],
     en: {
       name: 'Luang Prabang', country: 'Laos',
-      blurb: 'At the end of the slow boat, enjoy a lovely mix of French and Lao streets! And the waterfalls are packed with things to see!',
+      blurb: 'At the end of the slow boat journey, explore Luang Prabang’s mix of Lao and French-influenced architecture and make time for the waterfalls.',
       daily: '¥6,000–9,000', transport: 'Moderate — slow boat or short flight', accom: 'Riverside guesthouses',
       route: 'Luang Prabang → Vang Vieng', best: 'Nov–Feb (dry, cool nights)',
       verdict: 'Take the two-day slow boat in if you have the time. It is not just transport but a trip in itself, and you get to meet lots of people.'
     },
     ja: {
       name: 'ルアンパバーン', country: 'ラオス',
-      blurb: 'スローボートの終点でフランスとラオスの街並みの可愛いコンビネーションが堪能できます！滝は見どころ沢山！',
+      blurb: 'スローボートの終点、ルアンパバーンでは、ラオスとフランスの文化が混ざった街並みを楽しめます。滝を見に行く時間も作ってみてね。',
       daily: '6,000〜9,000円', transport: '普通（スローボートか短距離フライト）', accom: '川沿いのゲストハウス',
       route: 'ルアンパバーン → バンビエン', best: '11〜2月（乾季・涼しい夜）',
       verdict: '時間があるなら2日間のスローボートで。移動ではなく、それ自体が旅になり、沢山の人に会うことができます。'
@@ -117,17 +117,17 @@ const DESTINATIONS = [
     seasons: ['summer', 'spring'],
     en: {
       name: 'Koh Tao', country: 'Thailand',
-      blurb: 'The cheapest place in the world to get your diving licence — the island where you suddenly realise you\'ve stayed three weeks!',
+      blurb: 'An island worth considering for affordable diving courses — the kind of place where you suddenly realise you’ve stayed three weeks!',
       daily: '¥7,000–11,000', transport: 'Moderate — night boat or ferry', accom: 'Dive school dorms',
       route: 'Bangkok → Chumphon → Koh Tao', best: 'Mar–Sep (best visibility)',
-      verdict: 'The cheapest place in the world to get your diving certification, and an island that competes for the top spot among all the islands I have been to.'
+      verdict: 'One of my favourite islands I’ve visited, and a place to compare prices for diving certification.'
     },
     ja: {
       name: 'タオ島', country: 'タイ',
-      blurb: 'ダイビングのライセンスが世界で一番安い場所。気づいたら3週間いる島です！',
+      blurb: 'ダイビングの資格を予算を抑えて取りたい人におすすめ。気づいたら3週間も滞在してしまうような島です！',
       daily: '7,000〜11,000円', transport: '普通（ナイトボート・フェリー）', accom: 'ダイブスクールのドミトリー',
       route: 'バンコク → チュムポン → タオ島', best: '3〜9月（透明度が最高）',
-      verdict: 'ダイビング資格を取るのが世界で一番安い場所、私が行った島の中でトップを競う島です'
+      verdict: '私が訪れた島の中でも特にお気に入り。ダイビング資格の料金を比較したい人にもおすすめです。'
     }
   },
   {
@@ -209,15 +209,15 @@ const DESTINATIONS = [
     seasons: ['summer', 'winter'],
     en: {
       name: 'Bali & Nusa Penida', country: 'Indonesia',
-      blurb: 'If you go to Bali, please go somewhere other than Kuta too! Kuta is the biggest tourist spot, so everything is expensive and it isn\'t very safe. Go without a fixed plan and take the slow boat to where you\'re heading — it\'s the easiest way to travel without worrying about time!',
-      daily: '¥8,000–14,000', transport: 'Moderate — fast boat, scooter needed', accom: 'Ubud homestays, Penida guesthouses',
+      blurb: 'If you visit Bali, explore beyond Kuta too. Tourist areas can be more expensive and busy. If your schedule allows, compare boat routes and leave some time to explore at your own pace.',
+      daily: '¥8,000–14,000', transport: 'Moderate — boat and local transport', accom: 'Ubud homestays, Penida guesthouses',
       route: 'Ubud → Nusa Penida → Lombok', best: 'Apr–Oct (dry season)',
       verdict: 'Penida roads are genuinely rough — hire a driver for the day instead of a scooter.'
     },
     ja: {
       name: 'バリ島＆ヌサペニダ', country: 'インドネシア',
-      blurb: 'バリに行ったらクタ以外の場所にも行ってください！クタは一番の観光地なので全てが高く治安もあまり良くありません。予定を立てずに行って、スローボートで目的地に行くのが一番時間を気にせずに行きやすいです！',
-      daily: '8,000〜14,000円', transport: '普通（ファストボート・バイク必須）', accom: 'ウブドのホームステイ、ペニダのゲストハウス',
+      blurb: 'バリに行くならクタ以外の場所にも足を延ばしてみてね。観光地は混みやすく、料金も高いことがあります。時間に余裕があれば、船のルートを比較しながら自分のペースで旅しよう。',
+      daily: '8,000〜14,000円', transport: '普通（船と現地の移動手段）', accom: 'ウブドのホームステイ、ペニダのゲストハウス',
       route: 'ウブド → ヌサペニダ → ロンボク', best: '4〜10月（乾季）',
       verdict: 'ペニダの道は本当に悪いので、バイクではなく1日ドライバーを雇うこと。'
     }
@@ -232,14 +232,14 @@ const DESTINATIONS = [
     seasons: ['winter', 'autumn'],
     en: {
       name: 'Colmar & Strasbourg', country: 'France',
-      blurb: 'Storybook Alsace. Expensive, extremely safe, and the easiest place on this list to travel alone as a woman without thinking about it once.',
+      blurb: 'Alsace feels like a storybook. It costs more than some destinations, but I found it relatively easy and comfortable to explore on my own.',
       daily: '¥18,000–26,000', transport: 'Very easy — trains everywhere', accom: 'Small hotels in the old town',
       route: 'Strasbourg → Colmar → Riquewihr', best: 'Dec (Christmas markets) or Sep',
       verdict: 'Go in December for the markets, or September for the wine harvest. Avoid August — it is hot and full.'
     },
     ja: {
       name: 'コルマール＆ストラスブール', country: 'フランス',
-      blurb: '絵本のようなアルザス。高いけれど圧倒的に安全で、女性が一人でいることを一度も意識せずに済む場所。',
+      blurb: '絵本のようなアルザス。旅費は高めだけど、私自身は一人でも比較的移動しやすく、落ち着いて過ごせました。',
       daily: '18,000〜26,000円', transport: 'とても簡単（鉄道網が充実）', accom: '旧市街の小さなホテル',
       route: 'ストラスブール → コルマール → リクヴィル', best: '12月（クリスマスマーケット）か9月',
       verdict: '12月のマーケットか、9月の収穫期に。8月は暑くて混むので避けて。'
@@ -255,17 +255,17 @@ const DESTINATIONS = [
     seasons: ['summer', 'spring'],
     en: {
       name: 'Dublin', country: 'Ireland',
-      blurb: 'Fine even if the language barrier scares you! The people are so kind, and enjoying the pubs is a must!',
+      blurb: 'If you’re nervous about the language barrier, Dublin is worth considering. I loved the friendly atmosphere and the pub culture.',
       daily: '¥16,000–24,000', transport: 'Easy', accom: 'Central hostels & B&Bs',
       route: 'Dublin → Galway → Cliffs of Moher', best: 'May–Sep (long evenings)',
-      verdict: 'Book the hostel pub crawl!'
+      verdict: 'If you’d like to meet people, check whether your hostel organises a group night out.'
     },
     ja: {
       name: 'ダブリン', country: 'アイルランド',
-      blurb: '言語の壁が怖い方でも大丈夫！みんな優しいお国柄で、パブを堪能するのは外せない！',
+      blurb: '言葉の壁が不安な人も、ダブリンを候補に入れてみてね。親しみやすい雰囲気とパブ文化が魅力でした。',
       daily: '16,000〜24,000円', transport: '簡単', accom: '中心部のホステル・B&B',
       route: 'ダブリン → ゴールウェイ → モハーの断崖', best: '5〜9月（夜が長い）',
-      verdict: 'ホステルのpub crawl を予約!'
+      verdict: '旅仲間と交流したいなら、宿の飲み歩きイベントもチェックしてみてね。'
     }
   },
   {
@@ -278,17 +278,17 @@ const DESTINATIONS = [
     seasons: ['winter', 'autumn'],
     en: {
       name: 'Siem Reap', country: 'Cambodia',
-      blurb: 'Sunrise at Angkor Wat is stunning! Even if you miss it, the people of Cambodia are so kind! Pay a local guide privately and you\'ll have a really great experience.',
+      blurb: 'Sunrise at Angkor Wat is a highlight. I enjoyed meeting people in Cambodia, and hiring a local guide is a great way to learn more about the places you visit.',
       daily: '¥6,000–10,000', transport: 'Easy — tuk-tuk everywhere', accom: 'Guesthouses with pools',
       route: 'Siem Reap → Battambang → Phnom Penh', best: 'Nov–Feb (dry, cooler)',
-      verdict: 'Sunrise at Angkor Wat isn’t guaranteed to be beautiful, but it is absolutely worth going! Maybe even ride around by scooter on your own?'
+      verdict: 'A clear sunrise isn’t guaranteed, but I’d still make time for Angkor Wat. Plan how to get around the temples before you go.'
     },
     ja: {
       name: 'シェムリアップ', country: 'カンボジア',
-      blurb: 'アンコールワットの朝日は絶景！見れなくてもカンボジアの人たちはとても優しいです！個人でお金を払ってツアーガイドをローカルの人に頼んだら、とてもいい経験ができます。',
+      blurb: 'アンコールワットの朝日は見どころの一つ。カンボジアでの人との出会いも素敵でした。現地ガイドに案内してもらうと、訪れる場所をもっと深く知ることができるよ。',
       daily: '6,000〜10,000円', transport: '簡単（トゥクトゥク）', accom: 'プール付きゲストハウス',
       route: 'シェムリアップ → バタンバン → プノンペン', best: '11〜2月（乾季・涼しい）',
-      verdict: 'アンコールワットの日の出は綺麗に見れるとは限らないけど、行く価値絶対にあり！バイクで一人で回ってもいいかも？'
+      verdict: 'きれいな朝日が見られるとは限らないけど、アンコールワットはぜひ訪れてほしい場所。遺跡を巡る移動手段も事前に考えておいてね。'
     }
   },
   /* DRAFT — added from your Izmit photos (Jun 2025), not your words yet.

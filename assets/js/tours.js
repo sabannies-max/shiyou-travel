@@ -59,10 +59,10 @@ const TOURS = [
     price: '', nights: '1–2 nights',
     en: { name: 'Khao Sok Smiley Lakehouse', where: 'Khao Sok, Thailand', kind: 'Floating lakehouse',
       what: 'Floating bungalows on Cheow Lan Lake inside Khao Sok National Park.',
-      why: 'You sleep on the water with no road, no wifi and no way to leave until the longtail comes back. That is the whole point of it.' },
+      why: 'A night on the water is part of the experience. Before booking, check boat transfer times, connectivity and what facilities are available.' },
     ja: { name: 'Khao Sok Smiley Lakehouse', where: 'カオソック（タイ）', kind: 'レイクハウス',
       what: 'カオソック国立公園、チャオラン湖に浮かぶ水上バンガロー。',
-      why: '水の上で眠り、道もWi-Fiもなく、迎えのロングテールが来るまで出られません。それこそがこの場所の価値です。' }
+      why: '水の上で一晩過ごすのが魅力。予約前に船の送迎時間、通信環境、利用できる設備を確認してね。' }
   },
   {
     id: 'slowboat', region: 'laos', url: '',
