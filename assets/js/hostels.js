@@ -208,7 +208,7 @@ const STAYS = [
     en: { note: '' }, ja: { note: '' }
   },
   {
-    name: "Good People Design Hostel", "lat":44.823502,"lon":20.462769,"coordinateSource":"https://yandex.com/maps/10522/belgrade/house/ZkkYcgFiTkMOQFpufXRzcnljZg%3D%3D/", "bookingUrl":"https://www.hostelworld.com/hostels/p/296454/good-people-design-hostel/","hostelworldAffiliate":"https://hostelworld.prf.hn/click/camref:1011l5R6LD/destination:https%3A%2F%2Fwww.hostelworld.com%2Fhostels%2Fp%2F296454%2Fgood-people-design-hostel%2F","bookingProvider":"Hostelworld", city: "Belgrade", country: "Serbia",
+    name: "Good People Design Hostel", photo: {"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Good_People_Design_Hostel.jpg/960px-Good_People_Design_Hostel.jpg","source":"https://commons.wikimedia.org/wiki/File:Good_People_Design_Hostel.jpg","author":"Александр Сигачёв","license":"CC0 1.0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","width":960,"height":720,"altEn":"Hostel photo (2026)","altJa":"宿の写真（2026年）"}, "lat":44.823502,"lon":20.462769,"coordinateSource":"https://yandex.com/maps/10522/belgrade/house/ZkkYcgFiTkMOQFpufXRzcnljZg%3D%3D/", "bookingUrl":"https://www.hostelworld.com/hostels/p/296454/good-people-design-hostel/","hostelworldAffiliate":"https://hostelworld.prf.hn/click/camref:1011l5R6LD/destination:https%3A%2F%2Fwww.hostelworld.com%2Fhostels%2Fp%2F296454%2Fgood-people-design-hostel%2F","bookingProvider":"Hostelworld", city: "Belgrade", country: "Serbia",
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
     en: { note: '' }, ja: { note: '' }
   },
