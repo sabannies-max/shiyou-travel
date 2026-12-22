@@ -41,7 +41,7 @@ function renderTours() {
   const L = tLang();
   const list = tourRegion ? shownTours().filter(function (t) { return t.region === tourRegion; }) : shownTours();
 
-  const whyLabel  = L === 'ja' ? 'なぜここか' : 'Why this one';
+  const whyLabel  = L === 'ja' ? 'おすすめする理由' : 'Why I recommend it';
   const bookLabel = L === 'ja' ? 'サイトを見る' : 'Visit their site';
   const draftLabel = L === 'ja' ? '要確認' : 'Needs your check';
 

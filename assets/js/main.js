@@ -33,7 +33,7 @@ const DESTINATIONS = [
     ja: {
       name: 'チェンマイ', country: 'タイ',
       blurb: '初めての一人旅に、これ以上ないやさしい場所です。バイクがなくてもレンタル自転車が沢山あり、歩ける旧市街、一人でもリラックスできるカフェ、勝手に友達ができるホステル文化。',
-      daily: '6,000〜9,000円', transport: 'とても簡単', accom: 'ソーシャルホステル・ゲストハウス',
+      daily: '6,000〜9,000円', transport: 'とても簡単', accom: '人との出会いホステル・ゲストハウス',
       route: 'チェンマイ → チェンライ → パーイ', best: '11〜2月（涼しく乾燥）',
       verdict: '一人旅が初めてなら、まずここ。一人でもとても行きやすく安い都市です'
     }
@@ -440,9 +440,9 @@ const QUESTIONS = [
     en: { q: 'What do you want this trip to feel like?', hint: 'Pick the one you would choose on a bad week.' },
     ja: { q: 'どんな旅にしたいですか？', hint: '' },
     options: [
-      { value: 'chill',     en: ['Slow and quiet', 'Cafés, long walks, nowhere to be'],       ja: ['ゆっくり静か', 'カフェ、散歩、予定詰め込まない'] },
-      { value: 'social',    en: ['People and nights out', 'Hostels, dive schools, new friends'], ja: ['ソーシャル', 'ホステル、ダイビング、新しい友達作り'] },
-      { value: 'adventure', en: ['Something that scares me', 'Mountains, bikes, water, effort'], ja: ['冒険', '山、バイク、海、体を動かす'] },
+      { value: 'chill',     en: ['Slow and quiet', 'Cafés, long walks, no rush'],       ja: ['ゆっくり静か', 'カフェや散歩、予定を詰め込まない旅'] },
+      { value: 'social',    en: ['People and nights out', 'Hostels, dive schools, new friends'], ja: ['人との出会い', 'ホステル、ダイビング、新しい友達作り'] },
+      { value: 'adventure', en: ['Something a little adventurous', 'Mountains, bikes, water, effort'], ja: ['冒険', '山、バイク、海、体を動かす'] },
       { value: 'culture',   en: ['History and food', 'Temples, markets, eating everything'],   ja: ['歴史と食', '寺院、市場、食べ歩き'] }
     ]
   },
@@ -451,7 +451,7 @@ const QUESTIONS = [
     en: { q: 'Have you travelled alone before?', hint: 'Be honest — this changes the recommendation the most.' },
     ja: { q: '一人旅の経験はありますか？', hint: '' },
     options: [
-      { value: 'first',       en: ['This would be my first', 'I want somewhere forgiving'],   ja: ['今回が初めて', '失敗しにくい場所がいい'] },
+      { value: 'first',       en: ['This would be my first', 'Somewhere easy to get around'],   ja: ['今回が初めて', '初めてでも移動しやすい場所がいい'] },
       { value: 'some',        en: ['One or two trips', 'I can handle an airport alone'],       ja: ['1〜2回ある', '空港は一人で大丈夫'] },
       { value: 'experienced', en: ['Many — I want harder', 'Give me something with friction'], ja: ['何度もある', 'もっと冒険に出たい'] }
     ]

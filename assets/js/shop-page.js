@@ -73,7 +73,7 @@ function renderShopItems() {
   const L = sLang();
   const list = shopCategory ? SHOP_ITEMS.filter(function (t) { return t.category === shopCategory; }) : SHOP_ITEMS;
 
-  const whyLabel  = L === 'ja' ? '私からひとこと' : 'A word from me';
+  const whyLabel  = L === 'ja' ? '私からひとこと' : 'My tip';
   const buyLabel  = L === 'ja' ? 'サイトを見る' : 'Visit site';
   const draftLabel = L === 'ja' ? 'リンク未設定' : 'Link unavailable';
   const checkLabel = L === 'ja' ? '要確認' : 'Details to confirm';
