@@ -2698,7 +2698,34 @@ body[class*="page-"] a.cl-film__main, body[class*="page-"] a.cl-film__main:hover
 .shop-nav__btn:nth-child(2) .shop-nav__n { background: #C2185B; }
 .shop-nav__btn:nth-child(3) .shop-nav__n { background: #4E7A1E; }
 .shop-nav__btn:nth-child(4) .shop-nav__n { background: var(--trust); }
+.shop-nav__btn:nth-child(5) .shop-nav__n { background: var(--ink); }
 body[class*="page-"] a.shop-nav__btn, body[class*="page-"] a.shop-nav__btn:hover { color: var(--ink); }
+
+/* Becoming 2027 digital journals on How to travel? (2026-12-25) */
+.b27-section { background: var(--paper-2); border-top: 1px solid var(--paper-3); border-bottom: 1px solid var(--paper-3); }
+.b27-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.75rem; }
+.b27-card { background: var(--paper); border: 1px solid var(--paper-3); border-radius: 16px; padding: 1.35rem; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+.b27-card--featured { border: 2px solid var(--ink); box-shadow: 0 10px 24px rgba(122, 19, 64, 0.08); }
+.b27-badge { display: inline-block; font-family: var(--font-label); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; padding: .25rem .6rem; border-radius: 999px; background: var(--paper-3); color: var(--ink); margin-bottom: .75rem; width: fit-content; }
+.b27-card--featured .b27-badge { background: var(--ink); color: var(--paper); }
+.b27-title { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.25; color: var(--ink); margin: 0 0 .5rem; }
+.b27-price { font-family: var(--font-label); font-size: 1.2rem; font-weight: 500; color: var(--ink); margin: .25rem 0 .85rem; }
+.b27-price small { color: var(--ink-soft); font-size: .82rem; font-weight: 400; margin-left: .4rem; }
+.b27-desc { font-size: .92rem; line-height: 1.6; color: var(--ink-soft); margin: 0 0 1rem; }
+.b27-list { list-style: none; padding: 0; margin: 0 0 1.25rem; font-size: .88rem; color: var(--ink); }
+.b27-list li { padding: .25rem 0; border-bottom: 1px dashed var(--paper-3); }
+.b27-cta { display: inline-flex; align-items: center; justify-content: center; text-align: center; width: 100%; padding: .85rem 1rem; border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 600; font-size: .92rem; text-decoration: none; transition: opacity .15s ease; min-height: 44px; box-sizing: border-box; }
+.b27-cta:hover { opacity: .88; }
+.b27-cta--outline { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+.b27-note { max-width: none; margin: 1.25rem 0 0; font-size: .84rem; color: var(--ink-soft); text-align: center; line-height: 1.6; }
+body[class*="page-"] a.b27-cta,
+body[class*="page-"] a.b27-cta:hover { color: var(--paper); }
+body[class*="page-"] a.b27-cta--outline,
+body[class*="page-"] a.b27-cta--outline:hover { color: var(--ink); }
+@media (min-width: 761px) {
+  .b27-section .container { padding-inline-end: 8rem; }
+}
+@media (max-width: 900px) { .b27-grid { grid-template-columns: minmax(0, 1fr); } }
 html { scroll-behavior: smooth; }
 .air-table-wrap { overflow-x: auto; }
 .air-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
