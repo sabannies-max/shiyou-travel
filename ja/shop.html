@@ -24,9 +24,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Shippori+Mincho+B1:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Shippori+Mincho+B1:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="/assets/css/style.css?v=20261225h">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261225q">
 <link rel="stylesheet" href="/assets/css/stickers.css?v=20260914e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23A03E57'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%23FAF6EE' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
   
@@ -92,7 +92,7 @@
 
 
 <main id="main">
-<aside style="background:#f5eefc;color:#48355c;text-align:center;padding:.75rem 1rem;font-size:.9rem"><a href="/ja/privacy#affiliate-links" style="color:inherit;text-decoration:underline;text-underline-offset:2px"><span class="en">Advertising disclosure: I may earn a commission from eligible bookings or purchases through affiliate links on this page. As an Amazon Associate I earn from qualifying purchases.</span><span class="ja">広告：このページの紹介リンクから対象の予約・購入が成立すると、私に報酬が入ることがあります。Amazonアソシエイトとして、適格な販売により収入を得ています。</span></a></aside>
+
 <section class="section section--tight shop-nav" aria-label="On this page" data-aria-en="On this page" data-aria-ja="ページ内メニュー">
   <div class="container">
     <span class="label"><span class="en">On this page</span><span class="ja">このページにあるもの</span></span>
@@ -119,12 +119,26 @@
       <span class="ja">毎日の振り返り・月曜始まりの2027年カレンダー・自己理解26ワーク・月間目標＆家計管理・恋愛ワークを1冊に収めた全512ページの2027年デジタルジャーナル。内部ハイパーリンクとしおりを備えたUS Letter形式PDFでお届けします。</span>
     </p>
 
+    <div class="b27-toolbar">
+      <p class="b27-filter-label"><span class="en">Filter by</span><span class="ja">絞り込み</span></p>
+      <div class="b27-filters" role="group" aria-label="Filter journal editions" data-aria-en="Filter journal editions" data-aria-ja="ジャーナルを絞り込む">
+        <button type="button" class="b27-filter" data-filter="all" aria-pressed="true"><span class="en">All</span><span class="ja">すべて</span></button>
+        <button type="button" class="b27-filter" data-filter="original" aria-pressed="false"><span class="en">Original</span><span class="ja">オリジナル</span></button>
+        <button type="button" class="b27-filter" data-filter="minimalist" aria-pressed="false"><span class="en">Minimalist</span><span class="ja">ミニマル</span></button>
+        <button type="button" class="b27-filter" data-filter="bundle" aria-pressed="false"><span class="en">Bundle</span><span class="ja">セット</span></button>
+      </div>
+    </div>
+
     <div class="b27-grid">
-      <article class="b27-card">
+      <article class="b27-card" data-edition="original">
+        <div class="b27-cover b27-cover--original" aria-hidden="true">
+          <span>Becoming 2027</span>
+          <strong>Original</strong>
+        </div>
         <div>
           <span class="b27-badge"><span class="en">Original Illustrated</span><span class="ja">オリジナル版</span></span>
           <h3 class="b27-title"><span class="en">Original Interactive Edition</span><span class="ja">オリジナル・インタラクティブ版</span></h3>
-          <div class="b27-price">$12.99 <small>USD</small></div>
+          <div class="b27-price">$12.99 <small>USD</small><span class="b27-yen">¥2,103</span></div>
           <p class="b27-desc">
             <span class="en">Warm watercolor &amp; illustrated 2027 guided journal upgraded with 10,098 verified internal hyperlinks and 131 PDF outline bookmarks.</span>
             <span class="ja">水彩・イラスト入りのオリジナルデザインに、検証済み10,098箇所の内部ハイパーリンクと131件のしおりを搭載した最新版。</span>
@@ -144,11 +158,15 @@
         </a>
       </article>
 
-      <article class="b27-card">
+      <article class="b27-card" data-edition="minimalist">
+        <div class="b27-cover b27-cover--minimal" aria-hidden="true">
+          <span>Becoming 2027</span>
+          <strong>Minimalist</strong>
+        </div>
         <div>
           <span class="b27-badge"><span class="en">New · Low-Ink Design</span><span class="ja">新作・ミニマル設計</span></span>
           <h3 class="b27-title"><span class="en">Timeless Minimalist Edition</span><span class="ja">タイムレス・ミニマリスト版</span></h3>
-          <div class="b27-price">$9.99 <small>USD</small></div>
+          <div class="b27-price">$9.99 <small>USD</small><span class="b27-yen">¥1,617</span></div>
           <p class="b27-desc">
             <span class="en">100% of the same 512-page content redesigned in warm ivory, oat beige, thin hairlines, and right-edge 12-month tabs.</span>
             <span class="ja">原本512頁の全内容を100%保持しつつ、温かなアイボリーと極細ライン・右端12ヶ月タブで再設計した軽量ミニマル版。</span>
@@ -168,11 +186,15 @@
         </a>
       </article>
 
-      <article class="b27-card b27-card--featured">
+      <article class="b27-card b27-card--featured" data-edition="bundle">
+        <div class="b27-cover b27-cover--bundle" aria-hidden="true">
+          <span>Becoming 2027</span>
+          <strong>Bundle</strong>
+        </div>
         <div>
           <span class="b27-badge"><span class="en">Best Value · Save $5.99</span><span class="ja">一番お得・$5.99割引</span></span>
           <h3 class="b27-title"><span class="en">2-in-1 Complete Bundle</span><span class="ja">2-in-1 コンプリートセット</span></h3>
-          <div class="b27-price">$16.99 <small>USD</small></div>
+          <div class="b27-price">$16.99 <small>USD</small><span class="b27-yen">¥2,751</span></div>
           <p class="b27-desc">
             <span class="en">Get BOTH complete 512-page interactive editions (1,024 pages total) plus the 3-page Quick-Start User Guide in one instant download.</span>
             <span class="ja">オリジナル版＋ミニマリスト版の両方（計1,024頁）とユーザーガイドがすべて揃うコンプリートバンドル。</span>
@@ -194,8 +216,8 @@
     </div>
 
     <p class="b27-note">
-      <span class="en">Instant digital PDF download via Etsy · Standard PDF hyperlinks &amp; outline bookmarks designed for PDF annotation apps and standard printing (not individually device-tested on every tablet app or home printer).</span>
-      <span class="ja">Etsy経由の即時ダウンロードPDF商品・標準的なPDF内部ハイパーリンクとしおりを搭載（PDF注釈アプリや印刷での利用を想定した仕様ですが、すべての実機・プリンターでの個別動作確認は未実施です）。</span>
+      <span class="en">Instant digital PDF download via Etsy · Standard PDF hyperlinks &amp; outline bookmarks designed for PDF annotation apps and standard printing (not individually device-tested on every tablet app or home printer). Yen amounts are approximate, converted at 1 USD = 161.91 JPY on 25 Dec 2026. Etsy charges the checkout price.</span>
+      <span class="ja">Etsy経由の即時ダウンロードPDF商品・標準的なPDF内部ハイパーリンクとしおりを搭載（PDF注釈アプリや印刷での利用を想定した仕様ですが、すべての実機・プリンターでの個別動作確認は未実施です）。円は2026年12月25日の1ドル＝161.91円で換算した目安です。実際の請求額はEtsyの決済画面で確認してください。</span>
     </p>
   </div>
 </section>
@@ -486,9 +508,23 @@
       </span>
     </div>
   </div>
+<aside class="aff-banner" role="note"><a href="/ja/privacy#affiliate-links" ><span class="en">Advertising disclosure: I may earn a commission from eligible bookings or purchases through affiliate links on this page. As an Amazon Associate I earn from qualifying purchases.</span><span class="ja">広告：このページの紹介リンクから対象の予約・購入が成立すると、私に報酬が入ることがあります。Amazonアソシエイトとして、適格な販売により収入を得ています。</span></a></aside>
 </footer>
 
-<script src="/assets/js/shop.js?v=20261222copy4"></script>
+<script src="/assets/js/shop.js?v=20261225j"></script>
+<script>
+(function () {
+  var buttons = document.querySelectorAll('.b27-filter');
+  var cards = document.querySelectorAll('.b27-card[data-edition]');
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var filter = btn.getAttribute('data-filter');
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+      cards.forEach(function (card) { card.hidden = filter !== 'all' && card.getAttribute('data-edition') !== filter; });
+    });
+  });
+})();
+</script>
 <script src="/assets/js/shop-page.js?v=20261222copy"></script>
 
 <script src="/assets/js/search.js?v=20261219" defer></script>

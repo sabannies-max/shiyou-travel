@@ -851,11 +851,11 @@ const PLACE_GUIDE = {
    "ja": "鉄道だけで全域を回ろうとすること。行きたい場所によっては、車があると旅の自由度がぐっと上がります！"
   },
   "photos": [
-   "assets/img/route/p22.jpg",
-   "assets/img/route/p20.jpg",
-   "assets/img/route/p23.jpg",
-   "assets/img/route/p19.jpg",
-   "assets/img/route/p02.jpg"
+   "/assets/img/route/p22.jpg",
+   "/assets/img/route/p20.jpg",
+   "/assets/img/route/p23.jpg",
+   "/assets/img/route/p19.jpg",
+   "/assets/img/route/p02.jpg"
   ]
  },
  "jp-backpack": {
@@ -919,28 +919,28 @@ const PLACE_GUIDE = {
    "ja": ""
   },
   "photos": [
-   "assets/img/route/p14.jpg",
-   "assets/img/route/p16.jpg",
-   "assets/img/route/p17.jpg",
-   "assets/img/route/p08.jpg",
-   "assets/img/route/p09.jpg",
-   "assets/img/route/p13.jpg",
-   "assets/img/route/p15.jpg",
-   "assets/img/route/p12.jpg"
+   "/assets/img/route/p14.jpg",
+   "/assets/img/route/p16.jpg",
+   "/assets/img/route/p17.jpg",
+   "/assets/img/route/p08.jpg",
+   "/assets/img/route/p09.jpg",
+   "/assets/img/route/p13.jpg",
+   "/assets/img/route/p15.jpg",
+   "/assets/img/route/p12.jpg"
   ],
   "gallery": [
-   "assets/img/route/p01.jpg",
-   "assets/img/route/p03.jpg",
-   "assets/img/route/p04.jpg",
-   "assets/img/route/p05.jpg",
-   "assets/img/route/p06.jpg",
-   "assets/img/route/p07.jpg",
-   "assets/img/route/p10.jpg",
-   "assets/img/route/p11.jpg",
-   "assets/img/route/p18.jpg",
-   "assets/img/route/p21.jpg",
-   "assets/img/route/p24.jpg",
-   "assets/img/route/p25.jpg"
+   "/assets/img/route/p01.jpg",
+   "/assets/img/route/p03.jpg",
+   "/assets/img/route/p04.jpg",
+   "/assets/img/route/p05.jpg",
+   "/assets/img/route/p06.jpg",
+   "/assets/img/route/p07.jpg",
+   "/assets/img/route/p10.jpg",
+   "/assets/img/route/p11.jpg",
+   "/assets/img/route/p18.jpg",
+   "/assets/img/route/p21.jpg",
+   "/assets/img/route/p24.jpg",
+   "/assets/img/route/p25.jpg"
   ]
  }
 };

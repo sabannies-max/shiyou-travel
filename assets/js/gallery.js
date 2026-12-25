@@ -80,7 +80,7 @@ const Gallery = (function () {
     }
   };
 
-  const BASE = 'assets/img/shots/';
+  const BASE = '/assets/img/shots/';
 
   let albums = {};        // album key -> [shot, …] (only files that exist)
   let ready = false;

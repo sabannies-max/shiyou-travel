@@ -17,7 +17,7 @@
 const DESTINATIONS = [
   {
     id: 'chiang-mai',
-    img: 'assets/img/chiang-mai.jpg',
+    img: '/assets/img/chiang-mai.jpg',
     vibes: ['chill', 'social'],
     beginner: 3,          // 3 = great first solo trip, 1 = needs experience
     budget: 'low',
@@ -40,7 +40,7 @@ const DESTINATIONS = [
   },
   {
     id: 'ha-giang',
-    img: 'assets/img/ha-giang.jpg',
+    img: '/assets/img/ha-giang.jpg',
     vibes: ['adventure'],
     beginner: 1,
     budget: 'low',
@@ -63,7 +63,7 @@ const DESTINATIONS = [
   },
   {
     id: 'hoi-an',
-    img: 'assets/img/hoi-an.jpg',
+    img: '/assets/img/hoi-an.jpg',
     vibes: ['chill', 'culture'],
     beginner: 3,
     budget: 'low',
@@ -86,7 +86,7 @@ const DESTINATIONS = [
   },
   {
     id: 'luang-prabang',
-    img: 'assets/img/shots/luang-prabang-a07.jpg',
+    img: '/assets/img/shots/luang-prabang-a07.jpg',
     vibes: ['chill', 'culture'],
     beginner: 2,
     budget: 'low',
@@ -109,7 +109,7 @@ const DESTINATIONS = [
   },
   {
     id: 'koh-tao',
-    img: 'assets/img/koh-tao.jpg',
+    img: '/assets/img/koh-tao.jpg',
     vibes: ['social', 'adventure'],
     beginner: 2,
     budget: 'low',
@@ -132,7 +132,7 @@ const DESTINATIONS = [
   },
   {
     id: 'cappadocia',
-    img: 'assets/img/cappadocia.jpg',
+    img: '/assets/img/cappadocia.jpg',
     vibes: ['adventure', 'culture'],
     beginner: 2,
     budget: 'mid',
@@ -155,7 +155,7 @@ const DESTINATIONS = [
   },
   {
     id: 'istanbul',
-    img: 'assets/img/istanbul.jpg',
+    img: '/assets/img/istanbul.jpg',
     vibes: ['culture', 'social'],
     beginner: 1,
     budget: 'mid',
@@ -178,7 +178,7 @@ const DESTINATIONS = [
   },
   {
     id: 'venice',
-    img: 'assets/img/venice.jpg',
+    img: '/assets/img/venice.jpg',
     vibes: ['culture', 'chill'],
     beginner: 3,
     budget: 'high',
@@ -201,7 +201,7 @@ const DESTINATIONS = [
   },
   {
     id: 'nusa-penida',
-    img: 'assets/img/nusa-penida.jpg',
+    img: '/assets/img/nusa-penida.jpg',
     vibes: ['adventure', 'chill'],
     beginner: 2,
     budget: 'mid',
@@ -224,7 +224,7 @@ const DESTINATIONS = [
   },
   {
     id: 'colmar',
-    img: 'assets/img/colmar.jpg',
+    img: '/assets/img/colmar.jpg',
     vibes: ['chill', 'culture'],
     beginner: 3,
     budget: 'high',
@@ -247,7 +247,7 @@ const DESTINATIONS = [
   },
   {
     id: 'dublin',
-    img: 'assets/img/dublin.jpg',
+    img: '/assets/img/dublin.jpg',
     vibes: ['social', 'culture'],
     beginner: 3,
     budget: 'high',
@@ -270,7 +270,7 @@ const DESTINATIONS = [
   },
   {
     id: 'siem-reap',
-    img: 'assets/img/siem-reap.jpg',
+    img: '/assets/img/siem-reap.jpg',
     vibes: ['culture', 'adventure'],
     beginner: 2,
     budget: 'low',
@@ -299,7 +299,7 @@ const DESTINATIONS = [
      check those numbers especially before this goes live. */
   {
     id: 'izmit', check: true,
-    img: 'assets/img/izmit.jpg',
+    img: '/assets/img/izmit.jpg',
     vibes: ['social', 'chill'],
     beginner: 3,
     budget: 'low',
@@ -347,18 +347,18 @@ const HOME_FAVOURITES = [
 
 const FAVOURITES_EXTRA = [
   {
-    id: 'albisola', img: 'assets/img/shots/albisola-2.jpg',
+    id: 'albisola', img: '/assets/img/shots/albisola-2.jpg',
     en: {
       name: 'Albisola', country: 'Italy',
       blurb: 'A Worldpackers stay: I volunteered at a dog hotel near Albisola, on the Ligurian coast, looking after the dogs in exchange for a place to stay and meals.'
     },
     ja: {
       name: 'アルビソーラ', country: 'イタリア',
-      blurb: 'Worldpackersで、リグーリア海岸のアルビソーラ近くにあるドッグホテルのボランティアをしました。犬たちのお世話をして、かわりに泊まる場所とご飯をもらう暮らしです。'
+      blurb: 'Worldpackersで、リグーリア海岸のアルビソーラ近くにあるドッグホテルのボランティアをした街です！犬たちのお世話をして、かわりに泊まる場所とご飯をいただきました。'
     }
   },
   {
-    id: 'chicago', img: 'assets/img/shots/chicago-4.jpg',
+    id: 'chicago', img: '/assets/img/shots/chicago-4.jpg',
     en: {
       name: 'Chicago', country: 'USA',
       blurb: 'The architecture river cruise, deep-dish pizza, and a lakefront path that makes walking the city easy!'
@@ -369,7 +369,7 @@ const FAVOURITES_EXTRA = [
     }
   },
   {
-    id: 'strasbourg', img: 'assets/img/shots/strasbourg-a01.jpg',
+    id: 'strasbourg', img: '/assets/img/shots/strasbourg-a01.jpg',
     en: {
       name: 'Strasbourg', country: 'France',
       blurb: 'The capital of Alsace, right on the German border. A red-sandstone cathedral, canals and half-timbered houses in Petite France, and Alsatian food like tarte flambée!'
@@ -380,7 +380,7 @@ const FAVOURITES_EXTRA = [
     }
   },
   {
-    id: 'siargao', img: 'assets/img/shots/siargao-p1.jpg',
+    id: 'siargao', img: '/assets/img/shots/siargao-p1.jpg',
     en: {
       name: 'Siargao', country: 'Philippines',
       blurb: 'A surf island in the Philippines. Waves at Cloud 9, rock pools and lagoons for swimming, and scooters to get between small beach towns.'
@@ -391,7 +391,7 @@ const FAVOURITES_EXTRA = [
     }
   },
   {
-    id: 'hanoi', img: 'assets/img/shots/hanoi-a07.jpg',
+    id: 'hanoi', img: '/assets/img/shots/hanoi-a07.jpg',
     en: {
       name: 'Hanoi', country: 'Vietnam',
       blurb: 'Street food and egg coffee. The starting point for the Ha Giang Loop, Sapa and Ninh Binh!'
@@ -402,7 +402,7 @@ const FAVOURITES_EXTRA = [
     }
   },
   {
-    id: 'east-java', img: 'assets/img/shots/east-java-6.jpg',
+    id: 'east-java', img: '/assets/img/shots/east-java-6.jpg',
     en: {
       name: 'East Java', country: 'Indonesia',
       blurb: 'Sunrise over Mount Bromo and the blue flames of Ijen crater — the most incredible views you can see!'
@@ -413,7 +413,7 @@ const FAVOURITES_EXTRA = [
     }
   },
   {
-    id: 'lombok', img: 'assets/img/shots/lombok-a08.jpg',
+    id: 'lombok', img: '/assets/img/shots/lombok-a08.jpg',
     en: {
       name: 'Lombok', country: 'Indonesia',
       blurb: 'Long empty beaches in the south, surf at Kuta Lombok and Mount Rinjani. The Gili islands, a short boat ride away, are the best place to party!'
@@ -1016,7 +1016,7 @@ function initReveal() {
     entries.forEach(function (entry) {
       if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); }
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  }, { threshold: 0, rootMargin: '0px 0px -60px 0px' });
   items.forEach(function (i) { io.observe(i); });
 }
 
