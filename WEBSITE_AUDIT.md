@@ -480,7 +480,7 @@ PR #7 は `main` に squash merge 済み。Cloudflare Pages 本番 `https://shiy
 | アフィリエイトクリック計測 | PASS | 本番 shop の GYG クリックで `affiliate-click` を確認。Umami 管理画面の受信は未検証 |
 | 旅行先比較 UI | PASS | 本ブランチで実装。ローカル検証済み。本番未反映 |
 | hreflang | PARTIAL | `/budget` と `/budget-ja` のみ相互指定。他ページの URL 分離は未実施 |
-| Netlify 301 | 未検証 | `netlify.toml` にページ単位 301 を追加。Netlify 本番はまだ 200 |
+| Netlify 301 | 未検証 | `netlify.toml` にページ単位 301 を追加。Netlify preview はログイン必須の 401。本番 Netlify はまだ 200 |
 | 未取得アフィリエイト | BLOCKED | Drive は読込済みだが Agoda / 12Go / Klook / Holafly は素リンクのまま |
 
 ### 旅行先比較
