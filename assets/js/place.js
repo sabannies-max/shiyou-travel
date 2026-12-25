@@ -30,7 +30,7 @@
   const hw = q => 'https://hostelworld.prf.hn/click/camref:1011l5R6LD/destination:' + encodeURIComponent('https://www.hostelworld.com/s?q=' + q + '&type=city');
   const trip = 'https://www.trip.com/hotels/?Allianceid=10931222&SID=332915878&trip_sub1=place-' + encodeURIComponent(id);
 
-  const btn = (href, label, sponsored) => '<a class="btn btn--ghost btn--sm" href="' + esc(href) + '" target="_blank" rel="' + (sponsored ? 'noopener sponsored' : 'noopener') + '">' + label + '</a>';
+  const btn = (href, label, sponsored) => '<a class="btn btn--ghost btn--sm" href="' + esc(href) + '" target="_blank" rel="' + (sponsored ? 'noopener noreferrer sponsored' : 'noopener noreferrer') + '">' + label + '</a>';
 
   function render() {
     const l = L(), p = findPlace(), body = document.getElementById('place-body');

@@ -96,7 +96,7 @@ function renderShopItems() {
       '</div>' +
       (href
         ? '<a class="btn btn--ghost btn--sm tour__link" href="' + sEsc(href) +
-          '" target="_blank" rel="' + (t.affiliate === false ? 'noopener' : 'noopener sponsored') + '">' +
+          '" target="_blank" rel="' + (t.affiliate === false ? 'noopener noreferrer' : 'noopener noreferrer sponsored') + '">' +
           buyLabel + ' →</a>'
         : '<span class="btn btn--ghost btn--sm tour__link" aria-disabled="true" style="opacity:.45;pointer-events:none">' +
           buyLabel + ' →</span>') +

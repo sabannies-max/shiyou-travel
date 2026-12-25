@@ -724,7 +724,7 @@ function showResult() {
   els.result.innerHTML =
     '<span class="label">' + t.head + '</span>' +
     '<div class="result__hero">' +
-      '<div class="result__photo"><img src="' + top.img + '" alt=""></div>' +
+      '<div class="result__photo"><img src="' + top.img + '" alt="' + top[L].name + ', ' + top[L].country + '"></div>' +
       '<div>' +
         '<h3 class="display display--l">' + c.name + '</h3>' +
         '<span class="card__country">' + c.country + '</span>' +
@@ -745,7 +745,7 @@ function showResult() {
         '<div class="result__official">' +
           '<span class="label">' + t.official + '</span>' +
           '<ul>' + OFFICIAL_SAFETY[L].map(function (s) {
-            return '<li><a href="' + s[1] + '" target="_blank" rel="noopener">' + s[0] + '</a></li>';
+            return '<li><a href="' + s[1] + '" target="_blank" rel="noopener noreferrer">' + s[0] + '</a></li>';
           }).join('') + '</ul>' +
         '</div>' +
         '<div class="result__ctas">' +

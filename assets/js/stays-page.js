@@ -223,27 +223,27 @@ function card(s) {
   if (s.rating) bits.push('<span class="stay-rating">' + esc(s.rating) + ' ★</span>');
   if (s.price)  bits.push('<span class="stay-price">' + esc(s.price) + '</span>');
 
-  const links = ['<a href="' + maps + '" target="_blank" rel="noopener">' +
+  const links = ['<a href="' + maps + '" target="_blank" rel="noopener noreferrer">' +
                  (L === 'ja' ? 'Google マップ' : 'Google Maps') + '</a>'];
-  if (s.url) links.unshift('<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' +
+  if (s.url) links.unshift('<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' +
                            (L === 'ja' ? '公式サイト' : 'Their site') + '</a>');
   if (s.trip || s.tripAffiliate) links.push('<a href="' + esc(s.tripAffiliate || ('https://www.trip.com/hotels/' + s.trip + TRIP_AFF)) +
-                         '" target="_blank" rel="sponsored noopener">' +
+                         '" target="_blank" rel="sponsored noopener noreferrer">' +
                          (L === 'ja' ? 'Trip.com で料金を見る' : 'Check prices on Trip.com') + '</a>');
 
   if (s.hostelworldAffiliate) links.push('<a href="' + esc(s.hostelworldAffiliate) +
-                         '" target="_blank" rel="sponsored noopener">' +
+                         '" target="_blank" rel="sponsored noopener noreferrer">' +
                          (L === 'ja' ? 'Hostelworld で予約（紹介リンク）' : 'Book on Hostelworld (affiliate link)') + '</a>');
 
   if (!s.trip && s.bookingUrl) {
     const provider = s.bookingProvider === 'Official' ? (L === 'ja' ? '公式予約' : 'Official booking') : s.bookingProvider;
-    links.push('<a href="' + esc(s.bookingUrl) + '" target="_blank" rel="noopener">' +
+    links.push('<a href="' + esc(s.bookingUrl) + '" target="_blank" rel="noopener noreferrer">' +
       esc(provider) + (L === 'ja' ? '（通常予約リンク）' : ' (non-affiliate booking)') + '</a>');
   }
 
   if (!s.trip && !s.bookingUrl) {
     const search = 'https://www.google.com/search?q=' + encodeURIComponent(s.name + ' ' + where + ' accommodation booking');
-    links.push('<a href="' + esc(search) + '" target="_blank" rel="noopener">' +
+    links.push('<a href="' + esc(search) + '" target="_blank" rel="noopener noreferrer">' +
       (L === 'ja' ? '予約先を探す' : 'Find booking options') + '</a>');
   }
 
@@ -251,8 +251,8 @@ function card(s) {
     '<img src="' + esc(s.photo.url) + '" alt="' + esc(s.name + ' — ' + (L === 'ja' ? s.photo.altJa : s.photo.altEn)) +
     '" width="' + Number(s.photo.width) + '" height="' + Number(s.photo.height) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="display:block;width:100%;height:auto;border-radius:8px">' +
     '<figcaption style="font-size:.72rem;line-height:1.4;margin-top:.25rem;overflow-wrap:anywhere">' +
-    (L === 'ja' ? '写真：' : 'Photo: ') + '<a href="' + esc(s.photo.source) + '" target="_blank" rel="noopener">' +
-    esc(s.photo.author) + ' / Wikimedia Commons</a> · <a href="' + esc(s.photo.licenseUrl) + '" target="_blank" rel="noopener">' +
+    (L === 'ja' ? '写真：' : 'Photo: ') + '<a href="' + esc(s.photo.source) + '" target="_blank" rel="noopener noreferrer">' +
+    esc(s.photo.author) + ' / Wikimedia Commons</a> · <a href="' + esc(s.photo.licenseUrl) + '" target="_blank" rel="noopener noreferrer">' +
     esc(s.photo.license) + '</a></figcaption></figure>' : '';
 
   return '<article class="stay-card' + (s.check ? ' stay-card--check' : '') +
