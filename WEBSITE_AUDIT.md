@@ -480,7 +480,7 @@ PR #7 は `main` に squash merge 済み。Cloudflare Pages 本番 `https://shiy
 | アフィリエイトクリック計測 | PASS | 本番 shop の GYG クリックで `affiliate-click` を確認。Umami 管理画面の受信は未検証 |
 | 旅行先比較 UI | PASS | 本ブランチで実装。ローカル検証済み。本番未反映 |
 | hreflang | PARTIAL | `/budget` と `/budget-ja` のみ相互指定。他ページの URL 分離は未実施 |
-| Netlify 301 | 未検証 | `netlify.toml` にページ単位 301 を追加。Netlify preview はログイン必須の 401。本番 Netlify はまだ 200 |
+| Netlify 301 | BLOCKED | 未検証のまま PR #8 から分離。preview は Netlify Team protection で 401。本番 Netlify は旧サイトのまま 200 |
 | 未取得アフィリエイト | BLOCKED | Drive は読込済みだが Agoda / 12Go / Klook / Holafly は素リンクのまま |
 
 ### 旅行先比較
@@ -513,7 +513,17 @@ PR #7 は `main` に squash merge 済み。Cloudflare Pages 本番 `https://shiy
 
 ### Netlify 301
 
-`netlify.toml` に `force = true` の 301 を追加。Cloudflare Pages はこのファイルを使わない。クエリは Netlify の既定で維持する。
+未検証のため、301 設定は `cursor/netlify-301-hold-e0cf` に分離した。PR #8 の `netlify.toml` は `main` と同じで、redirects は空。
+
+確認できたこと:
+- Netlify check は preview deploy `6b2dcdc5c32262db586ea787` で「24 redirect rules processed」「All redirect rules processed without errors」
+- ただし `https://deploy-preview-8--shiyou-otake.netlify.app/` は 401。画面は「This site is private. Sign in with an invited Netlify account to view it.」
+- 同じ 401 は PR #7 の preview でも出る。今回の 301 設定が原因ではない
+- 本番 `https://shiyou-otake.netlify.app/about.html?utm=keep` は 200 のまま。転送していない
+- 本番 Netlify の CSS は `style.css?v=20261104c`、canonical は Netlify 自身。GitHub `main` の PR #7 内容は Netlify 本番に出ていない
+- Netlify API はトークンなしで 401。この環境に Netlify CLI ログインもない
+
+Cloudflare Pages はこの `netlify.toml` を使わない。
 
 | 旧URL | 移行先 |
 | --- | --- |
@@ -569,5 +579,5 @@ PR #7 は `main` に squash merge 済み。Cloudflare Pages 本番 `https://shiy
 | Task 14 | ADHDチェックリスト | PASS |
 | Task 15 | Humanizer | PARTIAL（全ページ人手校正は未完了） |
 | 追加 | hreflang | PARTIAL |
-| 追加 | Netlify 301 | 未検証（設定済み、本番未反映） |
+| 追加 | Netlify 301 | BLOCKED（preview が Team protection。PR #8 から分離済み） |
 | 追加 | Lighthouse | 未検証 |
