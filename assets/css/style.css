@@ -3057,9 +3057,10 @@ html[lang="ja"] .hero .lede,html[data-lang="ja"] .hero .lede{word-break:auto-phr
 .compare-wrap h2{font:500 clamp(28px,4vw,42px)/1.15 var(--font-display, Georgia, serif);margin:0 0 8px}
 .compare{margin:28px 0 8px;padding:18px;border:1px solid var(--border, #dcded0);border-radius:22px;background:#fffef9}
 .compare__lead,.compare__note,.compare__status,.compare small{color:var(--ink-soft, #556550);font-size:.95rem}
-.compare__pick{border:0;padding:0;margin:14px 0;display:flex;flex-wrap:wrap;gap:8px}
+.compare__pick{border:0;padding:0;margin:14px 0;display:flex;flex-wrap:wrap;gap:8px;min-width:0;max-width:100%}
 .compare__pick legend{font-weight:700;margin-bottom:8px}
-.compare__chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 12px;border:1px solid #d8c7b4;border-radius:999px;background:#fff;white-space:nowrap}
+.compare__chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:44px;padding:6px 12px;border:1px solid #d8c7b4;border-radius:999px;background:#fff;white-space:normal}
+html[lang="ja"] .compare__chip,html[data-lang="ja"] .compare__chip{word-break:auto-phrase}
 .compare__days{display:block;max-width:16rem;font-weight:700}
 .compare__days input,.compare__card input{display:block;width:100%;min-height:44px;margin-top:4px;border:1px solid #bac5b2;border-radius:10px;padding:8px 10px;font:500 16px var(--font-body, inherit)}
 .compare__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
@@ -3075,6 +3076,4 @@ html[lang="ja"] .hero .lede,html[data-lang="ja"] .hero .lede{word-break:auto-phr
 @media(max-width:800px){
   .compare__grid{grid-template-columns:1fr}
   .compare{padding-bottom:76px}
-  .compare__total{padding-right:7.5rem}
-  .compare__pick{padding-right:7.5rem}
 }
