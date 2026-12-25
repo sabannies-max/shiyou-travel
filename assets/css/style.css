@@ -2722,6 +2722,9 @@ body[class*="page-"] a.b27-cta,
 body[class*="page-"] a.b27-cta:hover { color: var(--paper); }
 body[class*="page-"] a.b27-cta--outline,
 body[class*="page-"] a.b27-cta--outline:hover { color: var(--ink); }
+@media (min-width: 761px) {
+  .b27-section .container { padding-inline-end: 8rem; }
+}
 @media (max-width: 900px) { .b27-grid { grid-template-columns: minmax(0, 1fr); } }
 html { scroll-behavior: smooth; }
 .air-table-wrap { overflow-x: auto; }
