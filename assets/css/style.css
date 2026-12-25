@@ -2998,8 +2998,9 @@ body.page-home .hero, .hero { text-align: center; }
 
 
 /* Production overflow guard + affiliate disclosure banner */
-.aff-banner{background:#f5eefc;color:#48355c;text-align:center;padding:.75rem 1rem;font-size:.9rem}
+.aff-banner{background:transparent;color:var(--ink-soft);text-align:center;padding:.55rem 1rem 1rem;font-size:.75rem;line-height:1.5}
 .aff-banner a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.footer .aff-banner{padding:.35rem 0 0;text-align:left}
 @media(max-width:380px){
   .plans,.routes,.tours,.cl-wrap,.cl-cols{grid-template-columns:minmax(0,1fr)!important}
   .gstep__body,.plan,.route,.tour,.cl-sec,.cl-block{min-width:0;overflow-wrap:anywhere}
