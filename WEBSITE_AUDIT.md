@@ -45,7 +45,7 @@ LCP 要素:
 
 原因: ヒーロー動画ではなく、非表示のカメラ・モザイクが JPEG 約 3.2MB を eager 読込していた。加えて Google Fonts CSS が描画をブロックし、トップの写真帯と行き先カードが原寸 JPEG だった。Mobile LCP の 96% 前後は Render Delay。
 
-実施内容: 写真帯・動画ポスター・行き先カードを表示サイズの WebP に変更。非表示モザイクは lazy。英語トップから未使用の日本語フォント CSS を外し、フォント CSS は非同期化。主要 JS を `defer`。`/ja/` の gallery パスを `/assets/img/shots/` に修正。`_headers` で HTML は再検証、CSS/JS は長期キャッシュ。
+実施内容: 写真帯・動画ポスター・行き先カードを表示サイズの WebP に変更。非表示モザイクは lazy。英語トップから未使用の日本語フォント CSS を外し、フォント CSS は非同期化。主要 JS を `defer`。検索バーを初期 HTML に配置。`/ja/` の gallery パスを `/assets/img/shots/` に修正。`_headers` で HTML は再検証、CSS/JS は長期キャッシュ。
 
 ### 本番ベースライン（変更前、2026-12-25）
 
@@ -76,13 +76,22 @@ LCP 要素:
 | `/` | desktop | 74 / 4.6 s | 98 / 0.9 s |
 | `/ja/` | desktop | 66 / 4.6 s | 99 / 0.9 s |
 
-目標の mobile LCP 2.5 s 以下は、今回の測定では未達。gzip ありの変更後は EN 3.4 s、JA 4.2 s。Issue #16 の目安（LCP 4.0 s 以下、Performance 80 以上）は EN mobile で到達し、JA mobile は Performance 81、LCP 4.2 s。本番の改善値はマージ後に同じ Lighthouse 条件で再測定する。
+### Cloudflare Pages preview（変更後、`https://cursor-mobile-lcp-perf-06bb.shiyou-travel.pages.dev`）
 
-回帰確認: `/` と `/ja/` の desktop / mobile 表示、日英切替、写真帯、行き先カード、Umami / Travelpayouts タグを確認。Klook と Becoming 2027 の UTM / Umami イベントは shop 側を維持。ファーストパーティの JS エラーはなし。
+| URL | 条件 | Performance | LCP | FCP | TBT | CLS | SI | TTI |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `/` | mobile | 94 | 2.9 s | 1.9 s | 62 ms | 0.005 | 1.9 s | 5.1 s |
+| `/ja/` | mobile | 81 | 3.8 s | 2.7 s | 204 ms | 0 | 2.7 s | 6.0 s |
+| `/` | desktop | 99 | 0.9 s | 0.7 s | 0 ms | 0.022 | 0.7 s | 0.9 s |
+| `/ja/` | desktop | 91 | 1.4 s | 1.3 s | 0 ms | 0.002 | 1.3 s | 1.4 s |
+
+Preview の SEO 69 は Cloudflare preview の `x-robots-tag: noindex` によるもので、本番 pages.dev の SEO 100 とは別条件。Accessibility は 100、Best Practices は mobile 100。
+
+目標の mobile LCP 2.5 s 以下は、preview 測定でも未達。EN mobile 2.9 s、JA mobile 3.8 s。Issue #16 の目安（LCP 4.0 s 以下、Performance 80 以上）は preview の EN / JA mobile で到達。本番 pages.dev の改善値はマージ後に同じ Lighthouse 条件で再測定する。
+
+回帰確認: `/` と `/ja/` の desktop / mobile 表示、日英切替、写真帯、行き先カード、Umami / Travelpayouts タグを確認。検索バーは初期 HTML に出し、後からの挿入によるずれを抑えた。Klook と Becoming 2027 の UTM / Umami イベントは shop 側を維持。ファーストパーティの JS エラーはなし。
 
 ---
-
-## Phase 0 確認メモ
 
 ## Phase 0 確認メモ
 
