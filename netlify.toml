@@ -1,6 +1,5 @@
 plugins = []
 headers = []
-redirects = []
 
 [functions]
 
@@ -23,3 +22,150 @@ publishOrigin = "default"
     [build.processing.js]
 
   [build.services]
+
+# Old Netlify host -> Cloudflare Pages. force=true so existing files do not win.
+# Query strings are preserved by Netlify. Pages.dev does not read this file.
+
+[[redirects]]
+  from = "/index.html"
+  to = "https://shiyou-travel.pages.dev/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/about.html"
+  to = "https://shiyou-travel.pages.dev/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/checklist.html"
+  to = "https://shiyou-travel.pages.dev/checklist"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/map.html"
+  to = "https://shiyou-travel.pages.dev/map"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/notes.html"
+  to = "https://shiyou-travel.pages.dev/notes"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/plan.html"
+  to = "https://shiyou-travel.pages.dev/plan"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/recommend.html"
+  to = "https://shiyou-travel.pages.dev/recommend"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop.html"
+  to = "https://shiyou-travel.pages.dev/shop"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/stays.html"
+  to = "https://shiyou-travel.pages.dev/stays"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tours.html"
+  to = "https://shiyou-travel.pages.dev/tours"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy.html"
+  to = "https://shiyou-travel.pages.dev/privacy"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/backpacking.html"
+  to = "https://shiyou-travel.pages.dev/backpacking"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/discounts.html"
+  to = "https://shiyou-travel.pages.dev/discounts"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/airlines.html"
+  to = "https://shiyou-travel.pages.dev/airlines"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/finder.html"
+  to = "https://shiyou-travel.pages.dev/finder"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/safety.html"
+  to = "https://shiyou-travel.pages.dev/safety"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/budget.html"
+  to = "https://shiyou-travel.pages.dev/budget"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/budget-ja.html"
+  to = "https://shiyou-travel.pages.dev/budget-ja"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/saved.html"
+  to = "https://shiyou-travel.pages.dev/saved"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/place.html"
+  to = "https://shiyou-travel.pages.dev/place"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/inspire.html"
+  to = "https://shiyou-travel.pages.dev/inspire"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/portfolio.html"
+  to = "https://shiyou-travel.pages.dev/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/portfolio"
+  to = "https://shiyou-travel.pages.dev/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "https://shiyou-travel.pages.dev/:splat"
+  status = 301
+  force = true

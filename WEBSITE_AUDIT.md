@@ -1,11 +1,11 @@
 # Shiyou Travel Website Audit
 
 - 最終確認日: 2026-12-25
-- 作業ブランチ: `cursor/phase1-5-audit-fixes-e0cf`
-- 正本候補: https://shiyou-travel.pages.dev/
-- 旧サイト（変更禁止・参考のみ）: https://shiyou-otake.netlify.app/
-- GitHub `main` 起点: `4bce5e0`
-- 方針: 市場調査は添付レポートを再利用。未取得の提携URLは捏造しない。旧Netlifyへの反映は未実施。
+- 作業ブランチ: `cursor/compare-seo-redirects-e0cf`
+- 正本: https://shiyou-travel.pages.dev/
+- 旧サイト: https://shiyou-otake.netlify.app/
+- GitHub `main`: PR #7 マージ済み `a9a9ee9`
+- 方針: 市場調査は添付レポートを再利用。未取得の提携URLは捏造しない。
 
 ## Phase 0 確認メモ
 
@@ -451,9 +451,123 @@
 
 ### 最終承認に必要な判断
 
-1. PR #7 をマージして pages.dev 本番へ出すか。
+1. PR #7 をマージして pages.dev 本番へ出すか。 → 実施済み
 2. 未取得アフィリエイトを誰がいつ発行するか。
-3. 旧 Netlify 301 を実施するか。
-4. 旅行先比較 UI を新規実装するか。
-5. hreflang / 日英 URL 分離を着手するか。
+3. 旧 Netlify 301 を実施するか。 → 承認済み。本ブランチで設定。
+4. 旅行先比較 UI を新規実装するか。 → 承認済み。本ブランチで実装。
+5. hreflang / 日英 URL 分離を着手するか。 → 着手承認。大規模 URL 分離は公開前承認が必要。
 6. マージ後に Umami と ASP の実測確認をするか。
+
+---
+
+## 本番反映後の継続作業（2026-12-25）
+
+PR #7 は `main` に squash merge 済み。Cloudflare Pages 本番 `https://shiyou-travel.pages.dev/` で再検証した。
+
+### 本番再検証
+
+| 項目 | 判定 | 根拠 |
+| --- | --- | --- |
+| GYG 漏れ4件 | PASS | 本番 `/about` 京都3件と `/tours` ハイヴァン峠に `partner_id=GZZ5QOZ` |
+| Umami domain | PASS | 本番 `data-domains="shiyou-travel.pages.dev"` |
+| sitemap 20 URL | PASS | すべて 200 |
+| canonical / llms.txt / robots | PASS | pages.dev を指す |
+| 宿泊37軒・地図ピン | PASS | 37 cards / 37 pins |
+| 日英切替 | PASS | ホームで `data-lang=ja` かつ `lang=ja` |
+| チェックリスト保存 | PASS | `shiyou-checklist` に保存 |
+| レスポンシブ | PASS | 320/375/390/768/1024/1440 で横スクロール 0 |
+| JSエラー | PASS | 自サイト pageerror なし |
+| アフィリエイトクリック計測 | PASS | 本番 shop の GYG クリックで `affiliate-click` を確認。Umami 管理画面の受信は未検証 |
+| 旅行先比較 UI | PASS | 本ブランチで実装。ローカル検証済み。本番未反映 |
+| hreflang | PARTIAL | `/budget` と `/budget-ja` のみ相互指定。他ページの URL 分離は未実施 |
+| Netlify 301 | 未検証 | `netlify.toml` にページ単位 301 を追加。Netlify 本番はまだ 200 |
+| 未取得アフィリエイト | BLOCKED | Drive は読込済みだが Agoda / 12Go / Klook / Holafly は素リンクのまま |
+
+### 旅行先比較
+
+- 対象: `/`, `/budget`, `/budget-ja`
+- 最大3か所。掲載済みの1日予算、宿スタイル、移動のしやすさを表示
+- 宿泊・食費・交通の USD 内訳は、既存の予算ページ初期値がある Vietnam / Thailand / Indonesia / France のみ自動入力
+- Laos / Cambodia / Türkiye / Italy / Ireland は空欄。未確認の費用は作っていない
+- 日数 1–90、費用 0–10000。範囲外は計算しない
+- 7日の Chiang Mai 初期値は `$255.00`（6泊×18 + 7×15 + 7×6）
+
+### Travelpayouts
+
+- 既存マーカー `582466` と Drive スクリプト `emrldtp.cc/NTgyNDY2.js?t=582466` は本番で読込済み
+- 8秒待機後も Agoda / 12Go / Klook / Holafly の href は公式サイトのまま
+- 管理画面ログイン情報がないため、案件接続・正式リンク発行・報酬帰属は確認できない
+- 新規契約や有料申込はしていない
+
+### 多言語SEO
+
+実施済み:
+- `/budget` は `lang=en`、`/budget-ja` は `lang=ja`
+- 相互 `hreflang` と `x-default`
+- 言語別 description
+- sitemap に xhtml:link
+
+未実施（公開前承認が必要）:
+- 全ページの `/en/` `/ja/` 分離
+- 既存ブックマーク、`localStorage`、アフィリエイト URL への影響が大きい
+
+### Netlify 301
+
+`netlify.toml` に `force = true` の 301 を追加。Cloudflare Pages はこのファイルを使わない。クエリは Netlify の既定で維持する。
+
+| 旧URL | 移行先 |
+| --- | --- |
+| `/` | `https://shiyou-travel.pages.dev/` |
+| `/about.html` `/about` | `/about` |
+| `/checklist.html` `/checklist` | `/checklist` |
+| `/map.html` `/map` | `/map` |
+| `/notes.html` `/notes` | `/notes` |
+| `/plan.html` `/plan` | `/plan` |
+| `/recommend.html` `/recommend` | `/recommend` |
+| `/shop.html` `/shop` | `/shop` |
+| `/stays.html` `/stays` | `/stays` |
+| `/tours.html` `/tours` | `/tours` |
+| `/privacy.html` `/privacy` | `/privacy` |
+| `/backpacking.html` `/backpacking` | `/backpacking` |
+| `/discounts.html` `/discounts` | `/discounts` |
+| `/airlines.html` `/airlines` | `/airlines` |
+| `/finder.html` `/finder` | `/finder` |
+| `/safety.html` `/safety` | `/safety` |
+| `/budget.html` `/budget` | `/budget` |
+| `/budget-ja.html` `/budget-ja` | `/budget-ja` |
+| `/saved.html` `/saved` | `/saved` |
+| `/place.html` `/place` | `/place` |
+| `/inspire.html` `/inspire` | `/inspire` |
+| `/portfolio.html` `/portfolio` | `/about` |
+| その他 | `/:splat` |
+
+ループ防止: pages.dev 側に同じ転送は置かない。
+
+ロールバック:
+1. この PR を revert するか、`netlify.toml` の redirects を空に戻す
+2. 直前の Netlify 本番デプロイを再公開する
+3. `https://shiyou-otake.netlify.app/about` が 200 を返すことを確認する
+4. pages.dev は触らない
+
+### 最終受入（継続後）
+
+| ID | 項目 | 判定 |
+| --- | --- | --- |
+| Task 01 | 宿泊37軒の写真 | PASS |
+| Task 02 | 地図・位置情報 | PASS |
+| Task 03 | アフィリエイト | BLOCKED |
+| Task 04 | 計測 | PARTIAL（クリックイベントは確認。管理画面は未検証） |
+| Task 05 | 広告開示 | PASS |
+| Task 06 | 日英切替 | PASS |
+| Task 07 | 外部リンク | 未検証（ボット対策の 403/429 が残る） |
+| Task 08 | 内部リンク・診断導線 | PASS |
+| Task 09 | お気に入り保存削除 | PASS |
+| Task 10 | 予算計算・比較 | PASS（比較UIは本ブランチ。本番反映前） |
+| Task 11 | レスポンシブ | PASS |
+| Task 12 | デプロイ・404 | PASS（pages.dev 本番） |
+| Task 13 | お気に入り5カテゴリ | PASS |
+| Task 14 | ADHDチェックリスト | PASS |
+| Task 15 | Humanizer | PARTIAL（全ページ人手校正は未完了） |
+| 追加 | hreflang | PARTIAL |
+| 追加 | Netlify 301 | 未検証（設定済み、本番未反映） |
+| 追加 | Lighthouse | 未検証 |
