@@ -130,7 +130,7 @@
     const chosen = state.ids.map(dest).filter(Boolean);
     root.innerHTML =
       '<div class="compare">' +
-        '<h3 class="display display--m">' + L.title + '</h3>' +
+        (document.getElementById('compare-heading') ? '' : '<h3 class="display display--m">' + L.title + '</h3>') +
         '<p class="compare__lead">' + L.lead + '</p>' +
         '<fieldset class="compare__pick"><legend>' + L.pick + '</legend>' +
           DEST.map(d => {

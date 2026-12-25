@@ -13,8 +13,8 @@ window.addEventListener('click',function(e){
 },true);
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-title-en="Shiyou Travel — Travel with confidence. Discover more. Connect with others." data-title-ja="Shiyou Travel — 自分にぴったりの旅を見つけよう">Shiyou Travel — Travel with confidence. Discover more. Connect with others.</title>
-<meta name="description" content="自分にぴったりの一人旅を探す。行き先診断、安全の基本、予算の目安を日英でまとめています。">
+<title data-title-en="Shiyou Travel — Travel with confidence. Discover more. Connect with others." data-title-ja="Shiyou Travel — 人生を変える一歩を踏み出してみる場所">Shiyou Travel — Travel with confidence. Discover more. Connect with others.</title>
+<meta name="description" content="人生を変える一歩を踏み出してみる場所。行き先選びから旅の準備、安全対策までまとめています。">
 <link rel="canonical" href="https://shiyou-travel.pages.dev/ja/">
 <link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/">
 <link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/">
@@ -36,7 +36,7 @@ window.addEventListener('click',function(e){
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Shippori+Mincho+B1:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="/assets/css/style.css?v=20261225n">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261225p">
 <link rel="stylesheet" href="/assets/css/gallery.css?v=20260914e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23A03E57'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%23FAF6EE' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
   <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
@@ -125,19 +125,19 @@ window.addEventListener('click',function(e){
           <span class="line">Discover more.</span>
         </span>
         <span class="ja">
-          <span class="line"><span class="hero-keep">自分に</span><span class="hero-keep"><span class="text-poppy">ぴったり</span>の旅を</span></span>
-          <span class="line">見つけよう</span>
+          <span class="line"><span class="hero-keep">人生を変える</span><span class="hero-keep"><span class="text-poppy">一歩</span>を</span></span>
+          <span class="line"><span class="hero-keep">踏み出して</span><span class="hero-keep">みる場所</span></span>
         </span>
       </h1>
 
       <p class="lede hero__sub">
         <span class="en">Want to travel but don't know where to start? I've put together destination ideas, practical planning tips and safety advice to help you get started.</span>
-        <span class="ja">旅に出たいけど、どこから始めればいいか分からない。そんな人に向けて、行き先選びから旅の準備、安全対策までまとめました。</span>
+        <span class="ja">このサイトは、旅に出たいけどどこから始めればいいか分からない人に向けて、行き先選びから旅の準備、安全対策までまとめています。</span>
       </p>
 
       <p class="lede">
         <span class="en">Travelling has helped me get to know myself and see what else is possible. After travelling solo in <span data-count="solo">17</span> countries (including Japan), I want to share what helped me choose a destination and feel safer on the road.</span>
-        <span class="ja">旅に出ることで、自分のことをもっと知り、世界が広がりました。日本を含む<span data-count="solo">17</span>か国を一人で旅した経験から、行き先選びや安心して旅をするための工夫をお伝えします。</span>
+        <span class="ja">私自身、旅に出ることで自分のことをもっと知り、世界が広がりました。日本を含む<span data-count="solo">17</span>か国を一人で旅した経験から、行き先の選び方と、安心して安く旅をするための工夫をお伝えします。</span>
       </p>
 
       <div class="hero__actions">
@@ -241,7 +241,14 @@ document.querySelectorAll('.vfilm__play').forEach(function(b){b.addEventListener
 
     <div class="rail"><div class="cards cards--rail reveal" id="destination-grid"></div></div>
     <div class="rail__bar" aria-hidden="true"><span id="rail-dot"></span></div>
-    <div id="dest-compare"></div>
+    <div class="compare-invite">
+      <h3 class="display display--s"><span class="en">Look up a place on its own page</span><span class="ja">行き先は、別のページで調べる</span></h3>
+      <p class="lede"><span class="en">The quiz helps you choose a place. Side-by-side budgets are on the budget page.</span><span class="ja">行き先を決める診断と、行き先の比較は、トップではなくそれぞれのページでできます。</span></p>
+      <p class="compare-invite__actions">
+        <a class="btn btn--primary" href="/ja/finder"><span class="en">Find a destination</span><span class="ja">行き先を診断する</span></a>
+        <a class="btn btn--ghost" href="/ja/budget#compare"><span class="en">Compare on the budget page</span><span class="ja">予算ページで比べる</span></a>
+      </p>
+    </div>
 
     <!-- Passport map -->
     <div class="reveal worldmap" id="map">
@@ -662,8 +669,7 @@ if(r&&d&&r.parentElement)r.parentElement.addEventListener('scroll',function(){va
 <script src="/assets/js/photos.js?v=20260914e"></script>
 <script src="/assets/js/gallery.js?v=20261225j"></script>
 <script src="/assets/js/passport.js?v=20261222"></script>
-<script src="/assets/js/main.js?v=20261225j"></script>
-<script src="/assets/js/compare.js?v=20261225"></script>
+<script src="/assets/js/main.js?v=20261225o"></script>
 
 <script src="/assets/js/search.js?v=quiz1" defer></script>
 <script defer src="/assets/js/qlinks.js?v=quiz1"></script>

@@ -354,7 +354,7 @@ const FAVOURITES_EXTRA = [
     },
     ja: {
       name: 'アルビソーラ', country: 'イタリア',
-      blurb: 'Worldpackersで、リグーリア海岸のアルビソーラ近くにあるドッグホテルのボランティアをしました。犬たちのお世話をして、かわりに泊まる場所とご飯をもらう暮らしです。'
+      blurb: 'Worldpackersで、リグーリア海岸のアルビソーラ近くにあるドッグホテルのボランティアをした街です！犬たちのお世話をして、かわりに泊まる場所とご飯をいただきました。'
     }
   },
   {
@@ -1016,7 +1016,7 @@ function initReveal() {
     entries.forEach(function (entry) {
       if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); }
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  }, { threshold: 0, rootMargin: '0px 0px -60px 0px' });
   items.forEach(function (i) { io.observe(i); });
 }
 
