@@ -565,8 +565,8 @@ Cloudflare Pages はこの `netlify.toml` を使わない。
 | --- | --- | --- |
 | Task 01 | 宿泊37軒の写真 | PASS |
 | Task 02 | 地図・位置情報 | PASS |
-| Task 03 | アフィリエイト | BLOCKED |
-| Task 04 | 計測 | PARTIAL（クリックイベントは確認。管理画面は未検証） |
+| Task 03 | アフィリエイト | PARTIAL（Klook は発行リンク `https://klook.tp.st/5YR5sjUT` を本番反映済み。Agoda / 12Go / Holafly は集客条件達成後まで保留） |
+| Task 04 | 計測 | PASS（クリック計測と、オーナーによる Umami 管理画面の実測確認） |
 | Task 05 | 広告開示 | PASS |
 | Task 06 | 日英切替 | PASS |
 | Task 07 | 外部リンク | PARTIAL（Agoda / 12Go / Holafly は本文確認。GetYourGuide / Worldpackers / Klook / Instagram / LinkedIn はボット対策で本文未確認。リンク切れとは判定していない） |
@@ -577,23 +577,25 @@ Cloudflare Pages はこの `netlify.toml` を使わない。
 | Task 12 | デプロイ・404 | PASS（pages.dev 本番） |
 | Task 13 | お気に入り5カテゴリ | PASS |
 | Task 14 | ADHDチェックリスト | PASS |
-| Task 15 | Humanizer | PASS（公開文の再確認。自然な文章は変更していない。Izmit の下書きは結果から除外済み） |
-| 追加 | hreflang | PARTIAL |
-| 追加 | Netlify 301 | 保留（正式サイト対象外。PR #9 は draft） |
-| 追加 | Lighthouse | PARTIAL（本番ホーム mobile: Performance 62 / Accessibility 100 / Best Practices 100 / SEO 100。LCP 18.9s。フォント遅延読込は LCP を十分に改善しなかったため未採用） |
-| 追加 | 本番比較UI | PASS |
-| 追加 | Umami 管理画面 | BLOCKED |
+| Task 15 | Humanizer | PASS（公開文の再確認。機械翻訳調の定型句は見つからず、自然な文章は変更していない） |
+| 追加 | hreflang | 実装中（`/ja/` 分離、canonical、sitemap。本番未反映） |
+| 追加 | Netlify 301 | 対象外（旧サイト） |
+| 追加 | Lighthouse | PARTIAL（本番ホーム mobile: Performance 62 / Accessibility 100 / Best Practices 100 / SEO 100。LCP 18.9s。フォント遅延読込は改善しなかった） |
+| 追加 | 本番比較UI | PASS（PR #10 本番反映済み） |
+| 追加 | Umami 管理画面 | PASS（オーナー確認済み） |
+| 追加 | Quick Links | PASS（本番 375px で `/` `/shop` `/about` `/stays` の表示中テキストとの重なりなし） |
 
 ### 残存タスク
 
-- BLOCKED: Travelpayouts 管理画面で Agoda / 12Go / Klook / Holafly の正式リンクを発行する
-- BLOCKED: Umami 管理画面で本番イベント受信を確認する
-- 保留: Netlify 301。正式サイト対象外
-- PARTIAL: 予算ページ以外の日英 URL 分離。公開前に承認が必要
-- PARTIAL: 全ページの Humanizer 人手校正
-- 未検証: 外部リンクの実ブラウザ確認
-- 未検証: Lighthouse
-- 完了: モバイルのクイックリンクが比較合計と行き先チップに重なる表示。PR #10 を本番反映済み
+- 完了: Klook 正式リンク `https://klook.tp.st/5YR5sjUT`。PR #14 を本番反映済み
+- 完了: Umami のクリック計測と管理画面確認
+- 完了: PR #10 のモバイル比較機能修正と本番反映
+- 保留: Agoda / 12Go / Holafly。集客条件達成後に対応
+- 対象外: Netlify。旧サイト
+- 実装中: 全ページの日英 URL 分離と canonical / hreflang / sitemap
+- 対象外: デジタル商品、メール登録、新規記事30本。新しい販売・契約・体験の創作が必要
+- 未確認のまま: GetYourGuide / Worldpackers / Instagram / Tripadvisor / Klook 本体はボット対策。リンク切れとは判定していない
+- TikTok はブラウザでページ本文を確認
 
 ### PR #10 本番確認（2026-12-25）
 
@@ -606,4 +608,4 @@ Cloudflare Pages はこの `netlify.toml` を使わない。
 | 比較結果の合計 | PASS | `$255.00` は Quick Links の左に表示される |
 | 入力欄・日数 | PASS | 宿泊・食費・交通・日数の入力は操作できる |
 | 比較・予算・日英 | PASS | 合計 `$255.00` / `$184.00`、日本語見出し、予算 `$292.10`、日数10の保持 |
-| カード本文 | 修正中 | 共通CSSでモバイル本文の右余白を確保。本番未反映 |
+| カード本文 | PASS | PR #12 の共通CSSを本番反映済み。375px で表示中テキストとの重なりなし |

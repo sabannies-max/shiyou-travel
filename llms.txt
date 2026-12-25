@@ -13,7 +13,8 @@ Shiyou Otake writes from personal travel experience. Public pages describe 18 vi
 - [Shop / How to travel](https://shiyou-travel.pages.dev/shop): booking tools, eSIM, insurance and gear
 - [Checklist](https://shiyou-travel.pages.dev/checklist): ADHD-friendly trip preparation list
 - [Budget](https://shiyou-travel.pages.dev/budget): English budget calculator and destination comparison
-- [予算計算](https://shiyou-travel.pages.dev/budget-ja): Japanese budget calculator and destination comparison
+- [予算計算](https://shiyou-travel.pages.dev/ja/budget): Japanese budget calculator and destination comparison
+- Japanese pages use the `/ja/` prefix, for example https://shiyou-travel.pages.dev/ja/about
 - Destination comparison is also on the home page. Daily ranges come from published destination notes. Stay, food and transit splits use the existing budget-page country defaults only where those defaults already exist.
 - [Airlines](https://shiyou-travel.pages.dev/airlines): airlines Shiyou has flown
 - [Backpacking](https://shiyou-travel.pages.dev/backpacking): backpacking routes
