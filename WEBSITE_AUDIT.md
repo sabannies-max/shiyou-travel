@@ -390,10 +390,10 @@
 | sitemap 掲載漏れ | PASS | 公開対象 20 URL。`/inspire` は redirect + noindex、`/portfolio` は about へ redirect、`404` は noindex |
 | canonical | PASS | 公開 HTML は pages.dev。404 は canonical なし（noindex） |
 | 構造化データ | PASS | 公開ページに JSON-LD。トップに FAQPage |
-| hreflang | BLOCKED | 0件。日英 URL 分離は承認後の移行計画 |
-| CSS・フォント・速度 | 未検証 | style.css 約131KB 非圧縮、Google Fonts 継続。Lighthouse 未実施 |
+| hreflang | 実装中 | `/ja/` 分離と sitemap を作業ブランチで用意。本番未反映 |
+| CSS・フォント・速度 | PARTIAL | 本番ホーム mobile Performance 63、LCP 16.4s。描画待ちが 96%。日本語フォントを英語ページから外してもローカル LCP は改善しなかった |
 | JSエラー・回帰 | PASS | 自サイト JS の pageerror なし。preview の Instagram embed が Facebook 側エラーを出す |
-| 本番反映 | BLOCKED | マージ未実施。本番 pages.dev は旧 GYG / 重複 Umami のまま |
+| 本番反映 | PASS | pages.dev が正本。Klook 正式リンクまで反映済み |
 
 ### 未取得アフィリエイト一覧
 
