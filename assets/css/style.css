@@ -88,6 +88,41 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Japanese preview: Klee One. English keeps Fraunces, Instrument Sans, and DM Mono. */
+html[lang="ja"],
+html[data-lang="ja"] {
+  --font-display: 'Klee One', 'Hiragino Sans', sans-serif;
+  --font-body:    'Klee One', 'Hiragino Sans', sans-serif;
+  --font-label:   'Klee One', 'Hiragino Sans', sans-serif;
+}
+html[lang="ja"] body,
+html[data-lang="ja"] body {
+  line-height: 1.8;
+}
+html[lang="ja"] :is(h1, h2, h3, .display, .hero__title, .card__title),
+html[data-lang="ja"] :is(h1, h2, h3, .display, .hero__title, .card__title) {
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  font-weight: 600;
+  word-break: auto-phrase;
+}
+/* Page styles still name Fraunces directly. On Japanese pages, keep those headings in Klee One. */
+html[lang="ja"] body :is(h1, h2, h3, h4, .display, .quiz-intro h1, .social-card h3),
+html[data-lang="ja"] body :is(h1, h2, h3, h4, .display, .quiz-intro h1, .social-card h3) {
+  font-family: 'Klee One', 'Hiragino Sans', sans-serif;
+}
+html[lang="ja"] .b27-title,
+html[data-lang="ja"] .b27-title {
+  font-size: 1.12rem;
+  line-height: 1.45;
+}
+@media (max-width: 760px) {
+  html[lang="ja"] .hero__title.display--xl,
+  html[data-lang="ja"] .hero__title.display--xl {
+    font-size: clamp(1.85rem, 7.4vw, 2.45rem);
+  }
+}
+
 /* ==========================================================================
    Reset & base
    ========================================================================== */
@@ -436,6 +471,9 @@ p { max-width: 68ch; }
 
 .hero__title { margin-bottom: var(--s-3); }
 .hero__title .line { display: block; }
+@media (max-width: 760px) {
+  .hero__title .hero-keep { display: block; }
+}
 .hero__title .line--indent { padding-left: 0.12em; }
 
 .hero__actions {
