@@ -409,7 +409,7 @@
 | Epos card | `https://www.eposcard.co.jp/` | 未提携 / 素リンク | `/shop` | カード会社または ASP の正式リンク取得後に置換 |
 | foodpanda | `https://www.foodpanda.com/` | 未提携 / 素リンク | `/shop` | 公式パートナー URL 取得後に置換 |
 | UNIQLO | UNIQLO 商品ページ | 未提携 / 素リンク | `/shop` | 楽天/公式アフィリエイト等の正式リンク取得後に置換 |
-| Klook | `https://www.klook.com/` | 素リンク。shop コメントは Travelpayouts Drive 変換と記載 | `/shop` | Travelpayouts Drive が本番で Klook を変換するか管理画面で確認。変換されない場合は Klook の正式 tracking URL を発行 |
+| Klook | `https://klook.tp.st/5YR5sjUT` | 発行済み Travelpayouts リンク。転送先の `pid=777341` を確認 | `/shop` | 本番反映後に同じリンクが開くことを確認 |
 | Holafly | `https://esim.holafly.com/` | 未提携 / 素リンク | `/shop` app map | Holafly 直接提携または ASP で正式 URL を発行 |
 
 既存の正式コードは維持: Travelpayouts `582466` / `tp.st`, Trip.com `Allianceid=10931222`, Hostelworld `camref:1011l5R6LD`, SafetyWing `referenceID=26503728`, GetYourGuide `partner_id=GZZ5QOZ`, Amazon `tag=shiyoutrave0d-22`, Wise `wise.com/invite/dic/ohtakes`.
