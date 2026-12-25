@@ -32,4 +32,137 @@
   </url>
   <url><loc>https://shiyou-travel.pages.dev/saved</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://shiyou-travel.pages.dev/place</loc><lastmod>2026-12-25</lastmod></url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/about</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/about"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/about"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/checklist</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/checklist"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/checklist"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/checklist"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/map</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/map"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/map"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/map"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/notes</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/notes"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/notes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/notes"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/plan</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/plan"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/plan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/plan"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/recommend</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/recommend"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/recommend"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/recommend"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/shop</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/shop"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/shop"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/shop"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/stays</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/stays"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/stays"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/stays"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/tours</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/tours"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/tours"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/tours"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/privacy</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/privacy"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/backpacking</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/backpacking"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/backpacking"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/backpacking"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/discounts</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/discounts"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/discounts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/discounts"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/airlines</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/airlines"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/airlines"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/airlines"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/finder</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/finder"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/finder"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/finder"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/safety</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/safety"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/safety"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/safety"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/budget</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/budget"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/budget"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/budget"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/saved</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/saved"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/saved"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/saved"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/place</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/place"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/place"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/place"/>
+  </url>
 </urlset>

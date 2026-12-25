@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja" data-lang="ja"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-title-ja="行き先診断 | Shiyou Travel" data-title-en="Destination Finder | Shiyou Travel">Destination Finder | Shiyou Travel</title>
+<meta name="description" content="Answer five questions to find your next solo trip. 5つの質問で、あなたにぴったりの旅先を診断。">
+<link rel="canonical" href="https://shiyou-travel.pages.dev/ja/finder">
+<link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/finder">
+<link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/finder">
+<link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/finder">
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Fraunces carries the SOFT + WONK axes that give the retro swash feel -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Shippori+Mincho+B1:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/assets/css/style.css?v=20261225d">
+
+<style>
+body.page-finder{background:#fffaf5;color:#30233e;--poppy:#7758A3;--paper-3:#ffafeb}
+.page-finder .header{background:#fff}
+#finder{scroll-margin-top:90px;padding-bottom:44px}
+#finder:before{content:"";display:block;height:15px;background:radial-gradient(circle,#201922 2px,transparent 2.4px) center/16px 16px white}
+#finder .container{max-width:950px}
+.quiz-intro{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:clamp(20px,4vw,42px) auto 24px;max-width:900px}
+.quiz-intro h1{color:#684899;font:700 clamp(1.85rem,4.5vw,3.6rem)/1.16 Fraunces,serif;letter-spacing:-.035em;margin:10px 0;text-wrap:balance}
+.quiz-intro p{line-height:1.6;font-size:.98rem}
+.quiz-intro small{font:600 .76rem/1.4 monospace;letter-spacing:.11em;color:#513072;background:#F6C45C;padding:5px 10px;border-radius:20px}
+.quiz-photos{display:flex;padding:8px 12px 8px 0}
+.quiz-photos img{width:clamp(88px,10vw,127px);aspect-ratio:4/5;object-fit:cover;border:5px solid white;box-shadow:0 3px 13px #36205026;transform:rotate(-7deg)}
+.quiz-photos img+img{transform:rotate(7deg);margin-left:-24px}
+#finder .finder{background:white;border:1.5px solid #533570;padding:clamp(17px,3.2vw,32px);box-shadow:6px 6px #ffafeb}
+#finder .finder__bar{background:#eee7fa;height:8px}
+#finder .finder__bar span{background:#7758A3}
+#finder .finder__q .label{display:none}
+#finder .finder__q h2{font-size:clamp(1.3rem,3vw,2rem);line-height:1.4}
+#finder .finder__q p:empty{display:none}
+#finder .options{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#finder .option{background:#fcfaff;border:1px solid #d4c6e9;color:#30233e;min-height:72px;border-radius:16px}
+#finder .option:hover,#finder .option[aria-pressed=true]{background:#ede4ff;border-color:#7758a3;box-shadow:inset 4px 0 #7758a3}
+#finder .option__sub{color:#534766}
+#finder :focus-visible{outline:3px solid #3874b8;outline-offset:3px}
+#finder .finder__q:focus,#finder-result:focus{outline:none}
+#finder .finder__nav{margin-top:20px}
+#finder .btn--primary{background:#7758a3;color:white}
+#finder-result{scroll-margin-top:115px;overflow-wrap:anywhere}
+.quiz-links{display:grid;grid-template-columns:auto 1fr 1fr;gap:14px;align-items:center;max-width:900px;margin:32px auto 0}
+.quiz-links a{display:flex;align-items:center;gap:10px;text-decoration:none;line-height:1.3;min-height:48px;font-weight:600}
+.quiz-links svg{flex:none}
+.quiz-links .quiz-home{color:#65488a;padding:8px 22px 8px 0;font-size:.92rem;gap:6px}
+.quiz-home:hover{text-decoration:underline;text-underline-offset:4px}
+.quiz-links .quiz-action{padding:16px 20px;min-height:60px;border:1px solid #402c571f;border-radius:18px;color:#33254b;font-size:1rem;box-shadow:0 3px 0 #422b5614;transition:transform .16s,box-shadow .16s}
+.quiz-action svg:last-child{margin-left:auto}
+.quiz-guide{background:#ddecff}
+.quiz-budget{background:#ffecb7}
+@media(hover:hover){.quiz-action:hover{transform:translateY(-2px);box-shadow:0 5px 0 #422b5624}}
+.quiz-action:active{transform:translateY(1px);box-shadow:none}
+@media(max-width:680px){
+.quiz-links{grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.quiz-links .quiz-action{padding:12px;gap:7px;font-size:.9rem;border-radius:15px;min-height:68px}
+.quiz-action svg:first-child{width:19px}
+.quiz-action svg:last-child{width:15px}
+.quiz-links .quiz-home{grid-column:1/-1;grid-row:2;justify-self:center;padding:8px 16px}
+}
+@media(max-width:359px){.quiz-links{grid-template-columns:1fr}.quiz-links .quiz-home{grid-row:3}.quiz-links .quiz-action{min-height:52px}}
+@media(prefers-reduced-motion:reduce){.quiz-links .quiz-action{transition:none;transform:none}}
+@media(max-width:680px){.quiz-photos{display:none}#finder .options{grid-template-columns:1fr;gap:9px}#finder .option{padding:12px;min-height:56px}#finder .finder__progress,#finder .finder__q{margin-bottom:15px}.quiz-intro h1{font-size:1.8rem}.quiz-intro{margin:20px 0}}
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b1d9bcc6-1948-4eeb-9cbe-c217370577b3" data-domains="shiyou-travel.pages.dev"></script>
+<script defer src="/assets/js/track.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://shiyou-travel.pages.dev/#website","url":"https://shiyou-travel.pages.dev/","name":"Shiyou Travel","inLanguage":["en","ja"],"publisher":{"@id":"https://shiyou-travel.pages.dev/#person"}},{"@type":"Person","@id":"https://shiyou-travel.pages.dev/#person","name":"Shiyou Otake","alternateName":"大竹紫葉","url":"https://shiyou-travel.pages.dev/about","jobTitle":"Tour guide and solo travel writer","sameAs":["https://www.instagram.com/shiyou_1019/","https://www.tiktok.com/@shiyoutravels","https://jp.linkedin.com/in/shiyouotake"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://shiyou-travel.pages.dev/"},{"@type":"ListItem","position":2,"name":"Destination Finder | Shiyou Travel","item":"https://shiyou-travel.pages.dev/finder"}]}]}</script>
+<script>(function(){var r=document.documentElement;r.lang='ja';r.dataset.lang='ja';try{localStorage.setItem('shiyou-lang','ja')}catch(e){}document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.lang__btn');if(!b||b.dataset.lang!=='en')return;e.preventDefault();e.stopImmediatePropagation();var p=location.pathname.replace(/^\/ja(?=\/|$)/,'')||'/';if(p==='/index.html')p='/';location.assign(p+location.search+location.hash);},true);document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.lang__btn').forEach(function(btn){btn.setAttribute('aria-pressed',String(btn.dataset.lang==='ja'));});});})();</script>
+</head><body class="page-finder">
+<header class="header">
+  <div class="container header__inner">
+
+    <a class="logo" href="/ja/">
+      <svg class="logo__mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2c1.6 4 3.4 6 7 7-3.6 1-5.4 3-7 7-1.6-4-3.4-6-7-7 3.6-1 5.4-3 7-7Z" fill="currentColor"/>
+        <circle cx="19.5" cy="18.5" r="2" fill="currentColor" opacity=".55"/>
+      </svg>
+      Shiyou
+      <span class="logo__tag">
+        <span class="en">Solo travel to know the world</span><span class="ja">世界を知るための一人旅</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Main" data-aria-en="Main" data-aria-ja="メインナビゲーション">
+      <ul class="nav__list" id="nav-list">
+<li><a class="nav__link" href="/ja/budget"><span class="en">Travel Budget</span></a><a class="nav__link" href="/ja/budget"><span class="ja">旅行予算</span></a></li>
+        <li><a class="nav__link" href="/ja/about"><span class="en">About me</span><span class="ja">私について</span></a></li>
+      </ul>
+
+      <div class="lang" role="group" aria-label="Language" data-aria-en="Language" data-aria-ja="言語選択">
+        <button class="lang__btn" data-lang="en" aria-pressed="true">EN</button>
+        <button class="lang__btn" data-lang="ja" aria-pressed="false">日本語</button>
+      </div>
+
+      <a class="btn btn--primary btn--sm" href="/ja/#contact">
+        <span class="en">Ask Shiyou</span><span class="ja">相談する</span>
+      </a>
+    </nav>
+
+  </div>
+</header>
+
+<main id="main"><section id="finder"><div class="container">
+<div class="quiz-intro"><div>
+<small>SHIYOU TRAVEL · <span class="ja">全5問</span><span class="en">5 QUESTIONS</span></small>
+<h1><span class="ja">あなたにぴったりの旅先は？</span><span class="en">Where should you go next?</span></h1>
+<p><span class="ja">どんな旅が好き？ 予算はどのくらい？ 私が一人で旅した場所の中から、あなたに合いそうな行き先を見つけよう。</span><span class="en">Tell me how you like to travel and what your budget looks like. I’ll help you find a destination among the places I’ve explored on my own.</span></p>
+</div><div class="quiz-photos" aria-hidden="true"><img src="/assets/img/hoi-an.jpg" alt="Hoi An / ホイアン"><img src="/assets/img/cappadocia.jpg" alt="Cappadocia landscape / カッパドキアの風景"></div></div>
+<noscript><span class="ja">診断にはJavaScriptを有効にしてください。</span><span class="en">Enable JavaScript to take the quiz.</span></noscript>
+<div class="finder">
+      <div class="finder__progress">
+        <div class="finder__bar"><span></span></div>
+        <span class="finder__count">1 / 5</span>
+      </div>
+
+      <div id="finder-form">
+        <div class="finder__q" id="finder-question" aria-live="polite" tabindex="-1"></div>
+        <div class="options" id="finder-options"></div>
+
+        <div class="finder__nav">
+          <button type="button" class="btn btn--ghost btn--sm" id="finder-back" disabled>
+            <span class="en">Back</span><span class="ja">戻る</span>
+          </button>
+          <button type="button" class="btn btn--primary btn--sm" id="finder-next" disabled>
+            <span class="en">Next</span><span class="ja">次へ</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="result" id="finder-result" tabindex="-1" aria-live="polite"></div>
+    </div>
+<nav class="quiz-links" aria-label="Travel planning" data-aria-ja="旅の計画" data-aria-en="Travel planning">
+  <a class="quiz-home" href="/ja/"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span class="ja">ホーム</span><span class="en">Home</span></a>
+  <a class="quiz-action quiz-guide" href="/ja/#destinations"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg><span class="ja">旅先ガイド</span><span class="en">Destination guides</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+  <a class="quiz-action quiz-budget ja" href="/ja/budget"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 8V6H5a2 2 0 0 1 0-4h13v4M3 4v15a2 2 0 0 0 2 2h15v-5"/><rect x="14" y="10" width="8" height="6" rx="2"/><path d="M17 13h.1"/></svg>旅行予算<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+  <a class="quiz-action quiz-budget en" href="/ja/budget"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 8V6H5a2 2 0 0 1 0-4h13v4M3 4v15a2 2 0 0 0 2 2h15v-5"/><rect x="14" y="10" width="8" height="6" rx="2"/><path d="M17 13h.1"/></svg>Travel budget<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+</nav>
+  </div>
+</section>
+</main>
+<script src="/assets/js/main.js?v=20261222copy4"></script>
+<script defer src="/assets/js/site-language.js?v=quiz1"></script></body></html>
