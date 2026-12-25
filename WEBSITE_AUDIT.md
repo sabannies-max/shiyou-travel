@@ -1,10 +1,10 @@
 # Shiyou Travel Website Audit
 
 - 最終確認日: 2026-12-25
-- 作業ブランチ: `cursor/compare-seo-redirects-e0cf`
+- 作業ブランチ: `cursor/prod-audit-compare-fix-e0cf`
 - 正本: https://shiyou-travel.pages.dev/
-- 旧サイト: https://shiyou-otake.netlify.app/
-- GitHub `main`: PR #7 マージ済み `a9a9ee9`
+- 旧サイト: Netlify は公開・修正対象外
+- GitHub `main`: PR #8 マージ済み `42b55fd`
 - 方針: 市場調査は添付レポートを再利用。未取得の提携URLは捏造しない。
 
 ## Phase 0 確認メモ
@@ -478,10 +478,10 @@ PR #7 は `main` に squash merge 済み。Cloudflare Pages 本番 `https://shiy
 | レスポンシブ | PASS | 320/375/390/768/1024/1440 で横スクロール 0 |
 | JSエラー | PASS | 自サイト pageerror なし |
 | アフィリエイトクリック計測 | PASS | 本番 shop の GYG クリックで `affiliate-click` を確認。Umami 管理画面の受信は未検証 |
-| 旅行先比較 UI | PASS | 本ブランチで実装。ローカル検証済み。本番未反映 |
-| hreflang | PARTIAL | `/budget` と `/budget-ja` のみ相互指定。他ページの URL 分離は未実施 |
-| Netlify 301 | BLOCKED | 未検証のまま PR #8 から分離。preview は Netlify Team protection で 401。本番 Netlify は旧サイトのまま 200 |
-| 未取得アフィリエイト | BLOCKED | Drive は読込済みだが Agoda / 12Go / Klook / Holafly は素リンクのまま |
+| 旅行先比較 UI | PASS | 本番で初期合計 `$255.00` / `$184.00`。日本語切替、ラオス空欄、不正日数の拒否を確認 |
+| hreflang | PARTIAL | 本番 `/budget` と `/budget-ja` に en / ja / x-default。他ページの URL 分離は未実施 |
+| Netlify 301 | 保留 | ユーザー指示により追加調査・公開を停止。正式サイトは pages.dev |
+| 未取得アフィリエイト | BLOCKED | 本番 shop の Agoda / 12Go / Klook / Holafly は素リンクのまま。Travelpayouts 管理画面は未認証 |
 
 ### 旅行先比較
 
@@ -572,12 +572,25 @@ Cloudflare Pages はこの `netlify.toml` を使わない。
 | Task 07 | 外部リンク | 未検証（ボット対策の 403/429 が残る） |
 | Task 08 | 内部リンク・診断導線 | PASS |
 | Task 09 | お気に入り保存削除 | PASS |
-| Task 10 | 予算計算・比較 | PASS（比較UIは本ブランチ。本番反映前） |
+| Task 10 | 予算計算・比較 | PASS（本番の予算合計 `$292.10`、日数10で `$423.20`、日英切替後も日数10を保持） |
 | Task 11 | レスポンシブ | PASS |
 | Task 12 | デプロイ・404 | PASS（pages.dev 本番） |
 | Task 13 | お気に入り5カテゴリ | PASS |
 | Task 14 | ADHDチェックリスト | PASS |
 | Task 15 | Humanizer | PARTIAL（全ページ人手校正は未完了） |
 | 追加 | hreflang | PARTIAL |
-| 追加 | Netlify 301 | BLOCKED（preview が Team protection。PR #8 から分離済み） |
+| 追加 | Netlify 301 | 保留（正式サイト対象外。PR #9 は draft） |
 | 追加 | Lighthouse | 未検証 |
+| 追加 | 本番比較UI | PASS |
+| 追加 | Umami 管理画面 | BLOCKED |
+
+### 残存タスク
+
+- BLOCKED: Travelpayouts 管理画面で Agoda / 12Go / Klook / Holafly の正式リンクを発行する
+- BLOCKED: Umami 管理画面で本番イベント受信を確認する
+- 保留: Netlify 301。正式サイト対象外
+- PARTIAL: 予算ページ以外の日英 URL 分離。公開前に承認が必要
+- PARTIAL: 全ページの Humanizer 人手校正
+- 未検証: 外部リンクの実ブラウザ確認
+- 未検証: Lighthouse
+- 未公開: モバイルのクイックリンクが比較合計に重なる表示。修正は preview 用ブランチにあり、本番未反映
