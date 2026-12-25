@@ -2978,4 +2978,5 @@ body.page-home .hero, .hero { text-align: center; }
 @media(max-width:800px){
   .compare__grid{grid-template-columns:1fr}
   .compare{padding-bottom:76px}
+  .compare__total{padding-right:7.5rem}
 }
