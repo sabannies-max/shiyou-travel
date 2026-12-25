@@ -44,7 +44,9 @@ window.addEventListener('click',function(e){
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Fraunces carries the SOFT + WONK axes that give the retro swash feel -->
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
 <link rel="preload" href="assets/css/style.css?v=20261225f" as="style">
 <link rel="stylesheet" href="assets/css/style.css?v=20261225f">
@@ -104,6 +106,14 @@ window.addEventListener('click',function(e){
 
   </div>
 </header>
+<div class="sitesearch" role="search">
+  <div class="container sitesearch__inner">
+    <label class="sitesearch__field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" class="sitesearch__input" autocomplete="off" aria-label="Search the site" placeholder="Search the site (e.g. eSIM, hostel, Kyoto)">
+    <button type="button" class="sitesearch__clear" aria-label="Clear">×</button></label>
+    <div class="sitesearch__panel" hidden aria-live="polite"></div>
+  </div>
+</div>
 <!-- GROUP BAR — four paths, the same on every page; the row under it shows only the current path -->
 <nav class="inspire-bar" aria-label="Sections" data-aria-en="Sections" data-aria-ja="サイトメニュー">
   <ul class="inspire-bar__list">
@@ -674,7 +684,7 @@ if(r&&d&&r.parentElement)r.parentElement.addEventListener('scroll',function(){va
 <script defer src="assets/js/main.js?v=20261225f"></script>
 <script defer src="assets/js/compare.js?v=20261225"></script>
 
-<script src="assets/js/search.js?v=quiz1" defer></script>
+<script src="assets/js/search.js?v=20261225f" defer></script>
 <script defer src="assets/js/qlinks.js?v=quiz1"></script>
 <script defer src="assets/js/site-language.js?v=20261225e"></script>
 <script>addEventListener('pageshow',()=>{const retiredStayIds = new Set([
