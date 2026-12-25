@@ -390,7 +390,7 @@
 | sitemap 掲載漏れ | PASS | 公開対象 20 URL。`/inspire` は redirect + noindex、`/portfolio` は about へ redirect、`404` は noindex |
 | canonical | PASS | 公開 HTML は pages.dev。404 は canonical なし（noindex） |
 | 構造化データ | PASS | 公開ページに JSON-LD。トップに FAQPage |
-| hreflang | 実装中 | `/ja/` 分離と sitemap を作業ブランチで用意。本番未反映 |
+| hreflang | PASS | 本番 `/ja/about` は日本語、`/about` は英語。`/budget-ja` は `/ja/budget` へ 301。sitemap に日英 URL と hreflang |
 | CSS・フォント・速度 | PARTIAL | 本番ホーム mobile Performance 63、LCP 16.4s。描画待ちが 96%。日本語フォントを英語ページから外してもローカル LCP は改善しなかった |
 | JSエラー・回帰 | PASS | 自サイト JS の pageerror なし。preview の Instagram embed が Facebook 側エラーを出す |
 | 本番反映 | PASS | pages.dev が正本。Klook 正式リンクまで反映済み |
@@ -578,7 +578,7 @@ Cloudflare Pages はこの `netlify.toml` を使わない。
 | Task 13 | お気に入り5カテゴリ | PASS |
 | Task 14 | ADHDチェックリスト | PASS |
 | Task 15 | Humanizer | PASS（公開文の再確認。機械翻訳調の定型句は見つからず、自然な文章は変更していない） |
-| 追加 | hreflang | 実装中（`/ja/` 分離、canonical、sitemap。本番未反映） |
+| 追加 | hreflang | PASS（PR #13 本番反映。`/ja/`、canonical、hreflang、sitemap を確認） |
 | 追加 | Netlify 301 | 対象外（旧サイト） |
 | 追加 | Lighthouse | PARTIAL（本番ホーム mobile: Performance 62 / Accessibility 100 / Best Practices 100 / SEO 100。LCP 18.9s。フォント遅延読込は改善しなかった） |
 | 追加 | 本番比較UI | PASS（PR #10 本番反映済み） |
@@ -592,7 +592,7 @@ Cloudflare Pages はこの `netlify.toml` を使わない。
 - 完了: PR #10 のモバイル比較機能修正と本番反映
 - 保留: Agoda / 12Go / Holafly。集客条件達成後に対応
 - 対象外: Netlify。旧サイト
-- 実装中: 全ページの日英 URL 分離と canonical / hreflang / sitemap
+- 完了: 全ページの日英 URL 分離と canonical / hreflang / sitemap。PR #13 を本番反映済み
 - 対象外: デジタル商品、メール登録、新規記事30本。新しい販売・契約・体験の創作が必要
 - 未確認のまま: GetYourGuide / Worldpackers / Instagram / Tripadvisor / Klook 本体はボット対策。リンク切れとは判定していない
 - TikTok はブラウザでページ本文を確認
