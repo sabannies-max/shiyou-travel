@@ -34,7 +34,7 @@
       },true));
     }
     if(root.hasAttribute('data-lang-fallback')){
-      let saved='en';try{saved=localStorage.getItem('shiyou-lang')||'en';}catch(e){}
+      let saved=(/^\/ja(?:\/|$)/.test(location.pathname)||/(?:^|\/)budget-ja(?:\.html)?$/.test(location.pathname))?'ja':'en';
       document.querySelectorAll('.lang__btn').forEach(btn=>btn.addEventListener('click',()=>setFallback(btn.dataset.lang)));
       setFallback(saved);
     }

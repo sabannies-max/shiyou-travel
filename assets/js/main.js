@@ -1030,8 +1030,7 @@ document.addEventListener('error', function (e) {
    -------------------------------------------------------------------------- */
 
 document.addEventListener('DOMContentLoaded', function () {
-  let saved = 'en';
-  try { saved = localStorage.getItem('shiyou-lang') || 'en'; } catch (e) { /* ignore */ }
+  let saved = (/^\/ja(?:\/|$)/.test(location.pathname) || /(?:^|\/)budget-ja(?:\.html)?$/.test(location.pathname)) ? 'ja' : 'en';
 
   document.querySelectorAll('.lang__btn').forEach(function (btn) {
     btn.addEventListener('click', function () { setLang(btn.dataset.lang); });
