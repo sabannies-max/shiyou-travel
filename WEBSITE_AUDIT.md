@@ -64,8 +64,8 @@
 - 優先度: P0
 - 修正前の問題: 本番は同一ドメイン重複。GitHub は Netlify+Pages。budget / finder / saved は計測タグなし。Amazon 短縮リンク `link.amazon` がクリック計測対象外
 - 証拠: 本番 HTML の `data-domains="shiyou-travel.pages.dev,shiyou-travel.pages.dev"`
-- 修正内容: `data-domains` を重複なしの `shiyou-travel.pages.dev,shiyou-otake.netlify.app` に統一。欠落ページへ Umami + track.js を追加。`link.amazon` を affiliate-click 判定に追加
-- テスト結果: ローカル HTML の data-domains を全ページ確認。localhost では Travelpayouts が CORS で失敗するが、これは本番ドメイン外の既知挙動
+- 修正内容: Cloudflare Pages が配信時に `shiyou-otake.netlify.app` を `shiyou-travel.pages.dev` へ書き換えるため、`data-domains` は `shiyou-travel.pages.dev` のみにした。欠落ページへ Umami + track.js を追加。`link.amazon` を affiliate-click 判定に追加
+- テスト結果: 初回プレビューで二重ドメインが再発したため修正。管理画面の実イベントは未確認
 - ステータス: PARTIALLY COMPLETE
 - 残存問題: Umami / 各ASP 管理画面での報酬帰属・実イベント受信は未確認（BLOCKED）
 - 最終確認日: 2026-12-25
