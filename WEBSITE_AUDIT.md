@@ -352,3 +352,108 @@
 - BLOCKED: 2（P1-2 未取得アフィリエイト、P2-1 Netlify 301）
 - NOT COMPLETE: 0（大規模 URL 分離は承認待ちのため Phase 4 を PARTIALLY COMPLETE とした）
 - NOT APPLICABLE: ショップ空URLの現行データ（コメントのみで実データなし）
+
+---
+
+## マージ前受入監査（2026-12-25）
+
+検証対象: ローカル `http://127.0.0.1:8765` と Cloudflare preview `https://cursor-phase1-5-audit-fixes.shiyou-travel.pages.dev`。CI 成功だけでは合格にしていない。
+
+### 既存15項目
+
+| ID | 項目 | 判定 | 根拠 |
+| --- | --- | --- | --- |
+| Task 01 | 宿泊37軒の写真 | PASS | 37カード。許諾済み写真は既存5件のみ。未確認写真は追加していない |
+| Task 02 | 地図・位置情報 | PASS | stay-map ピン 37。名称・地図リンクあり |
+| Task 03 | アフィリエイト | BLOCKED | GYG 4件は修正済。未取得9系統は素リンクのまま |
+| Task 04 | 計測 | BLOCKED | preview の Umami domain は修正済。管理画面の実イベントは未確認 |
+| Task 05 | 広告開示 | PASS | 主要予約ページと privacy に日英開示あり |
+| Task 06 | 日英切替 | PASS | 主要8ページで JA 切替と表示を確認。全文字列の人手校正は未検証 |
+| Task 07 | 外部リンク | 未検証 | 優先130件中、自動取得は 200/403/503/999 が混在。ボット対策のため実ブラウザ未確認 |
+| Task 08 | 内部リンク・診断導線 | PASS | preview 主要ルート 200、不明パス 404。finder 結果からガイドリンク 7 |
+| Task 09 | お気に入り保存削除 | PASS | 保存・削除・リロード保持 |
+| Task 10 | 予算計算・比較 | FAIL | 予算計算は PASS。旅行先の専用比較 UI は現行コードに存在しない |
+| Task 11 | レスポンシブ | PASS | 375 / 768 / 1440 で横スクロール 0。前回 320/390/1024 も 0 |
+| Task 12 | デプロイ・404 | PASS | preview 配信成功。本番は未マージのため旧内容のまま |
+| Task 13 | お気に入り5カテゴリ | PASS | stay / play / destination / airline / discount |
+| Task 14 | ADHDチェックリスト | PASS | 保存・進捗 `1 / 55`・JA 表示 |
+| Task 15 | Humanizer | FAIL | Membership の Coming soon は妥当。about の「準備中」は修正。全ページ文体の人手監査は未完了。公開 tours から placeholder カードは除外済 |
+
+### 追加品質項目
+
+| 項目 | 判定 | 根拠 |
+| --- | --- | --- |
+| GYG 漏れ4件 | PASS | preview `/about` 3件と `/tours` ハイヴァン峠に `partner_id=GZZ5QOZ` |
+| 空URL 1件 | PASS | 現行 shop データに空 URL なし。描画カードの空 href 0。tours の空 URL 2件はボタン非表示 |
+| 未設定アフィリエイト 9件 | BLOCKED | 下記一覧。正式 URL 未取得のため未置換 |
+| 画像 alt 121枚以上 | PASS | HTML 空 alt 0。描画後も主要9ページで空 alt 0 / 200 img |
+| sitemap 掲載漏れ | PASS | 公開対象 20 URL。`/inspire` は redirect + noindex、`/portfolio` は about へ redirect、`404` は noindex |
+| canonical | PASS | 公開 HTML は pages.dev。404 は canonical なし（noindex） |
+| 構造化データ | PASS | 公開ページに JSON-LD。トップに FAQPage |
+| hreflang | BLOCKED | 0件。日英 URL 分離は承認後の移行計画 |
+| CSS・フォント・速度 | 未検証 | style.css 約131KB 非圧縮、Google Fonts 継続。Lighthouse 未実施 |
+| JSエラー・回帰 | PASS | 自サイト JS の pageerror なし。preview の Instagram embed が Facebook 側エラーを出す |
+| 本番反映 | BLOCKED | マージ未実施。本番 pages.dev は旧 GYG / 重複 Umami のまま |
+
+### 未取得アフィリエイト一覧
+
+正式リンクは捏造していない。発行はオーナー操作が必要。新規契約は未実施。
+
+| サービス | 現在のURL | 提携状況 | 対象ページ | 発行手順 |
+| --- | --- | --- | --- | --- |
+| Agoda | `https://www.agoda.com/` | 未提携 / 素リンク | `/shop` shop.js `agoda` | Travelpayouts にログイン → Agoda 案件を申請 → 承認後の tracking URL を `shop.js` の `url` に入れ `affiliate: false` を外す |
+| Google Flights | `https://www.google.com/travel/flights` | アフィリエイト対象外の検索 | `/shop` | 提携不要。現状維持 |
+| 12Go | `https://12go.asia/` | 未提携 / 素リンク | `/shop` | Travelpayouts で 12Go を申請し、発行 URL に置換 |
+| FlixBus | `https://www.flixbus.com/` | 未提携 / 素リンク | `/shop` | Travelpayouts または公式パートナー画面で発行後に置換 |
+| Grab | `https://www.grab.com/` | 未提携 / 素リンク | `/shop` | 公式アフィリエイトの有無を管理画面で確認。未取得なら素リンク維持 |
+| Epos card | `https://www.eposcard.co.jp/` | 未提携 / 素リンク | `/shop` | カード会社または ASP の正式リンク取得後に置換 |
+| foodpanda | `https://www.foodpanda.com/` | 未提携 / 素リンク | `/shop` | 公式パートナー URL 取得後に置換 |
+| UNIQLO | UNIQLO 商品ページ | 未提携 / 素リンク | `/shop` | 楽天/公式アフィリエイト等の正式リンク取得後に置換 |
+| Klook | `https://www.klook.com/` | 素リンク。shop コメントは Travelpayouts Drive 変換と記載 | `/shop` | Travelpayouts Drive が本番で Klook を変換するか管理画面で確認。変換されない場合は Klook の正式 tracking URL を発行 |
+| Holafly | `https://esim.holafly.com/` | 未提携 / 素リンク | `/shop` app map | Holafly 直接提携または ASP で正式 URL を発行 |
+
+既存の正式コードは維持: Travelpayouts `582466` / `tp.st`, Trip.com `Allianceid=10931222`, Hostelworld `camref:1011l5R6LD`, SafetyWing `referenceID=26503728`, GetYourGuide `partner_id=GZZ5QOZ`, Amazon `tag=shiyoutrave0d-22`, Wise `wise.com/invite/dic/ohtakes`.
+
+### 旧 Netlify 301 対応表（未実施・承認待ち）
+
+旧サイトは変更していない。承認後に Netlify の `_redirects` または同等設定へ入れる。
+
+| 旧URL | 移行先 |
+| --- | --- |
+| `https://shiyou-otake.netlify.app/` | `https://shiyou-travel.pages.dev/` |
+| `/about` | `https://shiyou-travel.pages.dev/about` |
+| `/checklist.html` および `/checklist` | `https://shiyou-travel.pages.dev/checklist` |
+| `/map.html` および `/map` | `https://shiyou-travel.pages.dev/map` |
+| `/notes.html` および `/notes` | `https://shiyou-travel.pages.dev/notes` |
+| `/plan.html` および `/plan` | `https://shiyou-travel.pages.dev/plan` |
+| `/recommend.html` および `/recommend` | `https://shiyou-travel.pages.dev/recommend` |
+| `/shop.html` および `/shop` | `https://shiyou-travel.pages.dev/shop` |
+| `/stays.html` および `/stays` | `https://shiyou-travel.pages.dev/stays` |
+| `/tours.html` および `/tours` | `https://shiyou-travel.pages.dev/tours` |
+| `/privacy.html` および `/privacy` | `https://shiyou-travel.pages.dev/privacy` |
+| `/backpacking.html` および `/backpacking` | `https://shiyou-travel.pages.dev/backpacking` |
+| `/discounts.html` および `/discounts` | `https://shiyou-travel.pages.dev/discounts` |
+| `/airlines.html` および `/airlines` | `https://shiyou-travel.pages.dev/airlines` |
+| `/inspire.html` および `/inspire` | `https://shiyou-travel.pages.dev/` |
+| `/finder.html` および `/finder` | `https://shiyou-travel.pages.dev/finder` |
+| `/safety.html` および `/safety` | `https://shiyou-travel.pages.dev/safety` |
+| `/budget.html` および `/budget` | `https://shiyou-travel.pages.dev/budget` |
+| `/budget-ja.html` および `/budget-ja` | `https://shiyou-travel.pages.dev/budget-ja` |
+| `/saved.html` および `/saved` | `https://shiyou-travel.pages.dev/saved` |
+| `/place.html` および `/place` | `https://shiyou-travel.pages.dev/place` |
+| その他パス | `https://shiyou-travel.pages.dev/:splat` |
+
+ロールバック:
+1. Netlify の `_redirects` / リダイレクト設定を削除または無効化する。
+2. 直前の Netlify 本番デプロイを再公開する。
+3. 旧 sitemap / canonical が Netlify 自身を指す状態に戻ったことを確認する。
+4. pages.dev 側は触らない。
+
+### 最終承認に必要な判断
+
+1. PR #7 をマージして pages.dev 本番へ出すか。
+2. 未取得アフィリエイトを誰がいつ発行するか。
+3. 旧 Netlify 301 を実施するか。
+4. 旅行先比較 UI を新規実装するか。
+5. hreflang / 日英 URL 分離を着手するか。
+6. マージ後に Umami と ASP の実測確認をするか。
