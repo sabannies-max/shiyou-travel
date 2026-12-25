@@ -569,7 +569,7 @@ Cloudflare Pages はこの `netlify.toml` を使わない。
 | Task 04 | 計測 | PARTIAL（クリックイベントは確認。管理画面は未検証） |
 | Task 05 | 広告開示 | PASS |
 | Task 06 | 日英切替 | PASS |
-| Task 07 | 外部リンク | 未検証（ボット対策の 403/429 が残る） |
+| Task 07 | 外部リンク | PARTIAL（Agoda / 12Go / Holafly は本文確認。GetYourGuide / Worldpackers / Klook / Instagram / LinkedIn はボット対策で本文未確認。リンク切れとは判定していない） |
 | Task 08 | 内部リンク・診断導線 | PASS |
 | Task 09 | お気に入り保存削除 | PASS |
 | Task 10 | 予算計算・比較 | PASS（本番の予算合計 `$292.10`、日数10で `$423.20`、日英切替後も日数10を保持） |
@@ -577,10 +577,10 @@ Cloudflare Pages はこの `netlify.toml` を使わない。
 | Task 12 | デプロイ・404 | PASS（pages.dev 本番） |
 | Task 13 | お気に入り5カテゴリ | PASS |
 | Task 14 | ADHDチェックリスト | PASS |
-| Task 15 | Humanizer | PARTIAL（全ページ人手校正は未完了） |
+| Task 15 | Humanizer | PASS（公開文の再確認。自然な文章は変更していない。Izmit の下書きは結果から除外済み） |
 | 追加 | hreflang | PARTIAL |
 | 追加 | Netlify 301 | 保留（正式サイト対象外。PR #9 は draft） |
-| 追加 | Lighthouse | 未検証 |
+| 追加 | Lighthouse | PARTIAL（本番ホーム mobile: Performance 62 / Accessibility 100 / Best Practices 100 / SEO 100。LCP 18.9s。フォント遅延読込は LCP を十分に改善しなかったため未採用） |
 | 追加 | 本番比較UI | PASS |
 | 追加 | Umami 管理画面 | BLOCKED |
 
@@ -606,4 +606,4 @@ Cloudflare Pages はこの `netlify.toml` を使わない。
 | 比較結果の合計 | PASS | `$255.00` は Quick Links の左に表示される |
 | 入力欄・日数 | PASS | 宿泊・食費・交通・日数の入力は操作できる |
 | 比較・予算・日英 | PASS | 合計 `$255.00` / `$184.00`、日本語見出し、予算 `$292.10`、日数10の保持 |
-| カード本文 | 残件 | Quick Links は結果カードの説明文の一部に重なることがある。操作ボタンではない |
+| カード本文 | 修正中 | 共通CSSでモバイル本文の右余白を確保。本番未反映 |

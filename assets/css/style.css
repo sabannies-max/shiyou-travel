@@ -2910,7 +2910,14 @@ body.page-home .hero, .hero { text-align: center; }
 .qlinks__panel a { padding: 0.8rem 1.1rem; min-height: 44px; display: flex; align-items: center; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
 .qlinks__panel a:last-child { border-bottom: 0; }
 .qlinks__panel a:hover, .qlinks__panel a:focus-visible { background: var(--paper-2); }
-@media (max-width: 760px) { .hstrip img { height: 120px; width: 90px; } .qlinks { top: auto; bottom: 18px; } }
+@media (max-width: 760px) {
+  .hstrip img { height: 120px; width: 90px; }
+  .qlinks { top: auto; bottom: 18px; }
+  /* Keep page text out from under the fixed Quick Links pill. */
+  body { padding-bottom: 76px; }
+  body :is(main, .compare-wrap, footer) { padding-inline-end: 6.5rem; }
+  .qlinks__btn { letter-spacing: .04em; padding-inline: .8rem; }
+}
 .qlinks__panel a.qlinks__main { background: var(--poppy, #C4501F); color: #fff; font-weight: 700; }
 .qlinks__panel a.qlinks__main:hover, .qlinks__panel a.qlinks__main:focus-visible { background: var(--ink); color: #fff; }
 
