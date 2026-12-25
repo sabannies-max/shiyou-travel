@@ -2,7 +2,18 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="UTF-8">
-<script src="assets/js/lang-url.js?v=20261225e"></script>
+<script>
+/* The URL decides the page language. /ja/ and budget-ja are Japanese. */
+(function () {
+  var path = location.pathname;
+  var ja = /^\/ja(?:\/|$)/.test(path) || /(?:^|\/)budget-ja(?:\.html)?$/.test(path);
+  var lang = ja ? 'ja' : 'en';
+  var root = document.documentElement;
+  root.lang = lang;
+  root.setAttribute('data-lang', lang);
+  try { localStorage.setItem('shiyou-lang', lang); } catch (e) {}
+})();
+</script>
 <script>
 function openLegacyFinder(){if(location.hash==='#finder')location.replace('finder.html'+location.search)}
 openLegacyFinder();
@@ -33,11 +44,14 @@ window.addEventListener('click',function(e){
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Fraunces carries the SOFT + WONK axes that give the retro swash feel -->
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Shippori+Mincho+B1:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
-<link rel="stylesheet" href="assets/css/style.css?v=20261225d">
-<link rel="stylesheet" href="assets/css/gallery.css?v=20260914e">
+<link rel="preload" href="assets/css/style.css?v=20261225f" as="style">
+<link rel="stylesheet" href="assets/css/style.css?v=20261225f">
+<link rel="stylesheet" href="assets/css/gallery.css?v=20260914e" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="assets/css/gallery.css?v=20260914e"></noscript>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23A03E57'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%23FAF6EE' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
   <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {
@@ -50,7 +64,7 @@ window.addEventListener('click',function(e){
 </script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="b1d9bcc6-1948-4eeb-9cbe-c217370577b3" data-domains="shiyou-travel.pages.dev"></script>
 <script defer src="assets/js/track.js"></script>
-<style>html[data-lang="en"] a[href="budget-ja.html"],html[data-lang="ja"] a[href="budget.html"]{display:none!important}</style><link rel="stylesheet" href="assets/css/wishlist-extra.css?v=5cat"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://shiyou-travel.pages.dev/#website","url":"https://shiyou-travel.pages.dev/","name":"Shiyou Travel","inLanguage":["en","ja"],"publisher":{"@id":"https://shiyou-travel.pages.dev/#person"}},{"@type":"Person","@id":"https://shiyou-travel.pages.dev/#person","name":"Shiyou Otake","alternateName":"大竹紫葉","url":"https://shiyou-travel.pages.dev/about","jobTitle":"Tour guide and solo travel writer","sameAs":["https://www.instagram.com/shiyou_1019/","https://www.tiktok.com/@shiyoutravels","https://jp.linkedin.com/in/shiyouotake"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://shiyou-travel.pages.dev/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is solo travel actually safe for women?","acceptedAnswer":{"@type":"Answer","text":"Yes! Safety isn't a yes/no answer, it's a set of specific decisions — which neighbourhood, which arrival time, which accommodation, which taxi. Being a woman doesn't mean you can't travel solo. Knowing what to look out for can help you make safer choices, although no trip is risk-free."}},{"@type":"Question","name":"Do I need to speak English?","acceptedAnswer":{"@type":"Answer","text":"You don’t have to speak every language. A translation app and a few useful phrases can make getting around easier in several of these destinations."}},{"@type":"Question","name":"I'm not in my twenties. Is this for me?","acceptedAnswer":{"@type":"Answer","text":"Of course. You can shape your trip around your age, comfort and budget. Someone travelling at 45 can choose a private room over a dorm and a slower route, and still see the world on a budget!"}},{"@type":"Question","name":"Do you book flights and hotels for me?","acceptedAnswer":{"@type":"Answer","text":"No — I'm not a travel agency. I tell you exactly what to book and where, then you book it yourself and keep the control. Some links on this site are referral links: if a booking is made through one, I may earn a commission. What I list and recommend is based on what is useful for travellers."}},{"@type":"Question","name":"What if something goes wrong while I'm there?","acceptedAnswer":{"@type":"Answer","text":"The emergency guides are free and public for exactly that reason — lost passport, lost phone, missed transport, scammed."}}]}]}</script>
+<style>html[data-lang="en"] a[href="budget-ja.html"],html[data-lang="ja"] a[href="budget.html"]{display:none!important}</style><link rel="stylesheet" href="assets/css/wishlist-extra.css?v=5cat" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/wishlist-extra.css?v=5cat"></noscript><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://shiyou-travel.pages.dev/#website","url":"https://shiyou-travel.pages.dev/","name":"Shiyou Travel","inLanguage":["en","ja"],"publisher":{"@id":"https://shiyou-travel.pages.dev/#person"}},{"@type":"Person","@id":"https://shiyou-travel.pages.dev/#person","name":"Shiyou Otake","alternateName":"大竹紫葉","url":"https://shiyou-travel.pages.dev/about","jobTitle":"Tour guide and solo travel writer","sameAs":["https://www.instagram.com/shiyou_1019/","https://www.tiktok.com/@shiyoutravels","https://jp.linkedin.com/in/shiyouotake"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://shiyou-travel.pages.dev/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is solo travel actually safe for women?","acceptedAnswer":{"@type":"Answer","text":"Yes! Safety isn't a yes/no answer, it's a set of specific decisions — which neighbourhood, which arrival time, which accommodation, which taxi. Being a woman doesn't mean you can't travel solo. Knowing what to look out for can help you make safer choices, although no trip is risk-free."}},{"@type":"Question","name":"Do I need to speak English?","acceptedAnswer":{"@type":"Answer","text":"You don’t have to speak every language. A translation app and a few useful phrases can make getting around easier in several of these destinations."}},{"@type":"Question","name":"I'm not in my twenties. Is this for me?","acceptedAnswer":{"@type":"Answer","text":"Of course. You can shape your trip around your age, comfort and budget. Someone travelling at 45 can choose a private room over a dorm and a slower route, and still see the world on a budget!"}},{"@type":"Question","name":"Do you book flights and hotels for me?","acceptedAnswer":{"@type":"Answer","text":"No — I'm not a travel agency. I tell you exactly what to book and where, then you book it yourself and keep the control. Some links on this site are referral links: if a booking is made through one, I may earn a commission. What I list and recommend is based on what is useful for travellers."}},{"@type":"Question","name":"What if something goes wrong while I'm there?","acceptedAnswer":{"@type":"Answer","text":"The emergency guides are free and public for exactly that reason — lost passport, lost phone, missed transport, scammed."}}]}]}</script>
 </head>
 <body class="page-home">
 
@@ -167,14 +181,14 @@ window.addEventListener('click',function(e){
       <div class="cam__top"><span class="cam__dial"></span><span class="cam__finder"></span><span class="cam__shutter"></span></div>
       <div class="arch cam__screen">
         <span class="cam__rec">REC</span><span class="cam__focus"></span>
-        <div class="hero__mosaic" aria-hidden="true"><img src="assets/img/cappadocia.jpg" alt="Cappadocia landscape / カッパドキアの風景" loading="eager"><img src="assets/img/hoi-an.jpg" alt="Hoi An / ホイアン" loading="eager"><img src="assets/img/koh-tao.jpg" alt="Koh Tao coast / タオ島の海岸" loading="eager"><img src="assets/img/shots/ha-giang-8.jpg" alt="Ha Giang mountains / ハザンの山並み" loading="eager"><img src="assets/img/shots/nusa-penida-a06.jpg" alt="Nusa Penida coastline / ヌサペニダ島の海岸" loading="eager"><img src="assets/img/shots/dublin-a16.jpg" alt="Dublin street / ダブリンの街" loading="eager"><img src="assets/img/shots/bali-a14.jpg" alt="Bali travel scene / バリの旅の風景" loading="eager"><img src="assets/img/shots/hakuba-w01.jpg" alt="Hakuba winter scene / 白馬の冬景色" loading="eager"><img src="assets/img/shots/kobe-1.jpg" alt="Kobe city view / 神戸の街並み" loading="eager"><img src="assets/img/shots/siargao-a02.jpg" alt="Siargao island scene / シアルガオ島の風景" loading="eager"></div>
+        <div class="hero__mosaic" aria-hidden="true"><img src="assets/img/hstrip/cappadocia.webp" alt="Cappadocia landscape / カッパドキアの風景" width="224" height="300" loading="lazy" decoding="async"><img src="assets/img/hstrip/hoi-an.webp" alt="Hoi An / ホイアン" width="224" height="300" loading="lazy" decoding="async"><img src="assets/img/hstrip/koh-tao.webp" alt="Koh Tao coast / タオ島の海岸" width="224" height="300" loading="lazy" decoding="async"><img src="assets/img/hstrip/ha-giang-8.webp" alt="Ha Giang mountains / ハザンの山並み" width="224" height="300" loading="lazy" decoding="async"><img src="assets/img/hstrip/nusa-penida-a06.webp" alt="Nusa Penida coastline / ヌサペニダ島の海岸" width="224" height="300" loading="lazy" decoding="async"><img src="assets/img/hstrip/dublin-a16.webp" alt="Dublin street / ダブリンの街" width="224" height="300" loading="lazy" decoding="async"><img src="assets/img/hstrip/bali-a14.webp" alt="Bali travel scene / バリの旅の風景" width="224" height="300" loading="lazy" decoding="async"><img src="assets/img/hstrip/hakuba-w01.webp" alt="Hakuba winter scene / 白馬の冬景色" width="224" height="300" loading="lazy" decoding="async"><img src="assets/img/hstrip/kobe-1.webp" alt="Kobe city view / 神戸の街並み" width="224" height="300" loading="lazy" decoding="async"><img src="assets/img/hstrip/siargao-a02.webp" alt="Siargao island scene / シアルガオ島の風景" width="224" height="300" loading="lazy" decoding="async"></div>
       </div>
       <div class="cam__bottom"><span class="cam__lens"></span><span class="cam__label"><span class="en">SHIYOU · 18 COUNTRIES · 17 SOLO</span><span class="ja">SHIYOU · 18か国 · 17か国ひとり旅</span></span></div>
       </div>
     </div>
 
   </div>
-<div class="hstrip" aria-hidden="true"><div class="hstrip__track"><img src="assets/img/cappadocia.jpg" alt="Cappadocia landscape / カッパドキアの風景" loading="lazy"><img src="assets/img/hoi-an.jpg" alt="Hoi An / ホイアン" loading="lazy"><img src="assets/img/koh-tao.jpg" alt="Koh Tao coast / タオ島の海岸" loading="lazy"><img src="assets/img/shots/ha-giang-8.jpg" alt="Ha Giang mountains / ハザンの山並み" loading="lazy"><img src="assets/img/shots/nusa-penida-a06.jpg" alt="Nusa Penida coastline / ヌサペニダ島の海岸" loading="lazy"><img src="assets/img/shots/dublin-a16.jpg" alt="Dublin street / ダブリンの街" loading="lazy"><img src="assets/img/shots/bali-a14.jpg" alt="Bali travel scene / バリの旅の風景" loading="lazy"><img src="assets/img/shots/hakuba-w01.jpg" alt="Hakuba winter scene / 白馬の冬景色" loading="lazy"><img src="assets/img/shots/kobe-1.jpg" alt="Kobe city view / 神戸の街並み" loading="lazy"><img src="assets/img/shots/siargao-a02.jpg" alt="Siargao island scene / シアルガオ島の風景" loading="lazy"></div></div>
+<div class="hstrip" aria-hidden="true"><div class="hstrip__track"><img src="assets/img/hstrip/cappadocia.webp" alt="Cappadocia landscape / カッパドキアの風景" width="112" height="150" loading="lazy" decoding="async"><img src="assets/img/hstrip/hoi-an.webp" alt="Hoi An / ホイアン" width="112" height="150" loading="lazy" decoding="async"><img src="assets/img/hstrip/koh-tao.webp" alt="Koh Tao coast / タオ島の海岸" width="112" height="150" loading="lazy" decoding="async"><img src="assets/img/hstrip/ha-giang-8.webp" alt="Ha Giang mountains / ハザンの山並み" width="112" height="150" loading="lazy" decoding="async"><img src="assets/img/hstrip/nusa-penida-a06.webp" alt="Nusa Penida coastline / ヌサペニダ島の海岸" width="112" height="150" loading="lazy" decoding="async"><img src="assets/img/hstrip/dublin-a16.webp" alt="Dublin street / ダブリンの街" width="112" height="150" loading="lazy" decoding="async"><img src="assets/img/hstrip/bali-a14.webp" alt="Bali travel scene / バリの旅の風景" width="112" height="150" loading="lazy" decoding="async"><img src="assets/img/hstrip/hakuba-w01.webp" alt="Hakuba winter scene / 白馬の冬景色" width="112" height="150" loading="lazy" decoding="async"><img src="assets/img/hstrip/kobe-1.webp" alt="Kobe city view / 神戸の街並み" width="112" height="150" loading="lazy" decoding="async"><img src="assets/img/hstrip/siargao-a02.webp" alt="Siargao island scene / シアルガオ島の風景" width="112" height="150" loading="lazy" decoding="async"></div></div>
 </section>
 
 <section class="section section--tight" id="videos">
@@ -183,19 +197,19 @@ window.addEventListener('click',function(e){
     <ul class="vfilm" role="list">
       <li class="vfilm__item">
         <h3 class="vfilm__title"><span class="en">3.5 months in Southeast Asia</span><span class="ja">東南アジア3.5か月</span></h3>
-        <button class="vfilm__play" type="button" data-src="assets/video/travel-stories.mp4" aria-label="Play" data-aria-en="Play" data-aria-ja="再生"><img src="assets/video/travel-stories.jpg" alt="Travel stories video thumbnail / 旅の動画サムネイル" loading="lazy"><span class="vfilm__btn" aria-hidden="true"></span></button>
+        <button class="vfilm__play" type="button" data-src="assets/video/travel-stories.mp4" aria-label="Play" data-aria-en="Play" data-aria-ja="再生"><img src="assets/video/travel-stories.webp" alt="Travel stories video thumbnail / 旅の動画サムネイル" width="680" height="382" loading="lazy" decoding="async"><span class="vfilm__btn" aria-hidden="true"></span></button>
       </li>
       <li class="vfilm__item">
         <h3 class="vfilm__title"><span class="en">LAOS SLOW BOAT</span><span class="ja">ラオスのスローボート</span></h3>
-        <button class="vfilm__play" type="button" data-src="assets/video/laos-slow-boat.mp4" aria-label="Play" data-aria-en="Play" data-aria-ja="再生"><img src="assets/video/laos-slow-boat.jpg" alt="Laos slow boat video thumbnail / ラオスのスローボート動画サムネイル" loading="lazy"><span class="vfilm__btn" aria-hidden="true"></span></button>
+        <button class="vfilm__play" type="button" data-src="assets/video/laos-slow-boat.mp4" aria-label="Play" data-aria-en="Play" data-aria-ja="再生"><img src="assets/video/laos-slow-boat.webp" alt="Laos slow boat video thumbnail / ラオスのスローボート動画サムネイル" width="680" height="382" loading="lazy" decoding="async"><span class="vfilm__btn" aria-hidden="true"></span></button>
       </li>
       <li class="vfilm__item">
         <h3 class="vfilm__title"><span class="en">3 MONTHS SOLO TRAVEL</span><span class="ja">3か月のソロ旅</span></h3>
-        <button class="vfilm__play" type="button" data-src="assets/video/3-months-solo-travel.mp4" aria-label="Play" data-aria-en="Play" data-aria-ja="再生"><img src="assets/video/3-months-solo-travel.jpg" alt="Three months of solo travel video thumbnail / 3か月の一人旅動画サムネイル" loading="lazy"><span class="vfilm__btn" aria-hidden="true"></span></button>
+        <button class="vfilm__play" type="button" data-src="assets/video/3-months-solo-travel.mp4" aria-label="Play" data-aria-en="Play" data-aria-ja="再生"><img src="assets/video/3-months-solo-travel.webp" alt="Three months of solo travel video thumbnail / 3か月の一人旅動画サムネイル" width="680" height="382" loading="lazy" decoding="async"><span class="vfilm__btn" aria-hidden="true"></span></button>
       </li>
       <li class="vfilm__item">
         <h3 class="vfilm__title"><span class="en">Backpacking throughout the north of Japan</span><span class="ja">北日本をバックパックで旅する</span></h3>
-        <button class="vfilm__play" type="button" data-src="assets/video/love-your-life.mp4" aria-label="Play" data-aria-en="Play" data-aria-ja="再生"><img src="assets/video/love-your-life.jpg" alt="Love your life video thumbnail / Love your life 動画サムネイル" loading="lazy"><span class="vfilm__btn" aria-hidden="true"></span></button>
+        <button class="vfilm__play" type="button" data-src="assets/video/love-your-life.mp4" aria-label="Play" data-aria-en="Play" data-aria-ja="再生"><img src="assets/video/love-your-life.webp" alt="Love your life video thumbnail / Love your life 動画サムネイル" width="680" height="382" loading="lazy" decoding="async"><span class="vfilm__btn" aria-hidden="true"></span></button>
       </li>
     </ul>
   </div>
@@ -653,15 +667,15 @@ if(r&&d&&r.parentElement)r.parentElement.addEventListener('scroll',function(){va
     </div>
   </div>
 </footer>
-<script src="assets/js/lessons.js?v=20260914e"></script>
-<script src="assets/js/lessons-render.js?v=20260914e"></script>
+<script defer src="assets/js/lessons.js?v=20260914e"></script>
+<script defer src="assets/js/lessons-render.js?v=20260914e"></script>
 <!-- Country outlines: Natural Earth 110m, public domain, pre-projected to SVG -->
-<script src="assets/js/worldmap.js?v=20260914e"></script>
-<script src="assets/js/photos.js?v=20260914e"></script>
-<script src="assets/js/gallery.js?v=20260914e"></script>
-<script src="assets/js/passport.js?v=20261222"></script>
-<script src="assets/js/main.js?v=20261225e"></script>
-<script src="assets/js/compare.js?v=20261225"></script>
+<script defer src="assets/js/worldmap.js?v=20260914e"></script>
+<script defer src="assets/js/photos.js?v=20260914e"></script>
+<script defer src="assets/js/gallery.js?v=20261225f"></script>
+<script defer src="assets/js/passport.js?v=20261222"></script>
+<script defer src="assets/js/main.js?v=20261225f"></script>
+<script defer src="assets/js/compare.js?v=20261225"></script>
 
 <script src="assets/js/search.js?v=quiz1" defer></script>
 <script defer src="assets/js/qlinks.js?v=quiz1"></script>

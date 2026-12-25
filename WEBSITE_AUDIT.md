@@ -1,11 +1,88 @@
 # Shiyou Travel Website Audit
 
 - 最終確認日: 2026-12-25
-- 作業ブランチ: `cursor/prod-audit-compare-fix-e0cf`
+- 作業ブランチ: `cursor/mobile-lcp-perf-06bb`
 - 正本: https://shiyou-travel.pages.dev/
 - 旧サイト: Netlify は公開・修正対象外
-- GitHub `main`: PR #10 マージ済み `92183d1`
-- 方針: 市場調査は添付レポートを再利用。未取得の提携URLは捏造しない。
+- GitHub `main`: PR #17 まで反映済み
+- 方針: 市場調査は添付レポートを再利用。未取得の提携URLは捏造しない。管理表はこのファイルに統合し、別ファイルは作らない。
+
+## 18項目管理表（既存15項目と統合）
+
+過去の引き継ぎ表と、このファイルの既存 Task 01–15 を照合した。原本と異なる場合は、本番・コード・この監査記録を優先する。ステータスは `VERIFIED COMPLETE` / `PARTIAL` / `NOT STARTED` / `BLOCKED` / `DEFERRED` / `NOT APPLICABLE`。
+
+| ID | 項目 | ステータス | 根拠 |
+| --- | --- | --- | --- |
+| 01 | 宿泊施設37軒の写真 | VERIFIED COMPLETE | 37軒。許諾済み写真のみ使用。未確認写真は追加していない |
+| 02 | 宿泊施設37軒の地図ピン | VERIFIED COMPLETE | 37件すべて座標あり。地図ピン確認済み |
+| 03 | 正式アフィリエイトリンク | PARTIAL | Klook `https://klook.tp.st/5YR5sjUT` は本番反映済み。既存の Trip.com / Hostelworld / SafetyWing / GYG / Amazon / Travelpayouts 識別子は維持 |
+| 04 | 紹介報酬・クリック計測 | PARTIAL | Umami クリック計測はオーナーが管理画面で実測確認済み。ASP 側の報酬帰属は未検証 |
+| 05 | 日英アフィリエイト開示 | VERIFIED COMPLETE | 主要予約・購入ページと privacy に日英開示あり |
+| 06 | 全ページ・JavaScriptの日英翻訳 | VERIFIED COMPLETE | `/` と `/ja/` の URL 分離、canonical、hreflang は PR #13 で本番反映済み |
+| 07 | 全外部リンク | PARTIAL | 主要リンクは確認済み。GetYourGuide / Instagram / LinkedIn 等はボット対策で本文未確認。リンク切れとは判定していない |
+| 08 | 内部リンク・アンカー | VERIFIED COMPLETE | 内部リンク切れ 0 の確認記録あり。`/airlines` 統一済み |
+| 09 | お気に入り保存機能 | VERIFIED COMPLETE | 保存・削除・リロード保持を確認済み |
+| 10 | 旅行予算計算・比較機能 | VERIFIED COMPLETE | 予算計算と比較 UI は PR #10 で本番反映済み |
+| 11 | スマホ・PC表示 | VERIFIED COMPLETE | 比較機能のモバイル修正済み。今回の LCP 作業後も `/` と `/ja/` の desktop / 375px 表示を確認 |
+| 12 | GitHub・Cloudflare本番反映 | VERIFIED COMPLETE | `main` から Cloudflare Pages へ自動デプロイ。Netlify は対象外 |
+| 13 | 保存カテゴリー拡張 | VERIFIED COMPLETE | Stay / Activity / Destination / Airline / Discount の5カテゴリー |
+| 14 | ADHD向け旅行準備リスト | VERIFIED COMPLETE | `/checklist` の保存と進捗表示を確認済み |
+| 15 | Humanizer・自然な文章 | PARTIAL | 公開文の再確認では機械翻訳調の定型句は見つからず。全ページの人手最終校正は未完了 |
+| 16 | Becoming 2027・Amazon KDP | VERIFIED COMPLETE | `/shop` と `/ja/shop` の販売導線、UTM、Umami イベントを維持。価格は承認済みの $12.99 / $9.99 / $16.99 |
+| 17 | Google PM資格サイト | NOT APPLICABLE | 本サイトの開発対象外 |
+| 18 | Notion進捗管理 | NOT APPLICABLE | 進捗はこの `WEBSITE_AUDIT.md` に統合。別の重複管理表は作らない |
+
+保留（繰り返し調査しない）: Agoda / 12Go / Holafly は集客条件達成後。Netlify は対象外。
+
+## ST-PERF-01 モバイル LCP（Issue #16）
+
+測定条件: Lighthouse 12、Chrome headless、mobile 412×823 / desktop preset、throttling `simulate`。数値は捏造していない。本番反映後の pages.dev 再測定はマージ後に行う。
+
+LCP 要素:
+- Mobile `/` : `p.lede.hero__sub`
+- Mobile `/ja/` : `p.lede`
+- Desktop: hero 見出し `span.line`
+
+原因: ヒーロー動画ではなく、非表示のカメラ・モザイクが JPEG 約 3.2MB を eager 読込していた。加えて Google Fonts CSS が描画をブロックし、トップの写真帯と行き先カードが原寸 JPEG だった。Mobile LCP の 96% 前後は Render Delay。
+
+実施内容: 写真帯・動画ポスター・行き先カードを表示サイズの WebP に変更。非表示モザイクは lazy。英語トップから未使用の日本語フォント CSS を外し、フォント CSS は非同期化。主要 JS を `defer`。`/ja/` の gallery パスを `/assets/img/shots/` に修正。`_headers` で HTML は再検証、CSS/JS は長期キャッシュ。
+
+### 本番ベースライン（変更前、2026-12-25）
+
+| URL | 条件 | Performance | LCP | FCP | TBT | CLS | SI | TTI |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `/` | mobile | 65 | 17.7 s | 4.1 s | 86 ms | 0 | 4.1 s | 19.3 s |
+| `/ja/` | mobile | 61 | 17.1 s | 3.7 s | 228 ms | 0 | 4.6 s | 23.1 s |
+| `/` | desktop | 74 | 4.2 s | 1.2 s | 20 ms | 0.049 | 1.6 s | 4.8 s |
+| `/ja/` | desktop | 65 | 5.2 s | 2.1 s | 35 ms | 0.050 | 2.1 s | 6.0 s |
+
+`WEBSITE_AUDIT.md` 旧記録の本番 mobile Performance 62 / LCP 18.9 s は、今回の再測定 65 / 17.7 s と同系統の遅い結果だった。
+
+### ローカル同一条件（`python3 -m http.server`、圧縮なし）
+
+| URL | 条件 | 変更前 Perf / LCP | 変更後 Perf / LCP |
+| --- | --- | --- | --- |
+| `/` | mobile | 50 / 19.8 s | 72 / 5.2 s |
+| `/ja/` | mobile | 59 / 17.2 s | 69 / 6.2 s |
+| `/` | desktop | 71 / 4.9 s | 97 / 1.2 s |
+| `/ja/` | desktop | 64 / 4.9 s | 96 / 1.3 s |
+
+### ローカル同一条件（gzip あり。Cloudflare の圧縮に近い）
+
+| URL | 条件 | 変更前 Perf / LCP | 変更後 Perf / LCP |
+| --- | --- | --- | --- |
+| `/` | mobile | 59 / 18.2 s | 88 / 3.4 s |
+| `/ja/` | mobile | 63 / 15.4 s | 81 / 4.2 s |
+| `/` | desktop | 74 / 4.6 s | 98 / 0.9 s |
+| `/ja/` | desktop | 66 / 4.6 s | 99 / 0.9 s |
+
+目標の mobile LCP 2.5 s 以下は、今回の測定では未達。gzip ありの変更後は EN 3.4 s、JA 4.2 s。Issue #16 の目安（LCP 4.0 s 以下、Performance 80 以上）は EN mobile で到達し、JA mobile は Performance 81、LCP 4.2 s。本番の改善値はマージ後に同じ Lighthouse 条件で再測定する。
+
+回帰確認: `/` と `/ja/` の desktop / mobile 表示、日英切替、写真帯、行き先カード、Umami / Travelpayouts タグを確認。Klook と Becoming 2027 の UTM / Umami イベントは shop 側を維持。ファーストパーティの JS エラーはなし。
+
+---
+
+## Phase 0 確認メモ
 
 ## Phase 0 確認メモ
 

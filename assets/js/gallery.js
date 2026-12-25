@@ -80,7 +80,7 @@ const Gallery = (function () {
     }
   };
 
-  const BASE = 'assets/img/shots/';
+  const BASE = '/assets/img/shots/';
 
   let albums = {};        // album key -> [shot, …] (only files that exist)
   let ready = false;
@@ -306,7 +306,15 @@ const Gallery = (function () {
     }
   });
 
-  document.addEventListener('DOMContentLoaded', init);
+  function startProbe() {
+    if (typeof SHOTS === 'undefined') return;
+    const run = function () { init(); };
+    if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 2500 });
+    else window.addEventListener('load', run);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startProbe);
+  else startProbe();
 
   return {
     init: init,
