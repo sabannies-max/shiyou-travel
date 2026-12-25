@@ -696,7 +696,7 @@ function cardPanel(which, cities, L) {
   const items = all.map(function (s) {
     const kind = (STAY_KINDS[s.kind] || STAY_KINDS.other)[L];
     const name = s.url
-      ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener"><strong>' + esc(s.name) + '</strong></a>'
+      ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer"><strong>' + esc(s.name) + '</strong></a>'
       : '<strong>' + esc(s.name) + '</strong>';
     return '<li class="rt__item">' + name +
       '<span>' + esc(s.city) + ' · ' + esc(kind) + (s.rating ? ' · ★' + esc(s.rating) : '') + '</span></li>';

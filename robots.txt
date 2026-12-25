@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /private-notebook/
 
-Sitemap: https://shiyou-otake.netlify.app/sitemap.xml
+Sitemap: https://shiyou-travel.pages.dev/sitemap.xml

@@ -16,7 +16,7 @@
 
   const maps = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
   const tripadv = q => 'https://www.tripadvisor.com/Search?q=' + encodeURIComponent(q);
-  const btn = (href, label) => '<a class="btn btn--ghost btn--sm" href="' + esc(href) + '" target="_blank" rel="noopener">' + label + '</a>';
+  const btn = (href, label) => '<a class="btn btn--ghost btn--sm" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
 
   function render() {
     const l = L();

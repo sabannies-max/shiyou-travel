@@ -75,7 +75,7 @@ function renderTours() {
         : '') +
       (t.url
         ? '<a class="btn btn--ghost btn--sm tour__link" href="' + tEsc(t.url) +
-          '" target="_blank" rel="noopener">' + bookLabel + ' →</a>'
+          '" target="_blank" rel="noopener noreferrer">' + bookLabel + ' →</a>'
         : '') +
     '</article>';
   }).join('');

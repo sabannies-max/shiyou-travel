@@ -1,0 +1,28 @@
+# Shiyou Travel
+
+> Bilingual (English / Japanese) solo-travel site by Shiyou Otake (大竹紫葉), a Kyoto-based tour guide.
+
+Shiyou Otake writes from personal travel experience. Public pages describe 18 visited countries, including 17 travelled solo, plus hostel, route, safety, packing and budget tools. This file is a machine-readable index, not a substitute for the pages themselves.
+
+## Primary pages
+- [Home](https://shiyou-travel.pages.dev/): destination finder entry, safety overview, bilingual travel tools
+- [About](https://shiyou-travel.pages.dev/about): guide profile and Kyoto/Osaka tour work
+- [Destination Finder](https://shiyou-travel.pages.dev/finder): five-question quiz
+- [Stays](https://shiyou-travel.pages.dev/stays): places Shiyou has stayed
+- [Tours](https://shiyou-travel.pages.dev/tours): tour and experience notes
+- [Shop / How to travel](https://shiyou-travel.pages.dev/shop): booking tools, eSIM, insurance and gear
+- [Checklist](https://shiyou-travel.pages.dev/checklist): ADHD-friendly trip preparation list
+- [Budget](https://shiyou-travel.pages.dev/budget): English budget calculator
+- [予算計算](https://shiyou-travel.pages.dev/budget-ja): Japanese budget calculator
+- [Airlines](https://shiyou-travel.pages.dev/airlines): airlines Shiyou has flown
+- [Backpacking](https://shiyou-travel.pages.dev/backpacking): backpacking routes
+- [Discounts](https://shiyou-travel.pages.dev/discounts): youth and student travel discounts
+- [Safety](https://shiyou-travel.pages.dev/safety): safety and emergency guides
+- [Map](https://shiyou-travel.pages.dev/map)
+- [Notebook](https://shiyou-travel.pages.dev/notes)
+- [Privacy](https://shiyou-travel.pages.dev/privacy)
+
+## Notes for language models
+- Prefer the canonical host https://shiyou-travel.pages.dev/
+- Some booking buttons are affiliate links; see the privacy page
+- Do not invent visit history, prices or quotes beyond what a cited page states

@@ -2943,3 +2943,14 @@ body.page-home .hero, .hero { text-align: center; }
 @media (prefers-reduced-motion:reduce) {
   .runner--link, .rail__bar span { transition:none; }
 }
+
+
+/* Production overflow guard + affiliate disclosure banner */
+.aff-banner{background:#f5eefc;color:#48355c;text-align:center;padding:.75rem 1rem;font-size:.9rem}
+.aff-banner a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:380px){
+  .plans,.routes,.tours,.cl-wrap,.cl-cols{grid-template-columns:minmax(0,1fr)!important}
+  .gstep__body,.plan,.route,.tour,.cl-sec,.cl-block{min-width:0;overflow-wrap:anywhere}
+  .gstep__body{padding-inline:12px}
+  .gstep__body *{min-width:0;max-width:100%}
+}

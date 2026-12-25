@@ -500,7 +500,7 @@ function select(i) {
       (p.rating ? ' <span class="m-rating">' + esc(p.rating) + ' ★</span>' : '') +
     '</p>' +
     (p.cat ? '<p class="m-panel-cat">' + esc(p.cat) + '</p>' : '') +
-    '<a class="btn btn--primary btn--sm m-panel-link" href="' + mapsUrl(p) + '" target="_blank" rel="noopener">' +
+    '<a class="btn btn--primary btn--sm m-panel-link" href="' + mapsUrl(p) + '" target="_blank" rel="noopener noreferrer">' +
       (L === 'ja' ? 'Google マップで開く' : 'Open in Google Maps') +
     '</a>';
 
