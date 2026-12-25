@@ -2717,7 +2717,7 @@ body[class*="page-"] a.shop-nav__btn, body[class*="page-"] a.shop-nav__btn:hover
 .b27-cta { display: inline-flex; align-items: center; justify-content: center; text-align: center; width: 100%; padding: .85rem 1rem; border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 600; font-size: .92rem; text-decoration: none; transition: opacity .15s ease; min-height: 44px; box-sizing: border-box; }
 .b27-cta:hover { opacity: .88; }
 .b27-cta--outline { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
-.b27-note { margin-top: 1.25rem; font-size: .84rem; color: var(--ink-soft); text-align: center; line-height: 1.6; }
+.b27-note { max-width: none; margin: 1.25rem 0 0; font-size: .84rem; color: var(--ink-soft); text-align: center; line-height: 1.6; }
 body[class*="page-"] a.b27-cta,
 body[class*="page-"] a.b27-cta:hover { color: var(--paper); }
 body[class*="page-"] a.b27-cta--outline,
