@@ -2,7 +2,18 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="UTF-8">
-<script src="assets/js/lang-url.js?v=20261225e"></script>
+<script>
+/* The URL decides the page language. /ja/ and budget-ja are Japanese. */
+(function () {
+  var path = location.pathname;
+  var ja = /^\/ja(?:\/|$)/.test(path) || /(?:^|\/)budget-ja(?:\.html)?$/.test(path);
+  var lang = ja ? 'ja' : 'en';
+  var root = document.documentElement;
+  root.lang = lang;
+  root.setAttribute('data-lang', lang);
+  try { localStorage.setItem('shiyou-lang', lang); } catch (e) {}
+})();
+</script>
 <script>
 function openLegacyFinder(){if(location.hash==='#finder')location.replace('finder.html'+location.search)}
 openLegacyFinder();
@@ -33,10 +44,12 @@ window.addEventListener('click',function(e){
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Fraunces carries the SOFT + WONK axes that give the retro swash feel -->
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Shippori+Mincho+B1:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
-<link rel="stylesheet" href="assets/css/style.css?v=20261225d">
+<link rel="preload" href="assets/css/style.css?v=20261225f" as="style">
+<link rel="stylesheet" href="assets/css/style.css?v=20261225f">
 <link rel="stylesheet" href="assets/css/gallery.css?v=20260914e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23A03E57'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%23FAF6EE' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
   <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
@@ -93,6 +106,14 @@ window.addEventListener('click',function(e){
 
   </div>
 </header>
+<div class="sitesearch" role="search">
+  <div class="container sitesearch__inner">
+    <label class="sitesearch__field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" class="sitesearch__input" autocomplete="off" aria-label="Search the site" placeholder="Search the site (e.g. eSIM, hostel, Kyoto)">
+    <button type="button" class="sitesearch__clear" aria-label="Clear">×</button></label>
+    <div class="sitesearch__panel" hidden aria-live="polite"></div>
+  </div>
+</div>
 <!-- GROUP BAR — four paths, the same on every page; the row under it shows only the current path -->
 <nav class="inspire-bar" aria-label="Sections" data-aria-en="Sections" data-aria-ja="サイトメニュー">
   <ul class="inspire-bar__list">
@@ -167,14 +188,14 @@ window.addEventListener('click',function(e){
       <div class="cam__top"><span class="cam__dial"></span><span class="cam__finder"></span><span class="cam__shutter"></span></div>
       <div class="arch cam__screen">
         <span class="cam__rec">REC</span><span class="cam__focus"></span>
-        <div class="hero__mosaic" aria-hidden="true"><img src="assets/img/cappadocia.jpg" alt="Cappadocia landscape / カッパドキアの風景" loading="eager"><img src="assets/img/hoi-an.jpg" alt="Hoi An / ホイアン" loading="eager"><img src="assets/img/koh-tao.jpg" alt="Koh Tao coast / タオ島の海岸" loading="eager"><img src="assets/img/shots/ha-giang-8.jpg" alt="Ha Giang mountains / ハザンの山並み" loading="eager"><img src="assets/img/shots/nusa-penida-a06.jpg" alt="Nusa Penida coastline / ヌサペニダ島の海岸" loading="eager"><img src="assets/img/shots/dublin-a16.jpg" alt="Dublin street / ダブリンの街" loading="eager"><img src="assets/img/shots/bali-a14.jpg" alt="Bali travel scene / バリの旅の風景" loading="eager"><img src="assets/img/shots/hakuba-w01.jpg" alt="Hakuba winter scene / 白馬の冬景色" loading="eager"><img src="assets/img/shots/kobe-1.jpg" alt="Kobe city view / 神戸の街並み" loading="eager"><img src="assets/img/shots/siargao-a02.jpg" alt="Siargao island scene / シアルガオ島の風景" loading="eager"></div>
+        <div class="hero__mosaic" aria-hidden="true"><img src="assets/img/hstrip/cappadocia.webp" alt="Cappadocia landscape / カッパドキアの風景" width="224" height="300" loading="lazy" decoding="async"><img src="assets/img/hstrip/hoi-an.webp" alt="Hoi An / ホイアン" width="224" height="300" loading="lazy" decoding="async"><img src="assets/img/hstrip/koh-tao.webp" alt="Koh Tao coast / タオ島の海岸" width="224" height="300" loading="lazy" decoding="async"><img src="assets/img/hstrip/ha-giang-8.webp" alt="Ha Giang mountains / ハザンの山並み" width="224" height="300" loading="lazy" decoding="async"><img src="assets/img/hstrip/nusa-penida-a06.webp" alt="Nusa Penida coastline / ヌサペニダ島の海岸" width="224" height="300" loading="lazy" decoding="async"><img src="assets/img/hstrip/dublin-a16.webp" alt="Dublin street / ダブリンの街" width="224" height="300" loading="lazy" decoding="async"><img src="assets/img/hstrip/bali-a14.webp" alt="Bali travel scene / バリの旅の風景" width="224" height="300" loading="lazy" decoding="async"><img src="assets/img/hstrip/hakuba-w01.webp" alt="Hakuba winter scene / 白馬の冬景色" width="224" height="300" loading="lazy" decoding="async"><img src="assets/img/hstrip/kobe-1.webp" alt="Kobe city view / 神戸の街並み" width="224" height="300" loading="lazy" decoding="async"><img src="assets/img/hstrip/siargao-a02.webp" alt="Siargao island scene / シアルガオ島の風景" width="224" height="300" loading="lazy" decoding="async"></div>
       </div>
       <div class="cam__bottom"><span class="cam__lens"></span><span class="cam__label"><span class="en">SHIYOU · 18 COUNTRIES · 17 SOLO</span><span class="ja">SHIYOU · 18か国 · 17か国ひとり旅</span></span></div>
       </div>
     </div>
 
   </div>
-<div class="hstrip" aria-hidden="true"><div class="hstrip__track"><img src="assets/img/cappadocia.jpg" alt="Cappadocia landscape / カッパドキアの風景" loading="lazy"><img src="assets/img/hoi-an.jpg" alt="Hoi An / ホイアン" loading="lazy"><img src="assets/img/koh-tao.jpg" alt="Koh Tao coast / タオ島の海岸" loading="lazy"><img src="assets/img/shots/ha-giang-8.jpg" alt="Ha Giang mountains / ハザンの山並み" loading="lazy"><img src="assets/img/shots/nusa-penida-a06.jpg" alt="Nusa Penida coastline / ヌサペニダ島の海岸" loading="lazy"><img src="assets/img/shots/dublin-a16.jpg" alt="Dublin street / ダブリンの街" loading="lazy"><img src="assets/img/shots/bali-a14.jpg" alt="Bali travel scene / バリの旅の風景" loading="lazy"><img src="assets/img/shots/hakuba-w01.jpg" alt="Hakuba winter scene / 白馬の冬景色" loading="lazy"><img src="assets/img/shots/kobe-1.jpg" alt="Kobe city view / 神戸の街並み" loading="lazy"><img src="assets/img/shots/siargao-a02.jpg" alt="Siargao island scene / シアルガオ島の風景" loading="lazy"></div></div>
+<div class="hstrip" aria-hidden="true"><div class="hstrip__track"><img src="assets/img/hstrip/cappadocia.webp" alt="Cappadocia landscape / カッパドキアの風景" width="112" height="150" loading="lazy" decoding="async"><img src="assets/img/hstrip/hoi-an.webp" alt="Hoi An / ホイアン" width="112" height="150" loading="lazy" decoding="async"><img src="assets/img/hstrip/koh-tao.webp" alt="Koh Tao coast / タオ島の海岸" width="112" height="150" loading="lazy" decoding="async"><img src="assets/img/hstrip/ha-giang-8.webp" alt="Ha Giang mountains / ハザンの山並み" width="112" height="150" loading="lazy" decoding="async"><img src="assets/img/hstrip/nusa-penida-a06.webp" alt="Nusa Penida coastline / ヌサペニダ島の海岸" width="112" height="150" loading="lazy" decoding="async"><img src="assets/img/hstrip/dublin-a16.webp" alt="Dublin street / ダブリンの街" width="112" height="150" loading="lazy" decoding="async"><img src="assets/img/hstrip/bali-a14.webp" alt="Bali travel scene / バリの旅の風景" width="112" height="150" loading="lazy" decoding="async"><img src="assets/img/hstrip/hakuba-w01.webp" alt="Hakuba winter scene / 白馬の冬景色" width="112" height="150" loading="lazy" decoding="async"><img src="assets/img/hstrip/kobe-1.webp" alt="Kobe city view / 神戸の街並み" width="112" height="150" loading="lazy" decoding="async"><img src="assets/img/hstrip/siargao-a02.webp" alt="Siargao island scene / シアルガオ島の風景" width="112" height="150" loading="lazy" decoding="async"></div></div>
 </section>
 
 <section class="section section--tight" id="videos">
@@ -183,19 +204,19 @@ window.addEventListener('click',function(e){
     <ul class="vfilm" role="list">
       <li class="vfilm__item">
         <h3 class="vfilm__title"><span class="en">3.5 months in Southeast Asia</span><span class="ja">東南アジア3.5か月</span></h3>
-        <button class="vfilm__play" type="button" data-src="assets/video/travel-stories.mp4" aria-label="Play" data-aria-en="Play" data-aria-ja="再生"><img src="assets/video/travel-stories.jpg" alt="Travel stories video thumbnail / 旅の動画サムネイル" loading="lazy"><span class="vfilm__btn" aria-hidden="true"></span></button>
+        <button class="vfilm__play" type="button" data-src="assets/video/travel-stories.mp4" aria-label="Play" data-aria-en="Play" data-aria-ja="再生"><img src="assets/video/travel-stories.webp" alt="Travel stories video thumbnail / 旅の動画サムネイル" width="680" height="382" loading="lazy" decoding="async"><span class="vfilm__btn" aria-hidden="true"></span></button>
       </li>
       <li class="vfilm__item">
         <h3 class="vfilm__title"><span class="en">LAOS SLOW BOAT</span><span class="ja">ラオスのスローボート</span></h3>
-        <button class="vfilm__play" type="button" data-src="assets/video/laos-slow-boat.mp4" aria-label="Play" data-aria-en="Play" data-aria-ja="再生"><img src="assets/video/laos-slow-boat.jpg" alt="Laos slow boat video thumbnail / ラオスのスローボート動画サムネイル" loading="lazy"><span class="vfilm__btn" aria-hidden="true"></span></button>
+        <button class="vfilm__play" type="button" data-src="assets/video/laos-slow-boat.mp4" aria-label="Play" data-aria-en="Play" data-aria-ja="再生"><img src="assets/video/laos-slow-boat.webp" alt="Laos slow boat video thumbnail / ラオスのスローボート動画サムネイル" width="680" height="382" loading="lazy" decoding="async"><span class="vfilm__btn" aria-hidden="true"></span></button>
       </li>
       <li class="vfilm__item">
         <h3 class="vfilm__title"><span class="en">3 MONTHS SOLO TRAVEL</span><span class="ja">3か月のソロ旅</span></h3>
-        <button class="vfilm__play" type="button" data-src="assets/video/3-months-solo-travel.mp4" aria-label="Play" data-aria-en="Play" data-aria-ja="再生"><img src="assets/video/3-months-solo-travel.jpg" alt="Three months of solo travel video thumbnail / 3か月の一人旅動画サムネイル" loading="lazy"><span class="vfilm__btn" aria-hidden="true"></span></button>
+        <button class="vfilm__play" type="button" data-src="assets/video/3-months-solo-travel.mp4" aria-label="Play" data-aria-en="Play" data-aria-ja="再生"><img src="assets/video/3-months-solo-travel.webp" alt="Three months of solo travel video thumbnail / 3か月の一人旅動画サムネイル" width="680" height="382" loading="lazy" decoding="async"><span class="vfilm__btn" aria-hidden="true"></span></button>
       </li>
       <li class="vfilm__item">
         <h3 class="vfilm__title"><span class="en">Backpacking throughout the north of Japan</span><span class="ja">北日本をバックパックで旅する</span></h3>
-        <button class="vfilm__play" type="button" data-src="assets/video/love-your-life.mp4" aria-label="Play" data-aria-en="Play" data-aria-ja="再生"><img src="assets/video/love-your-life.jpg" alt="Love your life video thumbnail / Love your life 動画サムネイル" loading="lazy"><span class="vfilm__btn" aria-hidden="true"></span></button>
+        <button class="vfilm__play" type="button" data-src="assets/video/love-your-life.mp4" aria-label="Play" data-aria-en="Play" data-aria-ja="再生"><img src="assets/video/love-your-life.webp" alt="Love your life video thumbnail / Love your life 動画サムネイル" width="680" height="382" loading="lazy" decoding="async"><span class="vfilm__btn" aria-hidden="true"></span></button>
       </li>
     </ul>
   </div>
@@ -653,17 +674,17 @@ if(r&&d&&r.parentElement)r.parentElement.addEventListener('scroll',function(){va
     </div>
   </div>
 </footer>
-<script src="assets/js/lessons.js?v=20260914e"></script>
-<script src="assets/js/lessons-render.js?v=20260914e"></script>
+<script defer src="assets/js/lessons.js?v=20260914e"></script>
+<script defer src="assets/js/lessons-render.js?v=20260914e"></script>
 <!-- Country outlines: Natural Earth 110m, public domain, pre-projected to SVG -->
-<script src="assets/js/worldmap.js?v=20260914e"></script>
-<script src="assets/js/photos.js?v=20260914e"></script>
-<script src="assets/js/gallery.js?v=20260914e"></script>
-<script src="assets/js/passport.js?v=20261222"></script>
-<script src="assets/js/main.js?v=20261225e"></script>
-<script src="assets/js/compare.js?v=20261225"></script>
+<script defer src="assets/js/worldmap.js?v=20260914e"></script>
+<script defer src="assets/js/photos.js?v=20260914e"></script>
+<script defer src="assets/js/gallery.js?v=20261225f"></script>
+<script defer src="assets/js/passport.js?v=20261222"></script>
+<script defer src="assets/js/main.js?v=20261225f"></script>
+<script defer src="assets/js/compare.js?v=20261225"></script>
 
-<script src="assets/js/search.js?v=quiz1" defer></script>
+<script src="assets/js/search.js?v=20261225f" defer></script>
 <script defer src="assets/js/qlinks.js?v=quiz1"></script>
 <script defer src="assets/js/site-language.js?v=20261225e"></script>
 <script>addEventListener('pageshow',()=>{const retiredStayIds = new Set([
