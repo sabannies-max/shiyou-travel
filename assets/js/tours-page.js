@@ -15,7 +15,7 @@ let tourRegion = '';
 const tourLocal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const tourPlaceholder = function (s) { return /^\[/.test(s || ''); };
 const tourUnfinished = function (t) { return tourPlaceholder(t.en.what) || tourPlaceholder(t.ja.what); };
-const shownTours = function () { return TOURS.filter(function (t) { return tourLocal || !tourUnfinished(t); }); };
+const shownTours = function () { return TOURS.filter(function (t) { return t.id !== 'philippines' && t.id !== 'khaosok' && (tourLocal || !tourUnfinished(t)); }); };
 
 function renderTourFilters() {
   const wrap = document.querySelector('#tour-filters');
