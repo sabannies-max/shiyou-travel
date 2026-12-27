@@ -2940,9 +2940,9 @@ body.page-home .hero, .hero { text-align: center; }
 @media (max-width: 760px) {
   .hstrip img { height: 120px; width: 90px; }
   .qlinks { top: auto; bottom: 18px; }
-  /* Keep page text out from under the fixed Quick Links pill. */
+  /* Reserve space below the page for the fixed Quick Links pill, not beside it. */
+  html { scroll-padding-bottom: 76px; }
   body { padding-bottom: 76px; }
-  body :is(main, .compare-wrap, footer) { padding-inline-end: 6.5rem; }
   .qlinks__btn { letter-spacing: .04em; padding-inline: .8rem; }
 }
 .qlinks__panel a.qlinks__main { background: var(--poppy, #C4501F); color: #fff; font-weight: 700; }
@@ -3012,6 +3012,4 @@ body.page-home .hero, .hero { text-align: center; }
 @media(max-width:800px){
   .compare__grid{grid-template-columns:1fr}
   .compare{padding-bottom:76px}
-  .compare__total{padding-right:7.5rem}
-  .compare__pick{padding-right:7.5rem}
 }
