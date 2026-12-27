@@ -75,13 +75,13 @@ const EUROPE_ROUTES = [
       name: 'Istanbul & Cappadocia',
       country: 'Türkiye',
       desc: 'Istanbul, where Europe, Asia and Islamic culture all mix together — one of the most beautiful cities in the world — and Cappadocia, as unreal as the photos. The balloons at sunrise are so beautiful!',
-      note: 'Read my scam guide before you land. The carpet, the shoeshine and the taxi meter scams all really happen — but the city is very beautiful. Book the balloon for your first morning! If it is cancelled for wind, you still have a spare day.'
+      note: 'Be aware of pickpocketing, scams and sexual harassment in tourist areas and crowded places. If you want to take a balloon ride, book early in your stay and allow a backup day in case of weather cancellations.'
     },
     ja: {
       name: 'イスタンブールとカッパドキア',
       country: 'トルコ',
       desc: 'ヨーロッパとアジア、イスラムの文化が混ざり合った世界でトップレベルに綺麗な街イスタンブールと、写真のままの非現実感のカッパドキア。日の出の気球はとても綺麗です！',
-      note: '到着前に詐欺ガイドを読んで。絨毯・靴磨き・タクシーメーターは全部本当に起きますが街はとても綺麗です。気球は初日の朝に予約を！風で欠航しても予備日が残ります。'
+      note: '観光地や混雑した場所では、スリや詐欺、性的な嫌がらせなどにも注意しましょう。気球に乗りたい方は、滞在の早い段階で予約し、天候による欠航に備えて予備日を設けておきましょう。'
     }
   },
   {
@@ -94,13 +94,13 @@ const EUROPE_ROUTES = [
       name: 'Dublin to the west coast',
       country: 'Ireland',
       desc: 'If you’re nervous about the language barrier, Dublin is worth considering. I loved the friendly atmosphere and the pub culture.',
-      note: 'If you’d like to meet people, check whether your hostel organises a group night out.'
+      note: 'If you’d like to meet fellow travellers, check whether your accommodation organises pub crawls or other social events!'
     },
     ja: {
       name: 'ダブリンから西海岸へ',
       country: 'アイルランド',
       desc: '言葉の壁が不安な人も、ダブリンを候補に入れてみてね。親しみやすい雰囲気とパブ文化が魅力でした。',
-      note: '旅仲間と交流したいなら、宿の飲み歩きイベントもチェックしてみてね。'
+      note: '旅仲間と交流したい方は、宿泊先のパブ巡りなどの交流イベントもチェックしてみてください！'
     }
   },
   {
@@ -177,13 +177,13 @@ const ASIA_ROUTES = [
       name: 'Central Vietnam',
       country: 'Vietnam',
       desc: 'Lantern-lit streets, a beach about fifteen minutes away, affordable food and made-to-order clothes and accessories. Hoi An is a lovely place to slow down.',
-      note: 'If you need a break, rent a bicycle, get some clothes made or simply enjoy a few slow days.'
+      note: 'If you need a break, rent a bicycle, have clothes made or simply enjoy a few relaxing days!'
     },
     ja: {
       name: 'ベトナム中部',
       country: 'ベトナム',
       desc: 'ランタンが灯る旧市街、約15分で行けるビーチ、手頃な食事やオーダーメイドの服・小物。ホイアンはのんびり過ごすのにぴったりです。',
-      note: '少し休みたい人にもおすすめ！自転車で街を巡ったり、服を仕立てたり、何もしない日を楽しんでもいいよ。'
+      note: '少し休みたい方にもおすすめです！自転車で街を巡ったり、服を仕立てたり、ゆっくり過ごす日も楽しんでみてください。'
     }
   },
   {
@@ -196,13 +196,13 @@ const ASIA_ROUTES = [
       name: 'Laos, slowly',
       country: 'Laos',
       desc: 'At the end of the slow boat journey, explore Luang Prabang’s mix of Lao and French-influenced architecture and make time for the waterfalls.',
-      note: 'Take the two-day slow boat in if you have the time. It is not just transport but a trip in itself, and you get to meet lots of people.'
+      note: 'If you have time, I recommend the two-day slow boat down the Mekong! Enjoy the journey itself while meeting travellers from around the world.'
     },
     ja: {
       name: 'ラオスをゆっくり',
       country: 'ラオス',
       desc: 'スローボートの終点、ルアンパバーンでは、ラオスとフランスの文化が混ざった街並みを楽しめます。滝を見に行く時間も作ってみてね。',
-      note: '時間があるなら2日間のスローボートで。移動ではなく、それ自体が旅になり、沢山の人に会うことができます。'
+      note: '時間に余裕がある方には、2日間かけてメコン川を下るスローボートがおすすめです！移動そのものを楽しみながら、世界中の旅人と交流できます。'
     }
   },
   {
@@ -234,13 +234,13 @@ const ASIA_ROUTES = [
       name: 'Bali & the islands east',
       country: 'Indonesia',
       desc: 'If you visit Bali, explore beyond Kuta too. Tourist areas can be more expensive and busy. If your schedule allows, compare boat routes and leave some time to explore at your own pace.',
-      note: 'Penida roads are genuinely rough — hire a driver for the day instead of a scooter.'
+      note: 'Some roads on Nusa Penida are in poor condition. If you’re not used to riding motorbikes, consider hiring a local driver.'
     },
     ja: {
       name: 'バリと東の島々',
       country: 'インドネシア',
       desc: 'バリに行くならクタ以外の場所にも足を延ばしてみてね。観光地は混みやすく、料金も高いことがあります。時間に余裕があれば、船のルートを比較しながら自分のペースで旅しよう。',
-      note: 'ペニダの道は本当に悪いので、バイクではなく1日ドライバーを雇うこと。'
+      note: 'ヌサペニダ島には路面状況の悪い道もあります。バイクの運転に慣れていない方は、現地のドライバーに移動を任せることもおすすめです。'
     }
   },
   {
@@ -260,7 +260,7 @@ const ASIA_ROUTES = [
       name: 'アンコールから南へ',
       country: 'カンボジア',
       desc: 'アンコールワットの朝日は見どころの一つ。カンボジアでの人との出会いも素敵でした。現地ガイドに案内してもらうと、訪れる場所をもっと深く知ることができるよ。',
-      note: 'きれいな朝日が見られるとは限らないけど、アンコールワットはぜひ訪れてほしい場所。遺跡を巡る移動手段も事前に考えておいてね。',
+      note: 'きれいな朝日が見られるとは限りませんが、アンコールワットはぜひ訪れてほしい場所です。遺跡を巡る移動手段も事前に確認しておきましょう。',
       dos: ['カフェ文化', 'ほぼ毎朝、クロワッサンとアイスコーヒー', 'ほとんどお金のかからないランチ']
     }
   }

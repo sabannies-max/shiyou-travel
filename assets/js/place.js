@@ -39,9 +39,9 @@
     document.title = name + ' — Shiyou';
     const img = list => '<div class="pgallery">' + list.map(s => '<img src="' + esc(s) + '" alt="" loading="lazy">').join('') + '</div>';
     const H = l === 'ja'
-      ? { go: '私のおすすめ', say: '私からひとこと', skip: 'これはやめておいて', pics: '私の写真', book: '探す・予約する', maps: 'Google マップで探す', tours: 'ツアーを探す（GetYourGuide）', stay: 'ホステルを探す（Hostelworld）', hotel: 'ホテルを探す（Trip.com）', ta: 'TripAdvisor で見る',
+      ? { go: '私がおすすめする観光スポット・体験', say: 'Shiyouの旅行アドバイス', skip: '旅行のヒント', pics: '旅先で出会った景色', book: '探す・予約する', maps: 'Googleマップで見る', tours: 'ツアーを探す（GetYourGuide）', stay: 'ホステルを探す（Hostelworld）', hotel: 'ホテルを探す（Trip.com）', ta: 'TripAdvisor で見る',
           aff: 'GetYourGuide・Hostelworld・Trip.com のボタンは紹介リンクです。紹介リンクから予約が成立すると、私が収益を得る場合があります。' }
-      : { go: 'My picks', say: 'What I would tell you', skip: 'Skip this', pics: 'My photos', book: 'Find & book', maps: 'Find on Google Maps', tours: 'Find tours (GetYourGuide)', stay: 'Find hostels (Hostelworld)', hotel: 'Find hotels (Trip.com)', ta: 'See on TripAdvisor',
+      : { go: 'Places and experiences I recommend', say: 'Shiyou’s travel advice', skip: 'Travel tips', pics: 'Scenes from my travels', book: 'Find & book', maps: 'View on Google Maps', tours: 'Find tours (GetYourGuide)', stay: 'Find hostels (Hostelworld)', hotel: 'Find hotels (Trip.com)', ta: 'See on TripAdvisor',
           aff: 'The GetYourGuide, Hostelworld and Trip.com buttons are referral links: if a booking is made through one, I may earn a commission.' };
     const picks = g.todo.length
       ? '<h2 class="pgroup">' + H.go + '</h2><ul class="pitems">' + g.todo.map(function (x) {

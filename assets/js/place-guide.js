@@ -25,8 +25,8 @@ const PLACE_GUIDE = {
    }
   ],
   "note": {
-   "en": "Base yourself in Strasbourg rather than Colmar — Colmar is an easy day trip by train from there.",
-   "ja": "コルマールよりストラスブールを拠点にするのがおすすめ。コルマールへは電車で日帰りできます。"
+   "en": "I recommend using Strasbourg as a base to explore nearby towns. Colmar is an easy day trip by train!",
+   "ja": "ストラスブールを拠点に、周辺の街を巡るのがおすすめです。コルマールへも電車で日帰り旅行を楽しめます！"
   },
   "skip": {
    "en": "",
@@ -70,15 +70,15 @@ const PLACE_GUIDE = {
    },
    {
     "t": {
-     "ja": "長距離は前日に駅の窓口で押さえる",
-     "en": "Book long trips the day before at the station counter"
+     "ja": "長距離バスの運行情報・予約方法を確認する",
+     "en": "Check long-distance bus schedules and booking options"
     },
     "q": "Sofia Central Bus Station"
    }
   ],
   "note": {
-   "en": "Buses are better than trains here. Book the long legs a day ahead in person at the station, not online.",
-   "ja": "ここでは鉄道よりバスが便利。長距離区間はオンラインではなく、前日に駅の窓口で押さえるのが確実です。"
+   "en": "When touring the Balkans, consider long-distance buses as well as trains. Check schedules and how to buy tickets before travelling.",
+   "ja": "バルカン半島を周遊する際は、鉄道だけでなく長距離バスもチェックしてみてください。移動前に運行情報やチケットの購入方法を確認しておくと安心です。"
   },
   "skip": {
    "en": "",
@@ -103,15 +103,15 @@ const PLACE_GUIDE = {
    },
    {
     "t": {
-     "ja": "気球は初日の朝に予約する",
-     "en": "Book the balloon for your first morning"
+     "ja": "気球は滞在の早い段階で予約する",
+     "en": "Book a balloon ride early in your stay"
     },
     "q": "Goreme balloon tour"
    }
   ],
   "note": {
-   "en": "Read my scam guide before you land. The carpet, the shoeshine and the taxi meter scams all really happen — but the city is very beautiful. Book the balloon for your first morning! If it is cancelled for wind, you still have a spare day.",
-   "ja": "到着前に詐欺ガイドを読んで。絨毯・靴磨き・タクシーメーターは全部本当に起きますが街はとても綺麗です。気球は初日の朝に予約を！風で欠航しても予備日が残ります。"
+   "en": "Be aware of pickpocketing, scams and sexual harassment in tourist areas and crowded places. If you want to take a balloon ride, book early in your stay and allow a backup day in case of weather cancellations.",
+   "ja": "観光地や混雑した場所では、スリや詐欺、性的な嫌がらせなどにも注意しましょう。気球に乗りたい方は、滞在の早い段階で予約し、天候による欠航に備えて予備日を設けておきましょう。"
   },
   "skip": {
    "en": "",
@@ -136,8 +136,8 @@ const PLACE_GUIDE = {
    }
   ],
   "note": {
-   "en": "If you’d like to meet people, check whether your hostel organises a group night out.",
-   "ja": "旅仲間と交流したいなら、宿の飲み歩きイベントもチェックしてみてね。"
+   "en": "If you’d like to meet fellow travellers, check whether your accommodation organises pub crawls or other social events!",
+   "ja": "旅仲間と交流したい方は、宿泊先のパブ巡りなどの交流イベントもチェックしてみてください！"
   },
   "skip": {
    "en": "",
@@ -169,8 +169,8 @@ const PLACE_GUIDE = {
    }
   ],
   "note": {
-   "en": "I recommend basing yourself in Nice and heading out to different places from there! And I recommend enjoying the sunrise while looking out over the sea!",
-   "ja": "ニースを拠点に色々な場所に行くのがおすすめ！海を見ながら朝日を堪能するのをお勧めします！"
+   "en": "Use Nice as a base for nearby places such as Monaco and Cannes! Enjoy a morning overlooking the sea, too.",
+   "ja": "ニースを拠点に、モナコやカンヌなど周辺の街を巡るのがおすすめです！海を眺めながら迎える朝も、ぜひ楽しんでみてください。"
   },
   "skip": {
    "en": "",
@@ -216,8 +216,8 @@ const PLACE_GUIDE = {
    }
   ],
   "note": {
-   "en": "Pai is for people who want to party.",
-   "ja": "パイはパーティーをしたい方向けです"
+   "en": "Pai is also great for meeting fellow travellers and enjoying parties!",
+   "ja": "パイは、旅仲間との交流やパーティーを楽しみたい方にもおすすめです！"
   },
   "skip": {
    "en": "",
@@ -249,8 +249,8 @@ const PLACE_GUIDE = {
    }
   ],
   "note": {
-   "en": "If you’re not confident riding, don’t drive the Ha Giang Loop yourself. I personally felt comfortable with my easy rider, but that doesn’t make the route risk-free.",
-   "ja": "運転に自信がなければ、ハザンループを自分で運転しないでね。私自身はイージーライダーの運転で安心して過ごせたけど、事故の危険がないわけではありません。"
+   "en": "If you’re not used to riding motorbikes, I recommend an easy rider. I used one myself. Since you’ll travel on mountain roads, wear a helmet and check your travel insurance coverage.",
+   "ja": "バイクの運転に慣れていない方には、イージーライダーがおすすめです。私自身も利用しました。山道を走るため、ヘルメットの着用や海外旅行保険の補償内容も確認しておきましょう。"
   },
   "skip": {
    "en": "",
@@ -296,8 +296,8 @@ const PLACE_GUIDE = {
    }
   ],
   "note": {
-   "en": "If you need a break, rent a bicycle, get some clothes made or simply enjoy a few slow days.",
-   "ja": "少し休みたい人にもおすすめ！自転車で街を巡ったり、服を仕立てたり、何もしない日を楽しんでもいいよ。"
+   "en": "If you need a break, rent a bicycle, have clothes made or simply enjoy a few relaxing days!",
+   "ja": "少し休みたい方にもおすすめです！自転車で街を巡ったり、服を仕立てたり、ゆっくり過ごす日も楽しんでみてください。"
   },
   "skip": {
    "en": "",
@@ -329,8 +329,8 @@ const PLACE_GUIDE = {
    }
   ],
   "note": {
-   "en": "Take the two-day slow boat in if you have the time. It is not just transport but a trip in itself, and you get to meet lots of people.",
-   "ja": "時間があるなら2日間のスローボートで。移動ではなく、それ自体が旅になり、沢山の人に会うことができます。"
+   "en": "If you have time, I recommend the two-day slow boat down the Mekong! Enjoy the journey itself while meeting travellers from around the world.",
+   "ja": "時間に余裕がある方には、2日間かけてメコン川を下るスローボートがおすすめです！移動そのものを楽しみながら、世界中の旅人と交流できます。"
   },
   "skip": {
    "en": "",
@@ -355,8 +355,8 @@ const PLACE_GUIDE = {
    }
   ],
   "note": {
-   "en": "I really recommend doing the Open Water course — it makes it easy to make friends too!",
-   "ja": "オープンウォーターを取るのがとてもお勧め、友達も作りやすいです！"
+   "en": "If you’re interested in diving, I recommend earning an Open Water certification! Courses also offer opportunities to meet fellow travellers.",
+   "ja": "ダイビングに興味がある方には、オープンウォーターの資格取得がおすすめです！講習を通じて、旅仲間と出会える機会もあります。"
   },
   "skip": {
    "en": "",
@@ -388,8 +388,8 @@ const PLACE_GUIDE = {
    }
   ],
   "note": {
-   "en": "Penida roads are genuinely rough — hire a driver for the day instead of a scooter.",
-   "ja": "ペニダの道は本当に悪いので、バイクではなく1日ドライバーを雇うこと。"
+   "en": "Some roads on Nusa Penida are in poor condition. If you’re not used to riding motorbikes, consider hiring a local driver.",
+   "ja": "ヌサペニダ島には路面状況の悪い道もあります。バイクの運転に慣れていない方は、現地のドライバーに移動を任せることもおすすめです。"
   },
   "skip": {
    "en": "",
@@ -443,7 +443,7 @@ const PLACE_GUIDE = {
   ],
   "note": {
    "en": "A clear sunrise isn’t guaranteed, but I’d still make time for Angkor Wat. Plan how to get around the temples before you go.",
-   "ja": "きれいな朝日が見られるとは限らないけど、アンコールワットはぜひ訪れてほしい場所。遺跡を巡る移動手段も事前に考えておいてね。"
+   "ja": "きれいな朝日が見られるとは限りませんが、アンコールワットはぜひ訪れてほしい場所です。遺跡を巡る移動手段も事前に確認しておきましょう。"
   },
   "skip": {
    "en": "",
@@ -486,8 +486,8 @@ const PLACE_GUIDE = {
    "ja": ""
   },
   "skip": {
-   "en": "Kiyomizu-dera in the middle of the day! To avoid the crowds, first thing in the morning is by far the best.",
-   "ja": "昼の清水寺！混雑を避けるなら、朝イチが断然おすすめ。"
+   "en": "Visit Kiyomizu-dera early in the morning to avoid crowds. Take your time enjoying Kyoto’s streets!",
+   "ja": "清水寺の混雑を避けたい方には、早朝の観光がおすすめです。ゆっくりと京都の街並みを楽しんでみてください！"
   }
  },
  "tokyo": {
@@ -526,8 +526,8 @@ const PLACE_GUIDE = {
    "ja": ""
   },
   "skip": {
-   "en": "Lots of people get tired if they stay in Tokyo too long, so I recommend heading out to places like Yokohama soon!",
-   "ja": "東京は長くいたら疲れる方が多いので、横浜などにすぐに行くことがお勧め！"
+   "en": "If Tokyo’s crowds and urban atmosphere leave you feeling tired, explore nearby cities such as Yokohama!",
+   "ja": "東京の人混みや都会の雰囲気に少し疲れたら、横浜など周辺の街にも足を延ばしてみてください！"
   }
  },
  "osaka": {
@@ -559,8 +559,8 @@ const PLACE_GUIDE = {
    "ja": ""
   },
   "skip": {
-   "en": "If you're staying in Kyoto, you don't need to book a night in Osaka. A day trip is plenty of fun!",
-   "ja": "京都に泊まっているなら、大阪にわざわざ宿泊しなくてもOK。日帰りでも十分楽しめます！"
+   "en": "If you’re staying in Kyoto, a day trip to Osaka is a great option. Enjoy different parts of Kansai without changing accommodation!",
+   "ja": "京都に滞在している方は、大阪への日帰り旅行もおすすめです。宿を移動せずに、関西のさまざまな魅力を楽しめます！"
   }
  },
  "kobe": {
@@ -618,8 +618,8 @@ const PLACE_GUIDE = {
    "ja": ""
   },
   "skip": {
-   "en": "If you don't want to be surrounded by deer, don't buy the deer crackers!",
-   "ja": "鹿に囲まれたくないなら、鹿せんべいは買わないこと！"
+   "en": "Deer may gather around you if you have deer crackers. If you prefer to keep your distance, there’s no need to buy them.",
+   "ja": "鹿せんべいを持っていると、鹿が集まってくることがあります。鹿との距離を保ちたい方は、無理に購入する必要はありません。"
   }
  },
  "ise-shima": {
@@ -670,8 +670,8 @@ const PLACE_GUIDE = {
    "ja": ""
   },
   "skip": {
-   "en": "Doing it as a day trip. In Hakone you can enjoy the calm, slow pace of Japanese time!",
-   "ja": "日帰りで済ませること。箱根では落ち着いた日本の時間の流れを楽しむことができます！"
+   "en": "If time allows, I recommend staying overnight in Hakone. Relax and take your time enjoying the hot springs.",
+   "ja": "時間に余裕があれば、箱根では一泊するのがおすすめです。温泉に入りながら、ゆったりとした時間を楽しんでみてください。"
   }
  },
  "kanazawa": {
@@ -729,8 +729,8 @@ const PLACE_GUIDE = {
    "ja": ""
   },
   "skip": {
-   "en": "I don't really recommend doing it as a day trip from Kyoto.",
-   "ja": "京都からの日帰り旅行はあまりお勧めしません。"
+   "en": "If you want to explore Hiroshima and Miyajima in depth, I recommend staying overnight rather than taking a day trip.",
+   "ja": "広島や宮島をじっくり観光したい方には、日帰りよりも宿泊を伴う旅行がおすすめです。"
   }
  },
  "takayama": {
@@ -755,8 +755,8 @@ const PLACE_GUIDE = {
    "ja": ""
   },
   "skip": {
-   "en": "Going without a car! You'll enjoy it much more if you go by car!",
-   "ja": "車で行かないこと！車で行ったほうがもっと楽しめます！"
+   "en": "If you want to explore the areas around Takayama, consider renting a car for more flexibility.",
+   "ja": "高山の周辺エリアまで観光したい方は、レンタカーも検討してみてください。移動の自由度が広がります！"
   }
  },
  "nagano": {
@@ -821,8 +821,8 @@ const PLACE_GUIDE = {
    "ja": ""
   },
   "skip": {
-   "en": "If you can adjust your dates, avoid August–September, the typhoon season. Your long-awaited trip can end up at the mercy of the weather.",
-   "ja": "日程を調整できるなら台風シーズンの8〜9月は避けて。せっかくの旅が天候に左右されることも。"
+   "en": "Typhoons can affect travel in August and September, so check your travel dates and booking cancellation conditions.",
+   "ja": "8〜9月は台風の影響を受けることもあるため、旅行時期や予約のキャンセル条件を確認しておくと安心です。"
   }
  },
  "hokkaido": {
@@ -847,8 +847,8 @@ const PLACE_GUIDE = {
    "ja": ""
   },
   "skip": {
-   "en": "Trying to cover the whole island by train alone. Depending on where you want to go, a car makes your trip so much more flexible!",
-   "ja": "鉄道だけで全域を回ろうとすること。行きたい場所によっては、車があると旅の自由度がぐっと上がります！"
+   "en": "Hokkaido is vast, so choose transport according to the places you want to visit. A rental car can be useful for attractions outside cities.",
+   "ja": "北海道は広いため、行きたい場所に合わせて移動手段を選びましょう。郊外の観光地を巡るなら、レンタカーも便利です！"
   },
   "photos": [
    "assets/img/route/p22.jpg",
