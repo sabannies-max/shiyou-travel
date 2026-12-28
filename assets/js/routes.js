@@ -18,13 +18,13 @@ const EUROPE_ROUTES = [
       name: 'Alsace & the Rhine',
       country: 'France',
       desc: 'Storybook villages about an hour apart by train. I find this one of the easier European routes to explore on your own once you get used to the French transport system.',
-      note: 'Base yourself in Strasbourg rather than Colmar — Colmar is an easy day trip by train from there.'
+      note: "I recommend using Strasbourg as a base to explore nearby towns. Colmar is an easy day trip by train!"
     },
     ja: {
       name: 'アルザスとライン',
       country: 'フランス',
       desc: '絵本のような村々が電車で約1時間の距離にあります。フランスの交通機関に慣れれば、一人でも比較的周りやすいヨーロッパのルートだと思います。',
-      note: 'コルマールよりストラスブールを拠点にするのがおすすめ。コルマールへは電車で日帰りできます。'
+      note: "ストラスブールを拠点に、周辺の街を巡るのがおすすめです。コルマールへも電車で日帰り旅行を楽しめます！"
     }
   },
   {
@@ -56,13 +56,13 @@ const EUROPE_ROUTES = [
       name: 'Balkans overland',
       country: 'Croatia · Serbia · Bulgaria',
       desc: 'Three countries by bus and train, with the potential to spend less than in Western Europe. It offers a different side of Europe and tends to be less crowded with tourists.',
-      note: 'I’d compare buses and trains here. For longer journeys, check availability in advance and whether the station sells tickets directly.'
+      note: "When touring the Balkans, consider long-distance buses as well as trains. Check schedules and how to buy tickets before travelling."
     },
     ja: {
       name: 'バルカン陸路',
       country: 'クロアチア・セルビア・ブルガリア',
       desc: 'バスと鉄道で3か国を巡る旅。西ヨーロッパより予算を抑えやすく、観光客の比較的少ない場所で、また違ったヨーロッパの一面を楽しめます。',
-      note: 'ここではバスと鉄道を比較してみてね。長距離移動は事前に空き状況を確認して、駅の窓口で買えるかも調べておこう。'
+      note: "バルカン半島を周遊する際は、鉄道だけでなく長距離バスもチェックしてみてください。移動前に運行情報やチケットの購入方法を確認しておくと安心です。"
     }
   },
   {
@@ -75,13 +75,13 @@ const EUROPE_ROUTES = [
       name: 'Istanbul & Cappadocia',
       country: 'Türkiye',
       desc: 'Istanbul, where Europe, Asia and Islamic culture all mix together — one of the most beautiful cities in the world — and Cappadocia, as unreal as the photos. The balloons at sunrise are so beautiful!',
-      note: 'Read my scam guide before you land. The carpet, the shoeshine and the taxi meter scams all really happen — but the city is very beautiful. Book the balloon for your first morning! If it is cancelled for wind, you still have a spare day.'
+      note: 'Be aware of pickpocketing, scams and sexual harassment in tourist areas and crowded places. If you want to take a balloon ride, book early in your stay and allow a backup day in case of weather cancellations.'
     },
     ja: {
       name: 'イスタンブールとカッパドキア',
       country: 'トルコ',
       desc: 'ヨーロッパとアジア、イスラムの文化が混ざり合った世界でトップレベルに綺麗な街イスタンブールと、写真のままの非現実感のカッパドキア。日の出の気球はとても綺麗です！',
-      note: '到着前に詐欺ガイドを読んで。絨毯・靴磨き・タクシーメーターは全部本当に起きますが街はとても綺麗です。気球は初日の朝に予約を！風で欠航しても予備日が残ります。'
+      note: '観光地や混雑した場所では、スリや詐欺、性的な嫌がらせなどにも注意しましょう。気球に乗りたい方は、滞在の早い段階で予約し、天候による欠航に備えて予備日を設けておきましょう。'
     }
   },
   {
@@ -94,13 +94,13 @@ const EUROPE_ROUTES = [
       name: 'Dublin to the west coast',
       country: 'Ireland',
       desc: 'If you’re nervous about the language barrier, Dublin is worth considering. I loved the friendly atmosphere and the pub culture.',
-      note: 'If you’d like to meet people, check whether your hostel organises a group night out.'
+      note: 'If you’d like to meet fellow travellers, check whether your accommodation organises pub crawls or other social events!'
     },
     ja: {
       name: 'ダブリンから西海岸へ',
       country: 'アイルランド',
       desc: '言葉の壁が不安な人も、ダブリンを候補に入れてみてね。親しみやすい雰囲気とパブ文化が魅力でした。',
-      note: '旅仲間と交流したいなら、宿の飲み歩きイベントもチェックしてみてね。'
+      note: '旅仲間と交流したい方は、宿泊先のパブ巡りなどの交流イベントもチェックしてみてください！'
     }
   },
   {
@@ -113,13 +113,13 @@ const EUROPE_ROUTES = [
       name: 'French Riviera by train',
       country: 'France · Monaco',
       desc: 'Three towns on one coastal train line, each fifteen minutes from the next — a really easy stretch to get around!',
-      note: 'I recommend basing yourself in Nice and heading out to different places from there! And I recommend enjoying the sunrise while looking out over the sea!'
+      note: "Use Nice as a base for nearby places such as Monaco and Cannes! Enjoy a morning overlooking the sea, too."
     },
     ja: {
       name: '鉄道でめぐる南仏',
       country: 'フランス・モナコ',
       desc: '海沿いの1本の路線に3つの町、それぞれ15分間隔で移動がとても簡単な区間です！',
-      note: 'ニースを拠点に色々な場所に行くのがおすすめ！海を見ながら朝日を堪能するのをお勧めします！'
+      note: "ニースを拠点に、モナコやカンヌなど周辺の街を巡るのがおすすめです！海を眺めながら迎える朝も、ぜひ楽しんでみてください。"
     }
   }
 ];
@@ -137,14 +137,14 @@ const ASIA_ROUTES = [
       name: 'Northern Thailand',
       country: 'Thailand',
       desc: 'Northern Thailand is a welcoming option for a first solo trip: cafés, walkable areas, elephant experiences and hostels where you can meet other travellers.',
-      note: 'Pai is for people who want to party.',
+      note: "Pai is also great for meeting fellow travellers and enjoying parties!",
       dos: ['Take the slow boat to Laos']
     },
     ja: {
       name: 'タイ北部',
       country: 'タイ',
       desc: 'タイ北部は初めての一人旅にもおすすめ。歩いて回れるエリアやカフェ、ゾウと出会える体験、旅仲間と交流しやすいホステルがあります。',
-      note: 'パイはパーティーをしたい方向けです',
+      note: "パイは、旅仲間との交流やパーティーを楽しみたい方にもおすすめです！",
       dos: ['ラオスへスローボートで行く']
     }
   },
@@ -158,13 +158,13 @@ const ASIA_ROUTES = [
       name: 'Northern Vietnam loop',
       country: 'Vietnam',
       desc: 'The hardest and best route I have done. Three to four days through limestone mountains on the back of a bike, then rice terraces and the quiet of Ninh Binh to recover.',
-      note: 'If you’re not confident riding, don’t drive the Ha Giang Loop yourself. I personally felt comfortable with my easy rider, but that doesn’t make the route risk-free.'
+      note: "If you’re not used to riding motorbikes, I recommend an easy rider. I used one myself. Since you’ll travel on mountain roads, wear a helmet and check your travel insurance coverage."
     },
     ja: {
       name: 'ベトナム北部ループ',
       country: 'ベトナム',
       desc: 'バイクの後ろに乗ってベトナムの田舎を3〜4日回ります！グループでパーティーをしたり、美味しい伝統料理を食べたり人生を変える経験です。',
-      note: '運転に自信がなければ、ハザンループを自分で運転しないでね。私自身はイージーライダーの運転で安心して過ごせたけど、事故の危険がないわけではありません。'
+      note: "バイクの運転に慣れていない方には、イージーライダーがおすすめです。私自身も利用しました。山道を走るため、ヘルメットの着用や海外旅行保険の補償内容も確認しておきましょう。"
     }
   },
   {
@@ -177,13 +177,13 @@ const ASIA_ROUTES = [
       name: 'Central Vietnam',
       country: 'Vietnam',
       desc: 'Lantern-lit streets, a beach about fifteen minutes away, affordable food and made-to-order clothes and accessories. Hoi An is a lovely place to slow down.',
-      note: 'If you need a break, rent a bicycle, get some clothes made or simply enjoy a few slow days.'
+      note: 'If you need a break, rent a bicycle, have clothes made or simply enjoy a few relaxing days!'
     },
     ja: {
       name: 'ベトナム中部',
       country: 'ベトナム',
       desc: 'ランタンが灯る旧市街、約15分で行けるビーチ、手頃な食事やオーダーメイドの服・小物。ホイアンはのんびり過ごすのにぴったりです。',
-      note: '少し休みたい人にもおすすめ！自転車で街を巡ったり、服を仕立てたり、何もしない日を楽しんでもいいよ。'
+      note: '少し休みたい方にもおすすめです！自転車で街を巡ったり、服を仕立てたり、ゆっくり過ごす日も楽しんでみてください。'
     }
   },
   {
@@ -196,13 +196,13 @@ const ASIA_ROUTES = [
       name: 'Laos, slowly',
       country: 'Laos',
       desc: 'At the end of the slow boat journey, explore Luang Prabang’s mix of Lao and French-influenced architecture and make time for the waterfalls.',
-      note: 'Take the two-day slow boat in if you have the time. It is not just transport but a trip in itself, and you get to meet lots of people.'
+      note: 'If you have time, I recommend the two-day slow boat down the Mekong! Enjoy the journey itself while meeting travellers from around the world.'
     },
     ja: {
       name: 'ラオスをゆっくり',
       country: 'ラオス',
       desc: 'スローボートの終点、ルアンパバーンでは、ラオスとフランスの文化が混ざった街並みを楽しめます。滝を見に行く時間も作ってみてね。',
-      note: '時間があるなら2日間のスローボートで。移動ではなく、それ自体が旅になり、沢山の人に会うことができます。'
+      note: '時間に余裕がある方には、2日間かけてメコン川を下るスローボートがおすすめです！移動そのものを楽しみながら、世界中の旅人と交流できます。'
     }
   },
   {
@@ -215,13 +215,13 @@ const ASIA_ROUTES = [
       name: 'Bangkok to the islands',
       country: 'Thailand',
       desc: 'An island worth considering for affordable diving courses — the kind of place where you suddenly realise you’ve stayed three weeks!',
-      note: 'I really recommend doing the Open Water course — it makes it easy to make friends too!'
+      note: "If you’re interested in diving, I recommend earning an Open Water certification! Courses also offer opportunities to meet fellow travellers."
     },
     ja: {
       name: 'バンコクから島へ',
       country: 'タイ',
       desc: 'ダイビングの資格を予算を抑えて取りたい人におすすめ。気づいたら3週間も滞在してしまうような島です！',
-      note: 'オープンウォーターを取るのがとてもお勧め、友達も作りやすいです！'
+      note: "ダイビングに興味がある方には、オープンウォーターの資格取得がおすすめです！講習を通じて、旅仲間と出会える機会もあります。"
     }
   },
   {
@@ -234,13 +234,13 @@ const ASIA_ROUTES = [
       name: 'Bali & the islands east',
       country: 'Indonesia',
       desc: 'If you visit Bali, explore beyond Kuta too. Tourist areas can be more expensive and busy. If your schedule allows, compare boat routes and leave some time to explore at your own pace.',
-      note: 'Penida roads are genuinely rough — hire a driver for the day instead of a scooter.'
+      note: 'Some roads on Nusa Penida are in poor condition. If you’re not used to riding motorbikes, consider hiring a local driver.'
     },
     ja: {
       name: 'バリと東の島々',
       country: 'インドネシア',
       desc: 'バリに行くならクタ以外の場所にも足を延ばしてみてね。観光地は混みやすく、料金も高いことがあります。時間に余裕があれば、船のルートを比較しながら自分のペースで旅しよう。',
-      note: 'ペニダの道は本当に悪いので、バイクではなく1日ドライバーを雇うこと。'
+      note: 'ヌサペニダ島には路面状況の悪い道もあります。バイクの運転に慣れていない方は、現地のドライバーに移動を任せることもおすすめです。'
     }
   },
   {
@@ -260,7 +260,7 @@ const ASIA_ROUTES = [
       name: 'アンコールから南へ',
       country: 'カンボジア',
       desc: 'アンコールワットの朝日は見どころの一つ。カンボジアでの人との出会いも素敵でした。現地ガイドに案内してもらうと、訪れる場所をもっと深く知ることができるよ。',
-      note: 'きれいな朝日が見られるとは限らないけど、アンコールワットはぜひ訪れてほしい場所。遺跡を巡る移動手段も事前に考えておいてね。',
+      note: 'きれいな朝日が見られるとは限りませんが、アンコールワットはぜひ訪れてほしい場所です。遺跡を巡る移動手段も事前に確認しておきましょう。',
       dos: ['カフェ文化', 'ほぼ毎朝、クロワッサンとアイスコーヒー', 'ほとんどお金のかからないランチ']
     }
   }
@@ -282,7 +282,7 @@ const JAPAN_PLACES = [
             'Eating your way through Nishiki Market at lunchtime',
             'An evening stroll through Gion and Pontocho',
             'Kurama to Kibune — over the mountain, then enjoy a riverside kawadoko!'],
-      skip: 'Kiyomizu-dera in the middle of the day! To avoid the crowds, first thing in the morning is by far the best.'
+      skip: "Visit Kiyomizu-dera early in the morning to avoid crowds. Take your time enjoying Kyoto’s streets!"
     },
     ja: {
       name: '京都', region: '関西',
@@ -291,7 +291,7 @@ const JAPAN_PLACES = [
             '昼の錦市場で食べ歩き',
             '夜の祇園と先斗町をお散歩',
             '鞍馬から貴船へ、山越えの先で川床を楽しめます！'],
-      skip: '昼の清水寺！混雑を避けるなら、朝イチが断然おすすめ。'
+      skip: "清水寺の混雑を避けたい方には、早朝の観光がおすすめです。ゆっくりと京都の街並みを楽しんでみてください！"
     }
   },
   {
@@ -304,7 +304,7 @@ const JAPAN_PLACES = [
             'Breakfast at Tsukiji outer market at 8am',
             'A wander through old-style Tokyo in Yanaka',
             'A standing bar under the Yurakucho train tracks'],
-      skip: 'Lots of people get tired if they stay in Tokyo too long, so I recommend heading out to places like Yokohama soon!'
+      skip: "If Tokyo’s crowds and urban atmosphere leave you feeling tired, explore nearby cities such as Yokohama!"
     },
     ja: {
       name: '東京', region: '関東',
@@ -313,7 +313,7 @@ const JAPAN_PLACES = [
             '朝8時の築地場外で朝ごはん',
             '谷中で昔ながらの東京を散策',
             '有楽町のガード下で立ち飲み'],
-      skip: '東京は長くいたら疲れる方が多いので、横浜などにすぐに行くことがお勧め！'
+      skip: "東京の人混みや都会の雰囲気に少し疲れたら、横浜など周辺の街にも足を延ばしてみてください！"
     }
   },
   {
@@ -325,7 +325,7 @@ const JAPAN_PLACES = [
       dos: ['Eating your way through Kuromon Market in the morning',
             'Kushikatsu in Shinsekai',
             'A night out in Namba to really enjoy Osaka!'],
-      skip: 'If you\'re staying in Kyoto, you don\'t need to book a night in Osaka. A day trip is plenty of fun!'
+      skip: "If you’re staying in Kyoto, a day trip to Osaka is a great option. Enjoy different parts of Kansai without changing accommodation!"
     },
     ja: {
       name: '大阪', region: '関西',
@@ -333,7 +333,7 @@ const JAPAN_PLACES = [
       dos: ['朝の黒門市場で食べ歩き',
             '新世界で串カツ',
             '難波で夜遊びして大阪を満喫！'],
-      skip: '京都に泊まっているなら、大阪にわざわざ宿泊しなくてもOK。日帰りでも十分楽しめます！'
+      skip: "京都に滞在している方は、大阪への日帰り旅行もおすすめです。宿を移動せずに、関西のさまざまな魅力を楽しめます！"
     }
   },
   {
@@ -366,14 +366,14 @@ const JAPAN_PLACES = [
       desc: 'About forty minutes from Kyoto. An ancient capital of Japan where deer roam free — a town for enjoying nature and history together!',
       dos: ['Todai-ji early in the morning',
             'Then get away from the crowds and wander the forest paths of Kasuga Taisha'],
-      skip: 'If you don\'t want to be surrounded by deer, don\'t buy the deer crackers!'
+      skip: "Deer may gather around you if you have deer crackers. If you prefer to keep your distance, there’s no need to buy them."
     },
     ja: {
       name: '奈良', region: '関西',
       desc: '京都から約40分。日本の古都で、鹿たちが自由に歩き回る、自然と歴史が楽しめる街！',
       dos: ['朝早くの東大寺',
             'そのあとは人混みを離れて、春日大社の森の小道を散策'],
-      skip: '鹿に囲まれたくないなら、鹿せんべいは買わないこと！'
+      skip: "鹿せんべいを持っていると、鹿が集まってくることがあります。鹿との距離を保ちたい方は、無理に購入する必要はありません。"
     }
   },
   {
@@ -405,13 +405,13 @@ const JAPAN_PLACES = [
       name: 'Hakone & Fuji', region: 'Chubu',
       desc: 'A little break from Tokyo. Soak in the onsen, gaze at the lake, and if you\'re lucky, even see Mt Fuji — that\'s Hakone!',
       dos: ['If you\'re travelling alone, I recommend a night at a ryokan with a private open-air bath, so you can enjoy onsen time all to yourself'],
-      skip: 'Doing it as a day trip. In Hakone you can enjoy the calm, slow pace of Japanese time!'
+      skip: "If time allows, I recommend staying overnight in Hakone. Relax and take your time enjoying the hot springs."
     },
     ja: {
       name: '箱根と富士', region: '中部',
       desc: '東京からちょっとひと休み。温泉に癒やされて、湖を眺めて、運がよければ富士山にも会える箱根！',
       dos: ['一人旅なら、露天風呂付きの部屋がある旅館に一泊して自分だけの温泉時間を満喫するのがお勧め'],
-      skip: '日帰りで済ませること。箱根では落ち着いた日本の時間の流れを楽しむことができます！'
+      skip: "時間に余裕があれば、箱根では一泊するのがおすすめです。温泉に入りながら、ゆったりとした時間を楽しんでみてください。"
     }
   },
   {
@@ -442,14 +442,14 @@ const JAPAN_PLACES = [
       desc: 'In Hiroshima you face how precious peace is, and on Miyajima you\'re soothed by nature and quiet. A pairing I recommend for anyone who wants a trip that stays with them.',
       dos: ['Take a half day to go through the Peace Memorial Museum slowly',
             'Stay a night on Miyajima and enjoy the quiet island after the last ferry'],
-      skip: 'I don\'t really recommend doing it as a day trip from Kyoto.'
+      skip: "If you want to explore Hiroshima and Miyajima in depth, I recommend staying overnight rather than taking a day trip."
     },
     ja: {
       name: '広島と宮島', region: '中国',
       desc: '広島では平和の大切さに向き合い、宮島では自然と静けさに癒やされる。心に残る旅をしたい人におすすめの組み合わせです。',
       dos: ['平和記念資料館は半日かけてじっくりと',
             '宮島に一泊して、最終フェリー後の静かな島を楽しもう'],
-      skip: '京都からの日帰り旅行はあまりお勧めしません。'
+      skip: "広島や宮島をじっくり観光したい方には、日帰りよりも宿泊を伴う旅行がおすすめです。"
     }
   },
   {
@@ -460,14 +460,14 @@ const JAPAN_PLACES = [
       desc: 'Mountain town with an intact Edo-period street, and an hour away, thatched farmhouses that look impossible in snow.',
       dos: ['Morning markets by the river',
             'Hida beef, standing, from a street stall'],
-      skip: 'Going without a car! You\'ll enjoy it much more if you go by car!'
+      skip: "If you want to explore the areas around Takayama, consider renting a car for more flexibility."
     },
     ja: {
       name: '高山と白川郷', region: '中部',
       desc: '江戸の町並みがそのまま残る山あいの町。そこから1時間、雪の中では現実離れして見える合掌造りの集落があります。',
       dos: ['川沿いの朝市',
             '屋台の飛騨牛を立ったまま'],
-      skip: '車で行かないこと！車で行ったほうがもっと楽しめます！'
+      skip: "高山の周辺エリアまで観光したい方は、レンタカーも検討してみてください。移動の自由度が広がります！"
     }
   },
   /* DRAFT — built from her own photos (Hakuba, Jan 2024; Lake Nojiri &
@@ -504,14 +504,14 @@ const JAPAN_PLACES = [
       desc: 'Okinawa — a side of Japan that feels different from the mainland. Its own culture and language, delicious local food, and breathtakingly beautiful seas are waiting for you!',
       dos: ['Go beyond Naha and head out to the outer islands',
             'Enjoy Okinawa\'s sea with diving or snorkelling!'],
-      skip: 'If you can adjust your dates, avoid August–September, the typhoon season. Your long-awaited trip can end up at the mercy of the weather.'
+      skip: "Typhoons can affect travel in August and September, so check your travel dates and booking cancellation conditions."
     },
     ja: {
       name: '沖縄', region: '琉球諸島',
       desc: '本土とはひと味違う日本、沖縄。独自の文化や言葉、おいしい郷土料理、そして息をのむほど美しい海が待っています！',
       dos: ['那覇だけでなく離島へ足を延ばそう',
             'ダイビングやシュノーケリングで沖縄の海を満喫！'],
-      skip: '日程を調整できるなら台風シーズンの8〜9月は避けて。せっかくの旅が天候に左右されることも。'
+      skip: "8〜9月は台風の影響を受けることもあるため、旅行時期や予約のキャンセル条件を確認しておくと安心です。"
     }
   },
   {
@@ -522,14 +522,14 @@ const JAPAN_PLACES = [
       desc: 'Hokkaido — all about wide-open land and big nature! Top-quality powder snow in winter, and cool weather and beautiful flower fields in summer.',
       dos: ['Base yourself in Sapporo and get around by rental car',
             'The flower fields of Furano and Biei in summer, and snow in Niseko in winter!'],
-      skip: 'Trying to cover the whole island by train alone. Depending on where you want to go, a car makes your trip so much more flexible!'
+      skip: "Hokkaido is vast, so choose transport according to the places you want to visit. A rental car can be useful for attractions outside cities."
     },
     ja: {
       name: '北海道', region: '北日本',
       desc: '広大な大地と大自然が魅力の北海道！冬は極上のパウダースノー、夏は涼しい気候と美しい花畑を楽しめます。',
       dos: ['札幌を拠点にレンタカーで巡ろう',
             '夏は富良野・美瑛の花畑、冬はニセコで雪を満喫！'],
-      skip: '鉄道だけで全域を回ろうとすること。行きたい場所によっては、車があると旅の自由度がぐっと上がります！'
+      skip: "北海道は広いため、行きたい場所に合わせて移動手段を選びましょう。郊外の観光地を巡るなら、レンタカーも便利です！"
     }
   }
 ];

@@ -45,8 +45,8 @@ const STAYS = [
     name: 'HI Chicago, The J. Ira & Nicki Harris Family Hostel', photo: {"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/HI-Chicago_Hostel.JPG/500px-HI-Chicago_Hostel.JPG","source":"https://commons.wikimedia.org/wiki/File:HI-Chicago_Hostel.JPG","author":"Hied5","license":"Public domain","licenseUrl":"https://commons.wikimedia.org/wiki/File:HI-Chicago_Hostel.JPG#Licensing","width":500,"height":750,"altEn":"Hostel photo (2007)","altJa":"宿の写真（2007年）"}, city: 'Chicago', country: 'USA',
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
     lat: 41.876, lon: -87.626,
-    en: { note: '4 stars from me. There weren’t many events that everyone seemed to join.' },
-    ja: { note: '私の評価は星4つ。みんなで参加するようなイベントはあまりなかったです。' }
+    en: { note: "My rating is ★4! There weren’t many events for guests to socialise during my stay." },
+    ja: { note: "私の評価は★4！宿泊者同士で交流できるイベントは、私が滞在したときにはあまりありませんでした。" }
   },
   {
     /* Added 2026-10-14 from her message; Hostelworld page she sent: https://www.hostelworld.com/hostels/p/71161/geneva-hostel/
@@ -56,8 +56,8 @@ const STAYS = [
     name: 'Geneva Hostel', city: 'Geneva', country: 'Switzerland',
     kind: 'hostel', stayed: true, solo: null, rating: '', price: '', url: '',
     lat: 46.216, lon: 6.141,
-    en: { note: '3 stars from me. Breakfast was free, but there were no curtains or events.' },
-    ja: { note: '私の評価は星3つ。朝食は無料でしたが、カーテンもイベントもなかったです。' }
+    en: { note: "My rating is ★3! I was happy breakfast was included, but the beds had no curtains and there were no social events during my stay." },
+    ja: { note: "私の評価は★3！朝食が含まれていたのは嬉しかったですが、ベッドにカーテンがなく、滞在中は交流イベントもありませんでした。" }
   },
   {
     /* Added 2026-10-15 from her Google Maps link (place "From P", Hakuba). Glamping domes. */
@@ -65,8 +65,8 @@ const STAYS = [
     name: 'From P', city: 'Hakuba', country: 'Japan',
     kind: 'glamping', stayed: true, solo: null, rating: '', price: '', url: '',
     lat: 36.6950, lon: 137.8490,
-    en: { note: 'Beautiful views and easy access to hot springs, saunas, skiing, restaurants and bars.' },
-    ja: { note: '景色が本当にきれいで、温泉やサウナ、スキー、飲食店やバーにもアクセスしやすかったです。' }
+    en: { note: "The views were truly beautiful, and the area offers hot springs, saunas and skiing! Restaurants and bars were easy to reach." },
+    ja: { note: "景色が本当に美しく、温泉やサウナ、スキーも楽しめるエリアです！飲食店やバーにもアクセスしやすかったです。" }
   },
   {
     /* Added 2026-10-17 — she stayed here (Mie trip, Aug 2023). Coordinates approx. (Ago Bay, Shima). */
@@ -74,8 +74,8 @@ const STAYS = [
     name: 'Miyako Resort Shima Bayside Terrace', city: 'Shima', country: 'Japan',
     kind: 'hotel', stayed: true, solo: null, rating: '', price: '', url: '',
     lat: 34.296, lon: 136.811,
-    en: { note: 'The breakfast was good, it’s on an island, and the pool is free to use.' },
-    ja: { note: '朝食がおいしくて、島にあるホテルです。プールは無料で使えます。' }
+    en: { note: "Breakfast was delicious! The pool was also free to use when I stayed." },
+    ja: { note: "朝食がとてもおいしかったです！私が宿泊したときは、プールも無料で利用できました。" }
   },
   {
     name: 'Sakaeya Ryokan', "tripAffiliate":"https://www.trip.com/hotels/shiga-kogen-hotel-detail-705616/sakaeya/?Allianceid=10931222&SID=332915878&trip_sub1=&trip_sub3=D22501040", "bookingUrl":"https://www.booking.com/hotel/jp/sakaeya.html","bookingProvider":"Booking.com", city: 'Nagano', country: 'Japan',

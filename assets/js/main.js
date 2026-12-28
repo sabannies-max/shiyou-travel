@@ -35,7 +35,7 @@ const DESTINATIONS = [
       blurb: '初めての一人旅におすすめ。歩いて回れる旧市街、自転車レンタル、一人でのんびりできるカフェ、旅仲間と出会えるホステルが魅力です。',
       daily: '6,000〜9,000円', transport: 'とても簡単', accom: '交流しやすいホステル・ゲストハウス',
       route: 'チェンマイ → チェンライ → パーイ', best: '11〜2月（涼しく乾燥）',
-      verdict: '初めての一人旅なら、チェンマイを候補に入れてみてね。一人でも比較的移動しやすく、予算を抑えやすい街です。'
+      verdict: '初めての一人旅なら、チェンマイも候補に入れてみてください。一人でも比較的移動しやすく、予算を抑えやすい街です。'
     }
   },
   {
@@ -48,17 +48,17 @@ const DESTINATIONS = [
     seasons: ['autumn', 'spring'],
     en: {
       name: 'Ha Giang Loop', country: 'Vietnam',
-      blurb: 'Three to four days riding on the back of a bike through the Vietnamese countryside! Parties with the group, delicious traditional food — a life-changing experience.',
+      blurb: 'Spend several days exploring the dramatic mountains and villages of northern Vietnam. Experience local culture and make unforgettable memories with travellers from around the world!',
       daily: '¥5,000–8,000', transport: 'Hard — easy rider recommended', accom: 'Homestays',
       route: 'Hanoi → Ha Giang → Dong Van → Meo Vac', best: 'Sep–Nov (rice terraces, dry roads)',
-      verdict: 'If you’re not confident riding, don’t drive the Ha Giang Loop yourself. I personally felt comfortable with my easy rider, but that doesn’t make the route risk-free.'
+      verdict: 'If you’re not used to riding motorbikes, I recommend an easy rider. I used one myself. Since you’ll travel on mountain roads, wear a helmet and check your travel insurance coverage.'
     },
     ja: {
       name: 'ハザン・ループ', country: 'ベトナム',
-      blurb: 'バイクの後ろに乗ってベトナムの田舎を3〜4日回ります！グループでパーティーをしたり、美味しい伝統料理を食べたり人生を変える経験です。',
+      blurb: 'ベトナム北部の壮大な山々や村を巡る数日間の旅。現地の文化に触れながら、世界中の旅人と忘れられない思い出を作れる体験です！',
       daily: '5,000〜8,000円', transport: '難しい（イージーライダー推奨）', accom: 'ホームステイ',
       route: 'ハノイ → ハザン → ドンヴァン → メオヴァック', best: '9〜11月（棚田・乾いた道）',
-      verdict: '運転に自信がなければ、ハザンループを自分で運転しないでね。私自身はイージーライダーの運転で安心して過ごせたけど、事故の危険がないわけではありません。'
+      verdict: 'バイクの運転に慣れていない方には、イージーライダーがおすすめです。私自身も利用しました。山道を走るため、ヘルメットの着用や海外旅行保険の補償内容も確認しておきましょう。'
     }
   },
   {
@@ -74,14 +74,14 @@ const DESTINATIONS = [
       blurb: 'Lantern-lit streets, a beach about fifteen minutes away, affordable food and made-to-order clothes and accessories. Hoi An is a lovely place to slow down.',
       daily: '¥5,000–8,000', transport: 'Easy', accom: 'Family homestays with pools',
       route: 'Da Nang → Hoi An → Hue', best: 'Feb–May (before the rain)',
-      verdict: 'If you need a break, rent a bicycle, get some clothes made or simply enjoy a few slow days.'
+      verdict: 'If you need a break, rent a bicycle, have clothes made or simply enjoy a few relaxing days!'
     },
     ja: {
       name: 'ホイアン', country: 'ベトナム',
       blurb: 'ランタンが灯る旧市街、約15分で行けるビーチ、手頃な食事やオーダーメイドの服・小物。ホイアンはのんびり過ごすのにぴったりです。',
       daily: '5,000〜8,000円', transport: '簡単', accom: 'プール付き家族経営ホームステイ',
       route: 'ダナン → ホイアン → フエ', best: '2〜5月（雨季の前）',
-      verdict: '少し休みたい人にもおすすめ！自転車で街を巡ったり、服を仕立てたり、何もしない日を楽しんでもいいよ。'
+      verdict: '少し休みたい方にもおすすめです！自転車で街を巡ったり、服を仕立てたり、ゆっくり過ごす日も楽しんでみてください。'
     }
   },
   {
@@ -97,14 +97,14 @@ const DESTINATIONS = [
       blurb: 'At the end of the slow boat journey, explore Luang Prabang’s mix of Lao and French-influenced architecture and make time for the waterfalls.',
       daily: '¥6,000–9,000', transport: 'Moderate — slow boat or short flight', accom: 'Riverside guesthouses',
       route: 'Luang Prabang → Vang Vieng', best: 'Nov–Feb (dry, cool nights)',
-      verdict: 'Take the two-day slow boat in if you have the time. It is not just transport but a trip in itself, and you get to meet lots of people.'
+      verdict: 'If you have time, I recommend the two-day slow boat down the Mekong! Enjoy the journey itself while meeting travellers from around the world.'
     },
     ja: {
       name: 'ルアンパバーン', country: 'ラオス',
-      blurb: 'スローボートの終点、ルアンパバーンでは、ラオスとフランスの文化が混ざった街並みを楽しめます。滝を見に行く時間も作ってみてね。',
+      blurb: 'スローボートの終点、ルアンパバーンでは、ラオスとフランスの文化が混ざった街並みを楽しめます。滝を見に行く時間も作ってみてください。',
       daily: '6,000〜9,000円', transport: '普通（スローボートか短距離フライト）', accom: '川沿いのゲストハウス',
       route: 'ルアンパバーン → バンビエン', best: '11〜2月（乾季・涼しい夜）',
-      verdict: '時間があるなら2日間のスローボートで。移動ではなく、それ自体が旅になり、沢山の人に会うことができます。'
+      verdict: '時間に余裕がある方には、2日間かけてメコン川を下るスローボートがおすすめです！移動そのものを楽しみながら、世界中の旅人と交流できます。'
     }
   },
   {
@@ -117,17 +117,17 @@ const DESTINATIONS = [
     seasons: ['summer', 'spring'],
     en: {
       name: 'Koh Tao', country: 'Thailand',
-      blurb: 'An island worth considering for affordable diving courses — the kind of place where you suddenly realise you’ve stayed three weeks!',
+      blurb: 'An island worth considering if you want to earn a diving certification on a budget!',
       daily: '¥7,000–11,000', transport: 'Moderate — night boat or ferry', accom: 'Dive school dorms',
       route: 'Bangkok → Chumphon → Koh Tao', best: 'Mar–Sep (best visibility)',
-      verdict: 'One of my favourite islands I’ve visited, and a place to compare prices for diving certification.'
+      verdict: 'If you’re interested in diving, I recommend earning an Open Water certification! Courses also offer opportunities to meet fellow travellers.'
     },
     ja: {
       name: 'タオ島', country: 'タイ',
-      blurb: 'ダイビングの資格を予算を抑えて取りたい人におすすめ。気づいたら3週間も滞在してしまうような島です！',
+      blurb: 'ダイビングの資格を予算を抑えて取得したい方におすすめの島です！',
       daily: '7,000〜11,000円', transport: '普通（ナイトボート・フェリー）', accom: 'ダイブスクールのドミトリー',
       route: 'バンコク → チュムポン → タオ島', best: '3〜9月（透明度が最高）',
-      verdict: '私が訪れた島の中でも特にお気に入り。ダイビング資格の料金を比較したい人にもおすすめです。'
+      verdict: 'ダイビングに興味がある方には、オープンウォーターの資格取得がおすすめです！講習を通じて、旅仲間と出会える機会もあります。'
     }
   },
   {
@@ -140,17 +140,17 @@ const DESTINATIONS = [
     seasons: ['spring', 'autumn'],
     en: {
       name: 'Cappadocia', country: 'Türkiye',
-      blurb: 'Yes, it is as unreal as the photos. The balloons at sunrise are so beautiful!',
+      blurb: 'The scenery is as magical as it looks in photos. The balloons at sunrise are beautiful!',
       daily: '¥10,000–16,000', transport: 'Moderate — night bus or fly to Kayseri', accom: 'Cave hotels in Göreme',
       route: 'Istanbul → Göreme → Istanbul', best: 'Apr–Jun, Sep–Oct',
-      verdict: 'Book the balloon for your first morning! If it is cancelled for wind, you still have a spare day.'
+      verdict: 'If you want to take a balloon ride, book early in your stay and allow a backup day in case of weather cancellations.'
     },
     ja: {
       name: 'カッパドキア', country: 'トルコ',
-      blurb: '写真のままの非現実感。日の出の気球はとても綺麗です！',
+      blurb: '写真で見るような幻想的な景色が広がります。日の出の気球はとても美しいです！',
       daily: '10,000〜16,000円', transport: '普通（夜行バス・カイセリ空港）', accom: 'ギョレメの洞窟ホテル',
       route: 'イスタンブール → ギョレメ → イスタンブール', best: '4〜6月・9〜10月',
-      verdict: '気球は初日の朝に予約を！風で欠航しても予備日が残ります。'
+      verdict: '気球に乗りたい方は、滞在の早い段階で予約し、天候による欠航に備えて予備日を設けておきましょう。'
     }
   },
   {
@@ -163,17 +163,17 @@ const DESTINATIONS = [
     seasons: ['spring', 'autumn'],
     en: {
       name: 'Istanbul', country: 'Türkiye',
-      blurb: 'Europe, Asia and Islamic culture all mixed together — one of the most beautiful cities in the world!',
+      blurb: 'A beautiful city where European, Asian and Islamic cultures meet!',
       daily: '¥9,000–15,000', transport: 'Easy — excellent metro & ferries', accom: 'Kadıköy or Beyoğlu, not Sultanahmet',
       route: 'Sultanahmet → Beyoğlu → Kadıköy (Asian side)', best: 'Apr–May, Sep–Oct',
-      verdict: 'Read my scam guide before you land. The carpet, the shoeshine and the taxi meter scams all really happen — but the city is very beautiful.'
+      verdict: 'Be aware of pickpocketing, scams and sexual harassment in tourist areas and crowded places. If you feel uncomfortable, leave the area.'
     },
     ja: {
       name: 'イスタンブール', country: 'トルコ',
-      blurb: 'ヨーロッパとアジア、イスラムの文化が混ざり合った世界でトップレベルに綺麗な街！',
+      blurb: 'ヨーロッパとアジア、イスラムの文化が交わる、美しい街です！',
       daily: '9,000〜15,000円', transport: '簡単（地下鉄・フェリーが優秀）', accom: 'カドゥキョイかベイオール（スルタンアフメットは避ける）',
       route: 'スルタンアフメット → ベイオール → カドゥキョイ（アジア側）', best: '4〜5月・9〜10月',
-      verdict: '到着前に詐欺ガイドを読んで。絨毯・靴磨き・タクシーメーターは全部本当に起きますが街はとても綺麗です'
+      verdict: '観光地や混雑した場所では、スリや詐欺、性的な嫌がらせなどにも注意しましょう。不安を感じたら、無理をせずその場を離れてください。'
     }
   },
   {
@@ -186,17 +186,17 @@ const DESTINATIONS = [
     seasons: ['autumn', 'spring'],
     en: {
       name: 'Venice & Cortina', country: 'Italy',
-      blurb: 'Two hours apart and completely different trips. Venice at 7am before the day-trippers, then the Dolomites when you need air.',
+      blurb: 'Combine Venice’s historic streets with the magnificent natural landscapes of the Dolomites.',
       daily: '¥17,000–25,000', transport: 'Easy — train + bus', accom: 'Cannaregio, not San Marco',
       route: 'Venice → Cortina d\'Ampezzo → Venice', best: 'Sep–Oct, or Feb for snow',
-      verdict: 'Stay in Cannaregio and walk out at 7am. It is a completely different city before the cruise ships arrive.'
+      verdict: 'If you want to avoid the crowds, consider staying in Cannaregio and exploring the city early in the morning.'
     },
     ja: {
       name: 'ヴェネツィア＆コルティナ', country: 'イタリア',
-      blurb: '2時間の距離で、まったく別の旅。日帰り客が来る前の朝7時のヴェネツィア、そして空気が必要になったらドロミテへ。',
+      blurb: '歴史あるヴェネツィアの街並みと、ドロミテの雄大な自然を組み合わせて楽しむ旅です。',
       daily: '17,000〜25,000円', transport: '簡単（鉄道＋バス）', accom: 'カンナレージョ（サンマルコは避ける）',
       route: 'ヴェネツィア → コルティナ・ダンペッツォ → ヴェネツィア', best: '9〜10月、雪なら2月',
-      verdict: 'カンナレージョに泊まって朝7時に外へ。クルーズ船が着く前は、まったく別の街です。'
+      verdict: '混雑を避けたい方には、カンナレージョに滞在して、早朝に街を散策するのもおすすめです。'
     }
   },
   {
@@ -209,17 +209,17 @@ const DESTINATIONS = [
     seasons: ['summer', 'winter'],
     en: {
       name: 'Bali & Nusa Penida', country: 'Indonesia',
-      blurb: 'If you visit Bali, explore beyond Kuta too. Tourist areas can be more expensive and busy. If your schedule allows, compare boat routes and leave some time to explore at your own pace.',
+      blurb: 'Kuta is a popular tourist area. If you’re concerned about crowds or prices, explore other parts of Bali too!',
       daily: '¥8,000–14,000', transport: 'Moderate — boat and local transport', accom: 'Ubud homestays, Penida guesthouses',
       route: 'Ubud → Nusa Penida → Lombok', best: 'Apr–Oct (dry season)',
-      verdict: 'Penida roads are genuinely rough — hire a driver for the day instead of a scooter.'
+      verdict: 'Some roads on Nusa Penida are in poor condition. If you’re not used to riding motorbikes, consider hiring a local driver.'
     },
     ja: {
       name: 'バリ島＆ヌサペニダ', country: 'インドネシア',
-      blurb: 'バリに行くならクタ以外の場所にも足を延ばしてみてね。観光地は混みやすく、料金も高いことがあります。時間に余裕があれば、船のルートを比較しながら自分のペースで旅しよう。',
+      blurb: 'クタは観光客が多く集まるエリアです。混雑や料金が気になる方は、バリ島のほかのエリアにも足を延ばしてみてください！',
       daily: '8,000〜14,000円', transport: '普通（船と現地の移動手段）', accom: 'ウブドのホームステイ、ペニダのゲストハウス',
       route: 'ウブド → ヌサペニダ → ロンボク', best: '4〜10月（乾季）',
-      verdict: 'ペニダの道は本当に悪いので、バイクではなく1日ドライバーを雇うこと。'
+      verdict: 'ヌサペニダ島には路面状況の悪い道もあります。バイクの運転に慣れていない方は、現地のドライバーに移動を任せることもおすすめです。'
     }
   },
   {
@@ -235,14 +235,14 @@ const DESTINATIONS = [
       blurb: 'Alsace feels like a storybook. It costs more than some destinations, but I found it relatively easy and comfortable to explore on my own.',
       daily: '¥18,000–26,000', transport: 'Very easy — trains everywhere', accom: 'Small hotels in the old town',
       route: 'Strasbourg → Colmar → Riquewihr', best: 'Dec (Christmas markets) or Sep',
-      verdict: 'Go in December for the markets, or September for the wine harvest. Avoid August — it is hot and full.'
+      verdict: 'I recommend using Strasbourg as a base to explore nearby towns. Colmar is an easy day trip by train!'
     },
     ja: {
       name: 'コルマール＆ストラスブール', country: 'フランス',
-      blurb: '絵本のようなアルザス。旅費は高めだけど、私自身は一人でも比較的移動しやすく、落ち着いて過ごせました。',
+      blurb: '絵本のようなアルザス。旅費は高めですが、私自身は一人でも比較的移動しやすく、落ち着いて過ごせました。',
       daily: '18,000〜26,000円', transport: 'とても簡単（鉄道網が充実）', accom: '旧市街の小さなホテル',
       route: 'ストラスブール → コルマール → リクヴィル', best: '12月（クリスマスマーケット）か9月',
-      verdict: '12月のマーケットか、9月の収穫期に。8月は暑くて混むので避けて。'
+      verdict: 'ストラスブールを拠点に、周辺の街を巡るのがおすすめです。コルマールへも電車で日帰り旅行を楽しめます！'
     }
   },
   {
@@ -258,14 +258,14 @@ const DESTINATIONS = [
       blurb: 'If you’re nervous about the language barrier, Dublin is worth considering. I loved the friendly atmosphere and the pub culture.',
       daily: '¥16,000–24,000', transport: 'Easy', accom: 'Central hostels & B&Bs',
       route: 'Dublin → Galway → Cliffs of Moher', best: 'May–Sep (long evenings)',
-      verdict: 'If you’d like to meet people, check whether your hostel organises a group night out.'
+      verdict: 'If you’d like to meet fellow travellers, check whether your accommodation organises pub crawls or other social events!'
     },
     ja: {
       name: 'ダブリン', country: 'アイルランド',
-      blurb: '言葉の壁が不安な人も、ダブリンを候補に入れてみてね。親しみやすい雰囲気とパブ文化が魅力でした。',
+      blurb: '言葉の壁が不安な方も、ダブリンを候補に入れてみてください。親しみやすい雰囲気とパブ文化が魅力でした。',
       daily: '16,000〜24,000円', transport: '簡単', accom: '中心部のホステル・B&B',
       route: 'ダブリン → ゴールウェイ → モハーの断崖', best: '5〜9月（夜が長い）',
-      verdict: '旅仲間と交流したいなら、宿の飲み歩きイベントもチェックしてみてね。'
+      verdict: '旅仲間と交流したい方は、宿泊先のパブ巡りなどの交流イベントもチェックしてみてください！'
     }
   },
   {
@@ -285,10 +285,10 @@ const DESTINATIONS = [
     },
     ja: {
       name: 'シェムリアップ', country: 'カンボジア',
-      blurb: 'アンコールワットの朝日は見どころの一つ。カンボジアでの人との出会いも素敵でした。現地ガイドに案内してもらうと、訪れる場所をもっと深く知ることができるよ。',
+      blurb: 'アンコールワットの朝日は見どころの一つ。カンボジアでの人との出会いも素敵でした。現地ガイドに案内してもらうと、訪れる場所をもっと深く知ることができます。',
       daily: '6,000〜10,000円', transport: '簡単（トゥクトゥク）', accom: 'プール付きゲストハウス',
       route: 'シェムリアップ → バタンバン → プノンペン', best: '11〜2月（乾季・涼しい）',
-      verdict: 'きれいな朝日が見られるとは限らないけど、アンコールワットはぜひ訪れてほしい場所。遺跡を巡る移動手段も事前に考えておいてね。'
+      verdict: 'きれいな朝日が見られるとは限りませんが、アンコールワットはぜひ訪れてほしい場所です。遺跡を巡る移動手段も事前に確認しておきましょう。'
     }
   },
   /* DRAFT — added from your Izmit photos (Jun 2025), not your words yet.
@@ -438,7 +438,7 @@ const QUESTIONS = [
   {
     key: 'vibe',
     en: { q: 'What do you want this trip to feel like?', hint: 'Choose what you’d most enjoy right now.' },
-    ja: { q: 'どんな旅にしたいですか？', hint: '今の自分が一番楽しめそうなものを選んでね。' },
+    ja: { q: 'どんな旅にしたいですか？', hint: '今の自分が一番楽しめそうなものを選んでください。' },
     options: [
       { value: 'chill',     en: ['Slow and quiet', 'Cafés, long walks, no rush'],       ja: ['ゆっくり静か', 'カフェや散歩、予定を詰め込まない旅'] },
       { value: 'social',    en: ['People and nights out', 'Hostels, dive schools, new friends'], ja: ['人との出会い', 'ホステル、ダイビング、新しい友達作り'] },
@@ -449,7 +449,7 @@ const QUESTIONS = [
   {
     key: 'level',
     en: { q: 'Have you travelled alone before?', hint: 'Choose the answer that best describes your experience.' },
-    ja: { q: '一人旅の経験はありますか？', hint: '今までの旅の経験に一番近いものを選んでね。' },
+    ja: { q: '一人旅の経験はありますか？', hint: 'これまでの旅行経験に一番近いものを選んでください。' },
     options: [
       { value: 'first',       en: ['This would be my first', 'Somewhere easy to get around'],   ja: ['今回が初めて', '初めてでも移動しやすい場所がいい'] },
       { value: 'some',        en: ['One or two trips', 'I can handle an airport alone'],       ja: ['1〜2回ある', '空港は一人で大丈夫'] },
@@ -459,7 +459,7 @@ const QUESTIONS = [
   {
     key: 'budget',
     en: { q: 'What can you spend per day?', hint: 'Accommodation, food and getting around — not flights.' },
-    ja: { q: '1日あたりの予算は？', hint: '宿・食事・移動の合計。（航空券除外）' },
+    ja: { q: '1日あたりの旅行予算はどのくらいですか？', hint: '宿泊費・食費・交通費の合計です（航空券を除く）。' },
     options: [
       { value: 'low',  en: ['Under ¥9,000', 'Hostels and street food'],       ja: ['9,000円未満', 'ホステルと屋台'] },
       { value: 'mid',  en: ['¥9,000 to under ¥16,000', 'Private rooms, some comfort'],  ja: ['9,000円以上〜16,000円未満', '個室、そこそこ快適に'] },
@@ -469,7 +469,7 @@ const QUESTIONS = [
   {
     key: 'length',
     en: { q: 'How many days do you actually have?', hint: 'Including travel days.' },
-    ja: { q: '何日間とれますか？', hint: '移動日も含む' },
+    ja: { q: '旅行期間は何日間ですか？', hint: '移動日も含む' },
     options: [
       { value: 'short', en: ['3–5 days', 'A long weekend'],           ja: ['3〜5日', '連休で行ける範囲'] },
       { value: 'week',  en: ['6–9 days', 'A standard trip'],          ja: ['6〜9日', '標準的な旅行'] },
@@ -480,7 +480,7 @@ const QUESTIONS = [
   {
     key: 'season',
     en: { q: 'When are you going?', hint: 'The season can change which destinations suit your trip.' },
-    ja: { q: 'いつ行きますか？', hint: '季節によって、おすすめの行き先も変わるよ。' },
+    ja: { q: 'いつ行きますか？', hint: '季節によって、おすすめの旅行先も変わります。' },
     options: [
       { value: 'spring', en: ['Spring', 'Mar – May'],  ja: ['春', '3〜5月'] },
       { value: 'summer', en: ['Summer', 'Jun – Aug'],  ja: ['夏', '6〜8月'] },
@@ -709,14 +709,14 @@ function showResult() {
   const top = quiz.results[0].d;
   const c = top[L];
   const t = L === 'ja'
-    ? { head: 'あなたに合う場所', notes: 'Shiyouの体験メモ', days: 'おすすめ日数', daily: '1日の予算',
+    ? { head: 'あなたにぴったりの旅先', notes: 'Shiyouの体験メモ', days: '旅行日数の目安', daily: '1日あたりの予算',
         trans: '移動のしやすさ', best: 'ベストシーズン', route: 'おすすめルート',
-        disclaimer: '個人の体験であり、公式の安全評価ではありません。Shiyouの個人的な旅行体験にもとづくもので、安全を保証するものではありません。状況は場所や時期によって変わります。',
+        disclaimer: 'Shiyouの旅行経験をもとにした提案です。公式の安全評価ではなく、安全を保証するものではありません。現地の状況は変わるため、出発前に最新の公式情報をご確認ください。',
         official: '公式の安全情報（出発前に確認してください）', guide: 'ガイドを見る（おすすめ・写真・予約）', more: 'ガイドへ',
-        accom: '宿のスタイル', also: 'ほかの候補', cta: 'この旅について相談する', again: 'もう一度やる' }
+        accom: '宿のスタイル', also: 'ほかの候補', cta: 'この旅について相談する', again: 'もう一度診断する' }
     : { head: 'Your match', notes: 'Shiyou\'s Travel Notes', days: 'Recommended days', daily: 'Daily budget',
         trans: 'Transport', best: 'Best season', route: 'Suggested route',
-        disclaimer: 'Personal experience, not an official safety rating. This reflects Shiyou\'s personal travel experience and is not a guarantee of safety. Conditions can vary by location and time.',
+        disclaimer: 'These suggestions reflect Shiyou’s travel experience, not an official safety assessment or guarantee of safety. Conditions can change, so check the latest official information before departure.',
         official: 'Official safety information (check before you go)', guide: 'Read the guide (picks, photos, booking)', more: 'Guide',
         accom: 'Accommodation', also: 'Also worth considering', cta: 'Ask Shiyou about this trip', again: 'Start over' };
   const gTop = guideHref(top);
