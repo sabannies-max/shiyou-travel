@@ -3038,7 +3038,12 @@ body.page-home .hero, .hero { text-align: center; }
 /* Production overflow guard + affiliate disclosure banner */
 .aff-banner{background:transparent;color:var(--ink-soft);text-align:center;padding:.55rem 1rem 1rem;font-size:.75rem;line-height:1.5}
 .aff-banner a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-.footer .aff-banner{padding:.35rem 0 0;text-align:left}
+.footer .aff-banner{padding:.75rem 0 0;text-align:left;color:rgba(247,237,225,.72);font-size:.75rem;line-height:1.5}
+.footer .aff-banner a,
+.footer .aff-banner a:not(.btn),
+body[class*="page-"] .footer .aff-banner a:not(.btn){color:inherit;font-size:inherit;text-decoration:underline;text-underline-offset:2px}
+.footer .aff-banner a:hover,
+body[class*="page-"] .footer .aff-banner a:hover{color:var(--peach)}
 @media(max-width:380px){
   .plans,.routes,.tours,.cl-wrap,.cl-cols{grid-template-columns:minmax(0,1fr)!important}
   .gstep__body,.plan,.route,.tour,.cl-sec,.cl-block{min-width:0;overflow-wrap:anywhere}
