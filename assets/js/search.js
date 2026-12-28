@@ -3,7 +3,7 @@
    by the page scripts are included), collects the text in both languages and
    searches that in the browser. Nothing is sent anywhere. */
 (function () {
-  var PAGES = ['index.html','finder.html','shop.html','checklist.html','plan.html','map.html','stays.html','tours.html','notes.html','about.html','/airlines','backpacking.html','discounts.html','recommend.html','inspire.html','safety.html'];
+  var PAGES = ['index.html','finder.html','shop.html','checklist.html','plan.html','map.html','stays.html','tours.html','notes.html','about.html','/airlines','backpacking.html','discounts.html','recommend.html','inspire.html','safety.html','budget.html','saved.html','guides.html','life-change.html'];
   var BLOCKS = 'h1,h2,h3,h4,p,li,td,summary,dt,dd,figcaption,.stay-card__name';
   var SKIP = 'header,nav,footer,script,style,.inspire-bar,.skip-link,.sitesearch,svg';
   var root = document.documentElement;
@@ -93,7 +93,16 @@
     if (index) return Promise.resolve(index);
     if (loading) return loading;
     loading = Promise.all(PAGES.map(loadPage)).then(function (all) {
-      index = [].concat.apply([], all); return index;
+      index = [].concat.apply([], all);
+      function tool(page, id, en, ja) {
+        index.unshift({ page: page, id: id, en: en, ja: ja, low: (en + ' ' + ja).toLowerCase(),
+          title: { en: 'Trip planner', ja: '旅行計画' }, h: { en: '', ja: '' }, head: true });
+      }
+      tool('budget.html', '', 'Travel budget calculator · flights, stays and daily costs', '旅行予算シミュレーター・航空券・宿泊・旅費');
+      tool('saved.html', '', 'Saved places · save and compare destinations', '保存リスト・保存した旅先・お気に入り・旅行比較');
+      tool('guides.html', '', 'Free travel guides · destination guides', '無料旅行ガイド・行き先ガイド');
+      tool('life-change.html', '', 'How I changed myself · journal prompts', '私が自分を変えるためにしたこと・自分への質問');
+      return index;
     });
     return loading;
   }
@@ -139,7 +148,7 @@
       hits.slice(0, 24).forEach(function (h) {
         var b = h.b;
         var a = el('a', 'sitesearch__hit');
-        a.href = b.page + (b.id ? '#' + b.id : '');
+        a.href = (b.page === 'budget.html' && L === 'ja' ? ( /^\/ja(?:\/|$)/.test(location.pathname) ? '/ja/budget' : 'budget-ja.html') : b.page) + (b.id ? '#' + b.id : '');
         var top = el('span', 'sitesearch__where', b.title[L] + (b.h[L] && !b.head ? ' › ' + b.h[L] : ''));
         var txt = el('span', 'sitesearch__text');
         highlight(txt, snippet(b[L], terms), terms);

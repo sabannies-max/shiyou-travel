@@ -20,6 +20,8 @@ Shiyou Otake writes from personal travel experience. Public pages describe 18 vi
 - [Backpacking](https://shiyou-travel.pages.dev/backpacking): backpacking routes
 - [Discounts](https://shiyou-travel.pages.dev/discounts): youth and student travel discounts
 - [Safety](https://shiyou-travel.pages.dev/safety): safety and emergency guides
+- [Free travel guides](https://shiyou-travel.pages.dev/guides): directory of 31 destination and route guides
+- [How I changed myself](https://shiyou-travel.pages.dev/life-change): personal-growth notes from travel
 - [Map](https://shiyou-travel.pages.dev/map)
 - [Notebook](https://shiyou-travel.pages.dev/notes)
 - [Privacy](https://shiyou-travel.pages.dev/privacy)

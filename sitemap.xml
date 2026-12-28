@@ -266,4 +266,466 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/place"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/place"/>
   </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/guides</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guides"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guides"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guides"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/guides</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guides"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guides"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guides"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/life-change</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/life-change"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/life-change"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/life-change"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/life-change</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/life-change"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/life-change"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/life-change"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/guide-alsace</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-alsace"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-alsace"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-alsace"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/guide-alsace</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-alsace"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-alsace"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-alsace"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/guide-dolomites</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-dolomites"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-dolomites"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-dolomites"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/guide-dolomites</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-dolomites"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-dolomites"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-dolomites"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/guide-balkans</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-balkans"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-balkans"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-balkans"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/guide-balkans</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-balkans"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-balkans"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-balkans"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/guide-turkiye</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-turkiye"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-turkiye"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-turkiye"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/guide-turkiye</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-turkiye"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-turkiye"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-turkiye"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/guide-ireland</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-ireland"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-ireland"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-ireland"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/guide-ireland</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-ireland"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-ireland"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-ireland"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/guide-riviera</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-riviera"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-riviera"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-riviera"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/guide-riviera</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-riviera"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-riviera"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-riviera"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/guide-north-thailand</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-north-thailand"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-north-thailand"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-north-thailand"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/guide-north-thailand</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-north-thailand"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-north-thailand"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-north-thailand"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/guide-vietnam-north</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-vietnam-north"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-vietnam-north"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-vietnam-north"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/guide-vietnam-north</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-vietnam-north"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-vietnam-north"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-vietnam-north"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/guide-vietnam-central</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-vietnam-central"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-vietnam-central"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-vietnam-central"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/guide-vietnam-central</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-vietnam-central"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-vietnam-central"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-vietnam-central"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/guide-laos-slow</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-laos-slow"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-laos-slow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-laos-slow"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/guide-laos-slow</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-laos-slow"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-laos-slow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-laos-slow"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/guide-thai-islands</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-thai-islands"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-thai-islands"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-thai-islands"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/guide-thai-islands</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-thai-islands"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-thai-islands"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-thai-islands"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/guide-bali-islands</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-bali-islands"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-bali-islands"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-bali-islands"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/guide-bali-islands</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-bali-islands"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-bali-islands"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-bali-islands"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/guide-cambodia</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-cambodia"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-cambodia"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-cambodia"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/guide-cambodia</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-cambodia"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-cambodia"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-cambodia"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/guide-kyoto</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-kyoto"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-kyoto"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-kyoto"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/guide-kyoto</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-kyoto"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-kyoto"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-kyoto"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/guide-tokyo</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-tokyo"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-tokyo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-tokyo"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/guide-tokyo</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-tokyo"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-tokyo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-tokyo"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/guide-osaka</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-osaka"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-osaka"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-osaka"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/guide-osaka</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-osaka"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-osaka"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-osaka"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/guide-kobe</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-kobe"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-kobe"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-kobe"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/guide-kobe</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-kobe"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-kobe"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-kobe"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/guide-nara</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-nara"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-nara"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-nara"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/guide-nara</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-nara"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-nara"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-nara"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/guide-ise-shima</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-ise-shima"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-ise-shima"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-ise-shima"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/guide-ise-shima</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-ise-shima"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-ise-shima"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-ise-shima"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/guide-hakone</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-hakone"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-hakone"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-hakone"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/guide-hakone</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-hakone"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-hakone"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-hakone"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/guide-kanazawa</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-kanazawa"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-kanazawa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-kanazawa"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/guide-kanazawa</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-kanazawa"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-kanazawa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-kanazawa"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/guide-hiroshima</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-hiroshima"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-hiroshima"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-hiroshima"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/guide-hiroshima</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-hiroshima"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-hiroshima"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-hiroshima"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/guide-takayama</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-takayama"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-takayama"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-takayama"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/guide-takayama</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-takayama"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-takayama"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-takayama"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/guide-nagano</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-nagano"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-nagano"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-nagano"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/guide-nagano</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-nagano"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-nagano"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-nagano"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/guide-okinawa</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-okinawa"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-okinawa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-okinawa"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/guide-okinawa</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-okinawa"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-okinawa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-okinawa"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/guide-hokkaido</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-hokkaido"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-hokkaido"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-hokkaido"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/guide-hokkaido</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-hokkaido"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-hokkaido"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-hokkaido"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/guide-jp-backpack</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-jp-backpack"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-jp-backpack"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-jp-backpack"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/guide-jp-backpack</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-jp-backpack"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-jp-backpack"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-jp-backpack"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/guide-albisola</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-albisola"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-albisola"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-albisola"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/guide-albisola</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-albisola"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-albisola"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-albisola"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/guide-chicago</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-chicago"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-chicago"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-chicago"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/guide-chicago</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-chicago"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-chicago"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-chicago"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/guide-siargao</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-siargao"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-siargao"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-siargao"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/guide-siargao</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-siargao"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-siargao"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-siargao"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/guide-east-java</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-east-java"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-east-java"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-east-java"/>
+  </url>
+  <url>
+    <loc>https://shiyou-travel.pages.dev/ja/guide-east-java</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shiyou-travel.pages.dev/guide-east-java"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shiyou-travel.pages.dev/ja/guide-east-java"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shiyou-travel.pages.dev/guide-east-java"/>
+  </url>
 </urlset>
