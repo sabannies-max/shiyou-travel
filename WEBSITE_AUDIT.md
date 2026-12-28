@@ -1,10 +1,10 @@
 # Shiyou Travel Website Audit
 
-- 最終確認日: 2026-12-25
-- 作業ブランチ: `cursor/mobile-lcp-perf-06bb`
+- 最終確認日: 2026-12-28
+- 作業ブランチ: `cursor/homepage-qa-audit-5727`
 - 正本: https://shiyou-travel.pages.dev/
 - 旧サイト: Netlify は公開・修正対象外
-- GitHub `main`: PR #17 まで反映済み
+- GitHub `main`: PR #32 まで反映済み
 - 方針: 市場調査は添付レポートを再利用。未取得の提携URLは捏造しない。管理表はこのファイルに統合し、別ファイルは作らない。
 
 ## 18項目管理表（既存15項目と統合）
@@ -23,11 +23,11 @@
 | 08 | 内部リンク・アンカー | VERIFIED COMPLETE | 内部リンク切れ 0 の確認記録あり。`/airlines` 統一済み |
 | 09 | お気に入り保存機能 | VERIFIED COMPLETE | 保存・削除・リロード保持を確認済み |
 | 10 | 旅行予算計算・比較機能 | VERIFIED COMPLETE | 予算計算と比較 UI は PR #10 で本番反映済み |
-| 11 | スマホ・PC表示 | VERIFIED COMPLETE | 比較機能のモバイル修正済み。今回の LCP 作業後も `/` と `/ja/` の desktop / 375px 表示を確認 |
-| 12 | GitHub・Cloudflare本番反映 | VERIFIED COMPLETE | `main` から Cloudflare Pages へ自動デプロイ。Netlify は対象外 |
+| 11 | スマホ・PC表示 | VERIFIED COMPLETE | `/` と `/ja/` の desktop / 375px で Q&A 見出しと FAQ アコーディオンを確認。横スクロール 0。モバイルの Quick Links が FAQ 文に重なる箇所あり |
+| 12 | GitHub・Cloudflare本番反映 | VERIFIED COMPLETE | PR #32 を `main` へ反映。本番 `/` と `/ja/` で Q&A と書き換え後の本文を確認。Netlify は対象外 |
 | 13 | 保存カテゴリー拡張 | VERIFIED COMPLETE | Stay / Activity / Destination / Airline / Discount の5カテゴリー |
 | 14 | ADHD向け旅行準備リスト | VERIFIED COMPLETE | `/checklist` の保存と進捗表示を確認済み |
-| 15 | Humanizer・自然な文章 | PARTIAL | 公開文の再確認では機械翻訳調の定型句は見つからず。全ページの人手最終校正は未完了 |
+| 15 | Humanizer・自然な文章 | PARTIAL | PR #32 でトップの見出しを Q&A に変更し、日英の不自然な文を書き換えた。全ページの人手最終校正は未完了 |
 | 16 | Becoming 2027・Amazon KDP | VERIFIED COMPLETE | `/shop` と `/ja/shop` の販売導線、UTM、Umami イベントを維持。価格は承認済みの $12.99 / $9.99 / $16.99 |
 | 17 | Google PM資格サイト | NOT APPLICABLE | 本サイトの開発対象外 |
 | 18 | Notion進捗管理 | NOT APPLICABLE | 進捗はこの `WEBSITE_AUDIT.md` に統合。別の重複管理表は作らない |
@@ -393,8 +393,8 @@ Preview の SEO 69 は Cloudflare preview の `x-robots-tag: noindex` による�
 - 修正内容: 既存公開済み機能の Coming soon を外した。体験談は創作していない。Membership 自体と未公開DBは準備中のまま
 - テスト結果: 文言更新を HTML で確認
 - ステータス: PARTIALLY COMPLETE
-- 残存問題: 全ページの文体監査は未完了
-- 最終確認日: 2026-12-25
+- 残存問題: 全ページの文体監査は未完了。トップは PR #32 で Q&A 見出しと日英本文を更新済み
+- 最終確認日: 2026-12-28
 
 ### Security / Privacy / A11y
 - Task ID: SEC-A11Y
@@ -669,7 +669,7 @@ Cloudflare Pages はこの `netlify.toml` を使わない。
 | 追加 | Lighthouse | PARTIAL（本番ホーム mobile: Performance 62 / Accessibility 100 / Best Practices 100 / SEO 100。LCP 18.9s。フォント遅延読込は改善しなかった） |
 | 追加 | 本番比較UI | PASS（PR #10 本番反映済み） |
 | 追加 | Umami 管理画面 | PASS（オーナー確認済み） |
-| 追加 | Quick Links | PASS（本番 375px で `/` `/shop` `/about` `/stays` の表示中テキストとの重なりなし） |
+| 追加 | Quick Links | PARTIAL（2026-12-28 の本番確認で、375px のトップ FAQ 文にフローティングボタンが重なる） |
 
 ### 残存タスク
 
@@ -695,3 +695,19 @@ Cloudflare Pages はこの `netlify.toml` を使わない。
 | 入力欄・日数 | PASS | 宿泊・食費・交通・日数の入力は操作できる |
 | 比較・予算・日英 | PASS | 合計 `$255.00` / `$184.00`、日本語見出し、予算 `$292.10`、日数10の保持 |
 | カード本文 | PASS | PR #12 の共通CSSを本番反映済み。375px で表示中テキストとの重なりなし |
+
+### トップ Q&A と本文の書き換え（2026-12-28）
+
+PR #32 を `main` に反映し、本番 https://shiyou-travel.pages.dev/ と `/ja/` で確認した。
+
+| 項目 | 判定 | 根拠 |
+| --- | --- | --- |
+| FAQ 見出し | PASS | `/` と `/ja/` の見出しは Q&A。旧見出し「毎週聞かれること」 / “Questions I get every week” は公開 HTML に残っていない |
+| 本文 | PASS | ヒーロー、お気に入り、安全、紹介、FAQ 回答を日英で書き換え。FAQ 回答はです・ますに揃え、欠けていた句点と途中で終わる最終回答を直した |
+| FAQ アコーディオン | PASS | preview と本番の desktop / 375px で開閉を確認 |
+| 広告開示 | PASS | フッターの日英開示は維持 |
+| 横スクロール | PASS | preview と本番の `/` `/ja/`、desktop / 375px で overflow 0 |
+| CI | PASS | Site check と Cloudflare Pages が成功 |
+| Quick Links | PARTIAL | 375px でフローティングボタンが FAQ の質問・回答の右端に重なる。今回の本文変更の対象外 |
+
+体験談や件数は既存の 18か国・17か国一人旅・47都市のまま。未公開の `/consult` `/planner` `/photo-picker` は出していない。
