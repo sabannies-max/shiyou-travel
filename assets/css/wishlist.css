@@ -22,8 +22,18 @@ body .header .logo{color:var(--honey)}
 #main .wish-heart[aria-pressed=true]{background:#ffebfa}
 #main .wish-heart:focus-visible,.wish-row :is(a,button):focus-visible{outline:3px solid var(--violet)}
 #main article:target{outline:3px solid var(--violet);outline-offset:-3px}
-.page-saved h1.display{margin:.35rem 0 .85rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:.2em .45em}
-.page-saved h1 .saved-count{white-space:nowrap;font-style:normal}
+body.page-saved{--poppy:#CC3D00;background:var(--paper)}
+body.page-saved .header{background:color-mix(in srgb, var(--paper) 88%, transparent);color:var(--fg)}
+body.page-saved .header .logo{color:var(--ink)}
+body.page-saved .header .logo__tag{color:var(--ink-soft)}
+body.page-saved .header .nav__link{color:var(--ink)}
+body.page-saved #main:before{display:none}
+body.page-saved #main.section{padding-block:var(--s-5)}
+body.page-saved #main h1,body.page-saved #main h1 em{color:var(--ink)}
+.page-saved .saved-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin:0 0 .35rem}
+.page-saved .saved-head .label{margin:0}
+.page-saved .saved-count{white-space:nowrap;color:var(--violet);font:600 1.35rem/1 var(--font-display)}
+.page-saved h1.display{margin:.2rem 0 .85rem}
 .page-saved .lede{margin-bottom:0}
 .page-saved .pitem__btns{margin:1.4rem 0 0}
 #wish-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:18px;margin:20px 0}
