@@ -5,6 +5,7 @@
   var f = 'finder.html';
   var items = [
     [f, 'Find your destination', '行き先を診断する', true],
+    ['guides.html', 'Free travel guides', '無料旅行ガイド'],
     ['recommend.html', 'My picks', '私のおすすめ'],
     ['shop.html', 'Get ready', '準備する'],
     ['stays.html', 'Stays', '宿'],

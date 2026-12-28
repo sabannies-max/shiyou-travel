@@ -3115,3 +3115,19 @@ html[lang="ja"] .compare__chip,html[data-lang="ja"] .compare__chip{word-break:au
   .budget-place{flex-basis:148px}
   .budget-head,.budget-edits .budget-toolbar{align-items:flex-start}
 }
+
+/* Free guide directory and self-growth page */
+.guide-directory{margin:2rem 0}
+.guide-directory__list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.7rem;list-style:none;padding:0;margin:1rem 0 0}
+.guide-directory__list .btn{width:100%;justify-content:space-between}
+.page-life .life-hero{padding:clamp(2rem,5vw,4rem) 0;background:#c9fbff}
+.page-life .life-dots{height:19px;border-block:1px solid #111;background-color:#fff;background-image:radial-gradient(circle,#111 0 1.7px,transparent 2px),radial-gradient(circle,#111 0 1.7px,transparent 2px);background-size:17px 17px;background-position:0 0,8.5px 8.5px;margin-bottom:1.3rem}
+.page-life .life-hero h1{max-width:18em}
+.page-life .life-hero-photo{margin:1.4rem 0 0;border:1px solid #3e000c;border-radius:18px;overflow:hidden}
+.page-life .life-hero-photo img{display:block;width:100%;height:clamp(220px,38vw,420px);object-fit:cover}
+.page-life .life-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:1.5rem;align-items:start}
+.page-life .life-grid img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;border:1px solid #3e000c}
+.page-life .life-card{background:#fff;border:1px solid #3e000c27;border-radius:16px;padding:1rem 1.1rem;margin:0 0 1rem}
+.page-life .life-prompts{padding-left:1.3rem}
+.page-life .life-prompts li{margin:.45rem 0}
+@media(max-width:720px){.page-life .life-grid{grid-template-columns:1fr}.page-life .life-grid img{aspect-ratio:5/4}}
