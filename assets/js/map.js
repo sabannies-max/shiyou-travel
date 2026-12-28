@@ -541,7 +541,7 @@ function renderShots() {
   const waiting = L === 'ja' ? '写真を入れる場所' : 'Drop a photo here';
 
   grid.innerHTML = SHOTS.map(function (s) {
-    const src = 'assets/img/shots/' + s.file;
+    const src = '/assets/img/shots/' + s.file;
     return '<figure class="shot">' +
       '<span class="tape tape--tl" aria-hidden="true"></span>' +
       '<div class="shot__frame">' +

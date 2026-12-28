@@ -16,7 +16,7 @@
 
 (function () {
 
-  const IMG = 'assets/img/notes-free/';
+  const IMG = '/assets/img/notes-free/';
 
   const escape = s => String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;')
