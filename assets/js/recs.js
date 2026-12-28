@@ -11,7 +11,7 @@ const RECS = [
   },
   "items": [
    {
-    "p": "assets/img/route/p14.jpg",
+    "p": "/assets/img/route/p14.jpg",
     "t": {
      "ja": "名古屋フェリーターミナル",
      "en": "Nagoya Ferry Terminal"
@@ -28,7 +28,7 @@ const RECS = [
     }
    },
    {
-    "p": "assets/img/route/p13.jpg",
+    "p": "/assets/img/route/p13.jpg",
     "t": {
      "ja": "水族館のイワシの大群",
      "en": "A school of sardines at an aquarium"
@@ -52,7 +52,7 @@ const RECS = [
   },
   "items": [
    {
-    "p": "assets/img/route/p15.jpg",
+    "p": "/assets/img/route/p15.jpg",
     "t": {
      "ja": "船内の吹き抜けロビー",
      "en": "The atrium lobby on board"
@@ -69,7 +69,7 @@ const RECS = [
     }
    },
    {
-    "p": "assets/img/route/p16.jpg",
+    "p": "/assets/img/route/p16.jpg",
     "t": {
      "ja": "フェリーの朝ごはん",
      "en": "Breakfast on the ferry"
@@ -86,7 +86,7 @@ const RECS = [
     }
    },
    {
-    "p": "assets/img/route/p17.jpg",
+    "p": "/assets/img/route/p17.jpg",
     "t": {
      "ja": "お弁当（パスタ・エビ・卵）",
      "en": "A bento (pasta, shrimp, egg)"
@@ -110,7 +110,7 @@ const RECS = [
   },
   "items": [
    {
-    "p": "assets/img/route/p19.jpg",
+    "p": "/assets/img/route/p19.jpg",
     "t": {
      "ja": "MOCO green grocery のクレープ",
      "en": "The crêpe at MOCO green grocery"
@@ -127,7 +127,7 @@ const RECS = [
     }
    },
    {
-    "p": "assets/img/route/p18.jpg",
+    "p": "/assets/img/route/p18.jpg",
     "t": {
      "ja": "海鮮丼",
      "en": "Kaisendon (seafood rice bowl)"
@@ -151,7 +151,7 @@ const RECS = [
   },
   "items": [
    {
-    "p": "assets/img/route/p22.jpg",
+    "p": "/assets/img/route/p22.jpg",
     "t": {
      "ja": "ススキノ交差点のニッカ看板",
      "en": "The Nikka sign at Susukino crossing"
@@ -163,7 +163,7 @@ const RECS = [
     "q": "Nikka sign Susukino crossing Sapporo"
    },
    {
-    "p": "assets/img/route/p20.jpg",
+    "p": "/assets/img/route/p20.jpg",
     "t": {
      "ja": "雪の道を歩く",
      "en": "A walk in the snow"
@@ -175,7 +175,7 @@ const RECS = [
     "q": "Odori Park Sapporo"
    },
    {
-    "p": "assets/img/route/p23.jpg",
+    "p": "/assets/img/route/p23.jpg",
     "t": {
      "ja": "ワイルドムスタングス（乗馬）",
      "en": "WILD MUSTANG'S (horse riding)"
@@ -192,7 +192,7 @@ const RECS = [
     }
    },
    {
-    "p": "assets/img/route/p02.jpg",
+    "p": "/assets/img/route/p02.jpg",
     "t": {
      "ja": "よつ葉 北海道アイスクリーム Dolce",
      "en": "Yotsuba Hokkaido Ice Cream Dolce"
@@ -216,7 +216,7 @@ const RECS = [
   },
   "items": [
    {
-    "p": "assets/img/route/p24.jpg",
+    "p": "/assets/img/route/p24.jpg",
     "t": {
      "ja": "もちべえ JR仙台駅店",
      "en": "Mochibee, JR Sendai Station"
@@ -228,7 +228,7 @@ const RECS = [
     "q": "もちべえ 仙台駅"
    },
    {
-    "p": "assets/img/route/p05.jpg",
+    "p": "/assets/img/route/p05.jpg",
     "t": {
      "ja": "ずんだ団子",
      "en": "Zunda dango"
@@ -252,7 +252,7 @@ const RECS = [
   },
   "items": [
    {
-    "p": "assets/img/route/p25.jpg",
+    "p": "/assets/img/route/p25.jpg",
     "t": {
      "ja": "餃子 BARIRON（宇都宮駅ビル）",
      "en": "Gyoza at BARIRON (Utsunomiya Station building)"
@@ -276,7 +276,7 @@ const RECS = [
   },
   "items": [
    {
-    "p": "assets/img/route/p12.jpg",
+    "p": "/assets/img/route/p12.jpg",
     "t": {
      "ja": "オリエンタルホテル 東京ベイ（舞浜）の中庭",
      "en": "The courtyard at Oriental Hotel Tokyo Bay (Maihama)"
@@ -305,7 +305,7 @@ const RECS = [
   },
   "items": [
    {
-    "p": "assets/img/route/p06.jpg",
+    "p": "/assets/img/route/p06.jpg",
     "t": {
      "ja": "築地そらつき（いちごスイーツ）",
      "en": "Tsukiji Sorazuki (strawberry sweets)"
@@ -317,7 +317,7 @@ const RECS = [
     "q": "築地そらつき 築地場外市場"
    },
    {
-    "p": "assets/img/route/p10.jpg",
+    "p": "/assets/img/route/p10.jpg",
     "t": {
      "ja": "だし巻き卵",
      "en": "Dashimaki tamago"
@@ -329,7 +329,7 @@ const RECS = [
     "q": "Tsukiji Outer Market tamagoyaki"
    },
    {
-    "p": "assets/img/route/p07.jpg",
+    "p": "/assets/img/route/p07.jpg",
     "t": {
      "ja": "おにぎり（たらこ・鮭・明太子）",
      "en": "Onigiri (cod roe, salmon, mentaiko)"
@@ -353,7 +353,7 @@ const RECS = [
   },
   "items": [
    {
-    "p": "assets/img/route/p08.jpg",
+    "p": "/assets/img/route/p08.jpg",
     "t": {
      "ja": "横浜赤レンガ倉庫",
      "en": "Yokohama Red Brick Warehouse"
@@ -377,7 +377,7 @@ const RECS = [
   },
   "items": [
    {
-    "p": "assets/img/route/p09.jpg",
+    "p": "/assets/img/route/p09.jpg",
     "t": {
      "ja": "江ノ島弁天橋のあたり（夕日）",
      "en": "Around Enoshima Benten Bridge (sunset)"
@@ -401,7 +401,7 @@ const RECS = [
   },
   "items": [
    {
-    "p": "assets/img/route/p01.jpg",
+    "p": "/assets/img/route/p01.jpg",
     "t": {
      "ja": "かつお節のせコロッケ",
      "en": "A croquette topped with bonito flakes"
@@ -413,7 +413,7 @@ const RECS = [
     "q": "Atami Heiwa-dori Nakamise"
    },
    {
-    "p": "assets/img/route/p03.jpg",
+    "p": "/assets/img/route/p03.jpg",
     "t": {
      "ja": "あんまん",
      "en": "Red-bean steamed bun"
@@ -425,7 +425,7 @@ const RECS = [
     "q": "Atami Heiwa-dori Nakamise"
    },
    {
-    "p": "assets/img/route/p04.jpg",
+    "p": "/assets/img/route/p04.jpg",
     "t": {
      "ja": "たい焼き",
      "en": "Taiyaki"
@@ -437,7 +437,7 @@ const RECS = [
     "q": "Atami Heiwa-dori Nakamise"
    },
    {
-    "p": "assets/img/route/p11.jpg",
+    "p": "/assets/img/route/p11.jpg",
     "t": {
      "ja": "熱海のおまんじゅう（焼き印「あたみ」）",
      "en": "Atami manju (stamped “Atami”)"
@@ -449,7 +449,7 @@ const RECS = [
     "q": "Atami Heiwa-dori Nakamise"
    },
    {
-    "p": "assets/img/route/p26.jpg",
+    "p": "/assets/img/route/p26.jpg",
     "t": {
      "ja": "熱海プリン",
      "en": "Atami Pudding"
@@ -473,7 +473,7 @@ const RECS = [
   },
   "items": [
    {
-    "p": "assets/img/route/p21.jpg",
+    "p": "/assets/img/route/p21.jpg",
     "t": {
      "ja": "パン屋さん",
      "en": "A bakery"
@@ -485,7 +485,7 @@ const RECS = [
     "q": ""
    },
    {
-    "p": "assets/img/route/p30.jpg",
+    "p": "/assets/img/route/p30.jpg",
     "t": {
      "ja": "キタノカオリのパン屋さん",
      "en": "A bakery with Kitanokaori bread"
@@ -497,7 +497,7 @@ const RECS = [
     "q": ""
    },
    {
-    "p": "assets/img/route/p31.jpg",
+    "p": "/assets/img/route/p31.jpg",
     "t": {
      "ja": "パン屋さんのショーケース",
      "en": "A bakery display case"
@@ -509,7 +509,7 @@ const RECS = [
     "q": ""
    },
    {
-    "p": "assets/img/route/p27.jpg",
+    "p": "/assets/img/route/p27.jpg",
     "t": {
      "ja": "窓の外のクマ",
      "en": "Bears outside the window"
@@ -521,7 +521,7 @@ const RECS = [
     "q": ""
    },
    {
-    "p": "assets/img/route/p29.jpg",
+    "p": "/assets/img/route/p29.jpg",
     "t": {
      "ja": "エルク（大きな角のシカ）",
      "en": "Elk with big antlers"

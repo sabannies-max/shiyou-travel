@@ -14,18 +14,21 @@
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
 
   /* ---- build the bar ---- */
-  var bar = el('div', 'sitesearch');
-  bar.setAttribute('role', 'search');
-  bar.innerHTML =
-    '<div class="container sitesearch__inner">' +
-    '<label class="sitesearch__field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
-    '<input type="search" class="sitesearch__input" autocomplete="off" aria-label="Search the site">' +
-    '<button type="button" class="sitesearch__clear" aria-label="Clear">×</button></label>' +
-    '<div class="sitesearch__panel" hidden aria-live="polite"></div></div>';
-  var anchor = document.querySelector('.inspire-bar') || document.querySelector('.header');
-  if (!anchor) return;
-  if (anchor.classList.contains('inspire-bar')) anchor.parentNode.insertBefore(bar, anchor);
-  else anchor.parentNode.insertBefore(bar, anchor.nextSibling);
+  var bar = document.querySelector('.sitesearch');
+  if (!bar) {
+    bar = el('div', 'sitesearch');
+    bar.setAttribute('role', 'search');
+    bar.innerHTML =
+      '<div class="container sitesearch__inner">' +
+      '<label class="sitesearch__field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+      '<input type="search" class="sitesearch__input" autocomplete="off" aria-label="Search the site">' +
+      '<button type="button" class="sitesearch__clear" aria-label="Clear">×</button></label>' +
+      '<div class="sitesearch__panel" hidden aria-live="polite"></div></div>';
+    var anchor = document.querySelector('.inspire-bar') || document.querySelector('.header');
+    if (!anchor) return;
+    if (anchor.classList.contains('inspire-bar')) anchor.parentNode.insertBefore(bar, anchor);
+    else anchor.parentNode.insertBefore(bar, anchor.nextSibling);
+  }
 
   var input = bar.querySelector('input'), panel = bar.querySelector('.sitesearch__panel'), clear = bar.querySelector('.sitesearch__clear');
   function setPlaceholder() {
