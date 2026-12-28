@@ -57,7 +57,7 @@
 
   const lang = () => (document.documentElement.getAttribute('data-lang') === 'ja' || document.documentElement.lang === 'ja') ? 'ja' : 'en';
   const t = () => lang() === 'ja' ? {
-    title: '行き先を比べる',
+    title: '旅行先を比較する',
     lead: '最大3か所まで選べます。1日予算はサイトに掲載済みの目安です。宿泊・食費・交通の内訳は、予算ページと同じ国別の仮の初期値がある場合だけ入れます。ない国は空欄のまま、自分の見積もりを入れてください。',
     pick: '比べる場所',
     filter: '絞り込み',
