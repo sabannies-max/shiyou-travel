@@ -830,7 +830,7 @@ function renderDestinations() {
       (album ? ' data-album="' + album + '"' : '') + '>' +
       '<div class="card__media' + (d.img ? '' : ' card__media--empty') + '">' +
         (d.img
-          ? '<img src="' + d.img + '" alt="' + c.name + ', ' + c.country + '" loading="lazy">'
+          ? '<img src="/assets/img/cards/' + d.img.split('/').pop().replace(/\.[^.]+$/, '') + '.webp" alt="' + c.name + ', ' + c.country + '" width="600" height="450" loading="lazy" decoding="async">'
           : '<span class="card__empty">' + labels.noPhoto + '</span>') +
         (d.beginner === 3 ? '<span class="card__badge">' + labels.first + '</span>' : '') +
       '</div>' +
