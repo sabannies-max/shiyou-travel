@@ -131,6 +131,19 @@ Issue #16 の目安（mobile LCP 4.0 s 以下、Performance 80 以上）は、�
 
 ローカル変更後の mobile は、Issue #16 の目安には届いた。mobile LCP 2.5 s 以下は EN 3.2 s、JA 3.5 s で未達。本番反映後の再測定はまだしていない。
 
+### Cloudflare Pages preview（変更後、`https://cursor-mobile-lcp-fonts-b560.shiyou-travel.pages.dev`）
+
+| URL | 条件 | 回 | Performance | LCP | FCP | TBT | CLS | SI | TTI |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `/` | mobile | 1 | 86 | 3.5 s | 2.8 s | 110 ms | 0 | 2.8 s | 5.0 s |
+| `/` | mobile | 2 | 91 | 2.8 s | 2.7 s | 90 ms | 0.001 | 2.7 s | 4.7 s |
+| `/ja/` | mobile | 1 | 91 | 3.2 s | 2.1 s | 100 ms | 0 | 2.1 s | 4.8 s |
+| `/ja/` | mobile | 2 | 83 | 3.6 s | 2.1 s | 240 ms | 0 | 2.1 s | 5.3 s |
+| `/` | desktop | 1 | 98 | 1.0 s | 0.9 s | 0 ms | 0.032 | 0.9 s | 1.0 s |
+| `/ja/` | desktop | 1 | 99 | 0.8 s | 0.8 s | 0 ms | 0.004 | 0.8 s | 0.8 s |
+
+Preview の EN / JA mobile は、Issue #16 の目安（LCP 4.0 s 以下、Performance 80 以上）に届いた。mobile LCP 2.5 s 以下は、最良でも EN 2.8 s、JA 3.2 s で未達。Preview は `x-robots-tag: noindex` のため SEO 条件が本番と異なる。本番 pages.dev の再測定はマージ後。
+
 回帰確認: `/` と `/ja/` の desktop 1280px / mobile 375px でヒーロー、Klee One、Q&A、フッター開示、横スクロールなしを確認。shop の $12.99 / $9.99 / $16.99、Klook、UTM、`etsy_click_*` は維持。
 
 ---
