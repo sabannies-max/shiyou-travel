@@ -1,10 +1,10 @@
 # Shiyou Travel Website Audit
 
 - 最終確認日: 2026-12-29
-- 作業ブランチ: `cursor/record-prod-lcp-b560`
+- 作業ブランチ: `cursor/guide-revenue-qlinks-seo-ea42`
 - 正本: https://shiyou-travel.pages.dev/
 - 旧サイト: Netlify は公開・修正対象外
-- GitHub `main`: PR #32 まで反映済み
+- GitHub `main`: PR #37 まで反映済み
 - 方針: 市場調査は添付レポートを再利用。未取得の提携URLは捏造しない。管理表はこのファイルに統合し、別ファイルは作らない。
 
 ## 18項目管理表（既存15項目と統合）
@@ -15,7 +15,7 @@
 | --- | --- | --- | --- |
 | 01 | 宿泊施設37軒の写真 | VERIFIED COMPLETE | 37軒。許諾済み写真のみ使用。未確認写真は追加していない |
 | 02 | 宿泊施設37軒の地図ピン | VERIFIED COMPLETE | 37件すべて座標あり。地図ピン確認済み |
-| 03 | 正式アフィリエイトリンク | PARTIAL | Klook `https://klook.tp.st/5YR5sjUT` は本番反映済み。既存の Trip.com / Hostelworld / SafetyWing / GYG / Amazon / Travelpayouts 識別子は維持 |
+| 03 | 正式アフィリエイトリンク | PARTIAL | Klook `https://klook.tp.st/5YR5sjUT` は本番反映済み。既存の Trip.com / Hostelworld / SafetyWing / GYG / Amazon / Travelpayouts 識別子は維持。Issue #36 で確認できた13ガイドだけ Hostelworld 目的地リンクへ更新し、残り18ガイドは汎用リンクのまま |
 | 04 | 紹介報酬・クリック計測 | PARTIAL | Umami クリック計測はオーナーが管理画面で実測確認済み。ASP 側の報酬帰属は未検証 |
 | 05 | 日英アフィリエイト開示 | VERIFIED COMPLETE | 主要予約・購入ページと privacy に日英開示あり |
 | 06 | 全ページ・JavaScriptの日英翻訳 | VERIFIED COMPLETE | `/` と `/ja/` の URL 分離、canonical、hreflang は PR #13 で本番反映済み |
@@ -23,7 +23,7 @@
 | 08 | 内部リンク・アンカー | VERIFIED COMPLETE | 内部リンク切れ 0 の確認記録あり。`/airlines` 統一済み |
 | 09 | お気に入り保存機能 | VERIFIED COMPLETE | 保存・削除・リロード保持を確認済み |
 | 10 | 旅行予算計算・比較機能 | VERIFIED COMPLETE | 予算計算と比較 UI は PR #10 で本番反映済み |
-| 11 | スマホ・PC表示 | VERIFIED COMPLETE | `/` と `/ja/` の desktop / 375px で Q&A 見出しと FAQ アコーディオンを確認。横スクロール 0。モバイルの Quick Links が FAQ 文に重なる箇所あり |
+| 11 | スマホ・PC表示 | VERIFIED COMPLETE | `/` と `/ja/` の desktop / 375px で Q&A 見出しと FAQ アコーディオンを確認。横スクロール 0。Issue #36 で 320 / 375 / 390 / 430px の Q&A 文が Quick Links に隠れないよう、ホームページの FAQ だけ右余白を足した |
 | 12 | GitHub・Cloudflare本番反映 | VERIFIED COMPLETE | PR #32 を `main` へ反映。本番 `/` と `/ja/` で Q&A と書き換え後の本文を確認。Netlify は対象外 |
 | 13 | 保存カテゴリー拡張 | VERIFIED COMPLETE | Stay / Activity / Destination / Airline / Discount の5カテゴリー |
 | 14 | ADHD向け旅行準備リスト | VERIFIED COMPLETE | `/checklist` の保存と進捗表示を確認済み |
@@ -744,7 +744,7 @@ Cloudflare Pages はこの `netlify.toml` を使わない。
 | 追加 | Lighthouse | PARTIAL（本番ホーム mobile: Performance 62 / Accessibility 100 / Best Practices 100 / SEO 100。LCP 18.9s。フォント遅延読込は改善しなかった） |
 | 追加 | 本番比較UI | PASS（PR #10 本番反映済み） |
 | 追加 | Umami 管理画面 | PASS（オーナー確認済み） |
-| 追加 | Quick Links | PARTIAL（2026-12-28 の本番確認で、375px のトップ FAQ 文にフローティングボタンが重なる） |
+| 追加 | Quick Links | PARTIAL（Issue #36 でローカル 320 / 375 / 390 / 430px の日英 Q&A 重なりを解消。本番反映はマージ後） |
 
 ### 残存タスク
 
@@ -783,6 +783,49 @@ PR #32 を `main` に反映し、本番 https://shiyou-travel.pages.dev/ と `/j
 | 広告開示 | PASS | フッターの日英開示は維持 |
 | 横スクロール | PASS | preview と本番の `/` `/ja/`、desktop / 375px で overflow 0 |
 | CI | PASS | Site check と Cloudflare Pages が成功 |
-| Quick Links | PARTIAL | 375px でフローティングボタンが FAQ の質問・回答の右端に重なる。今回の本文変更の対象外 |
+| Quick Links | PARTIAL | 375px でフローティングボタンが FAQ の質問・回答の右端に重なる。今回の本文変更の対象外。Issue #36 で修正 |
 
 体験談や件数は既存の 18か国・17か国一人旅・47都市のまま。未公開の `/consult` `/planner` `/photo-picker` は出していない。
+
+### Issue #36 ガイド収益導線・Quick Links・SEO（2026-12-29）
+
+作業ブランチ `cursor/guide-revenue-qlinks-seo-ea42`。`main` は PR #37 まで取り込み済み。ホームページの Free / Membership 欄と `#pricing` リンクは PR #37 の削除を維持し、こちらから戻していない。
+
+Hostelworld が汎用リンクになった理由: PR #30 で `assets/js/place.js` の `hw(name)` を、都市検索付きの `camref:1011l5R6LD/destination:...hostelworld.com/s?q=...` から、行き先なしの `https://hostelworld.prf.hn/click/camref:1011l5R6LD` に置き換えた。今回は、実在を確認できた Hostelworld 目的地ページだけを、リポジトリ既存の `destination:` 形式で包んだ。
+
+| ガイド | Hostelworld | 確認した目的地URL |
+| --- | --- | --- |
+| kyoto | 目的地 | `https://www.hostelworld.com/hostels/asia/japan/kyoto/` |
+| tokyo | 目的地 | `https://www.hostelworld.com/hostels/asia/japan/tokyo/` |
+| osaka | 目的地 | `https://www.hostelworld.com/hostels/asia/japan/osaka/` |
+| kobe | 目的地 | `https://www.hostelworld.com/hostels/asia/japan/kobe/` |
+| nara | 目的地 | `https://www.hostelworld.com/hostels/asia/japan/nara/` |
+| kanazawa | 目的地 | `https://www.hostelworld.com/hostels/asia/japan/kanazawa/` |
+| hakone | 目的地 | `https://www.hostelworld.com/hostels/asia/japan/hakone/` |
+| hiroshima | 目的地 | `https://www.hostelworld.com/hostels/asia/japan/hiroshima/` |
+| takayama | 目的地 | `https://www.hostelworld.com/hostels/asia/japan/hida-takayama/`（`/takayama/` からの正規URL） |
+| okinawa | 目的地 | `https://www.hostelworld.com/hostels/asia/japan/okinawa/` |
+| hokkaido | 目的地 | `https://www.hostelworld.com/hostels/asia/japan/r/hokkaido/` |
+| chicago | 目的地 | `https://www.hostelworld.com/hostels/north-america/usa/chicago/` |
+| siargao | 目的地 | `https://www.hostelworld.com/hostels/asia/philippines/siargao-island/` |
+| alsace, dolomites, balkans, turkiye, ireland, riviera, north-thailand, vietnam-north, vietnam-central, laos-slow, thai-islands, bali-islands, cambodia, jp-backpack, east-java | 汎用のまま | 複数都市・複数国のルートなので、1都市へ固定しない |
+| ise-shima | 汎用のまま | Ise / Shima の Hostelworld 目的地ページを確認できなかった。`/japan/ise/` はイタリアの Iseo に転送された |
+| nagano | 汎用のまま | 白馬と野尻湖のガイドで、単一の一致する目的地にできない |
+| albisola | 汎用のまま | `/italy/albisola/` は 404。Albissola Marina は別名の自治体なので使わない |
+
+内部リンク: 各ガイドの準備欄で、誤って `/shop` を指していた「旅行準備チェックリスト」を `/checklist` に直し、`/budget` と関連ガイド1〜2件を同じ言語で追加。`/life-change` には既存の Becoming 2027 導線がある。`/checklist` と `/ja/checklist` にショップの Becoming 2027 への短いリンクを追加。
+
+SEO: 31ガイドの重複していた meta / og description を、既存の行き先説明から一意にした。`/life-change` の「Ten personal-growth practices」はページ上の項目数と一致しないため、件数を外した。canonical / hreflang / sitemap のガイド・life-change 掲載は既存のまま。sitemap の lastmod を 2026-12-29 に更新。
+
+Search Console: リポジトリと本番 `/` に `google-site-verification` はなく、`google*.html` 確認ファイルもない。追加していない。
+
+privacy: 日英とも、同じ内容を繰り返していた短い段落と長い段落のうち、詳細が残る方を残した。Cookie の「端末内に留まり送信しない」は残した。
+
+| 項目 | 判定 | 根拠 |
+| --- | --- | --- |
+| site-check | PASS | `node .github/scripts/site-check.mjs` 成功。HTML 108 |
+| 内部リンク | PASS | site-check で内部リンク切れ 0 |
+| Hostelworld クリック計測 | PASS | `/guide-kyoto` の目的地リンクで `affiliate-click` `{partner: hostelworld.prf.hn}` |
+| Quick Links / Q&A | PASS | ローカル `/` `/ja/` の 320 / 375 / 390 / 430px で Q&A 文字との重なり 0。横スクロール 0。Q&A 見出し維持 |
+| ガイド表示 | PASS | 京都・東京・バルカン・シアルガオ・高山を desktop / 375px で確認 |
+| 本番反映 | 未実施 | オーナーが preview を確認してからマージする |
