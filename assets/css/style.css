@@ -68,8 +68,8 @@
   --ring:          var(--poppy);
 
   /* --- Type --------------------------------------------------------------- */
-  --font-display: 'Fraunces', 'Shippori Mincho B1', Georgia, 'Times New Roman', serif;
-  --font-body:    'Instrument Sans', 'Zen Kaku Gothic New', -apple-system,
+  --font-display: 'Fraunces', 'Fraunces Fallback', 'Shippori Mincho B1', Georgia, 'Times New Roman', serif;
+  --font-body:    'Instrument Sans', 'Instrument Sans Fallback', 'Zen Kaku Gothic New', -apple-system,
                   BlinkMacSystemFont, 'Hiragino Sans', 'Segoe UI', sans-serif;
   --font-label:   'DM Mono', 'Zen Kaku Gothic New', ui-monospace, monospace;
 
@@ -86,6 +86,56 @@
   --radius-lg: 28px;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Metric-matched fallbacks so English text keeps its wrap while Fraunces and
+   Instrument Sans load. Narrow screens need a wider fallback; wide screens do not. */
+@font-face {
+  font-family: 'Instrument Sans Fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Helvetica Neue'), local('Helvetica');
+  size-adjust: 102%;
+  ascent-override: 95.10%;
+  descent-override: 24.51%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Fraunces Fallback';
+  src: local('Times New Roman'), local('Times'), local('Liberation Serif');
+  size-adjust: 120%;
+  ascent-override: 81.50%;
+  descent-override: 21.25%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Fraunces Fallback';
+  src: local('Times New Roman Italic'), local('Times Italic'), local('Liberation Serif Italic');
+  font-style: italic;
+  size-adjust: 120%;
+  ascent-override: 81.50%;
+  descent-override: 21.25%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Fraunces Fallback Desktop';
+  src: local('Times New Roman'), local('Times'), local('Liberation Serif');
+  size-adjust: 100%;
+  ascent-override: 97.80%;
+  descent-override: 25.50%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Fraunces Fallback Desktop';
+  src: local('Times New Roman Italic'), local('Times Italic'), local('Liberation Serif Italic');
+  font-style: italic;
+  size-adjust: 100%;
+  ascent-override: 97.80%;
+  descent-override: 25.50%;
+  line-gap-override: 0%;
+}
+@media (min-width: 1120px) {
+  :root {
+    --font-display: 'Fraunces', 'Fraunces Fallback Desktop', 'Shippori Mincho B1', Georgia, 'Times New Roman', serif;
+  }
 }
 
 /* Japanese preview: Klee One. English keeps Fraunces, Instrument Sans, and DM Mono. */

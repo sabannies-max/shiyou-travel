@@ -1,7 +1,7 @@
 # Shiyou Travel Website Audit
 
-- 最終確認日: 2026-12-28
-- 作業ブランチ: `cursor/homepage-qa-audit-5727`
+- 最終確認日: 2026-12-29
+- 作業ブランチ: `cursor/mobile-lcp-fonts-b560`
 - 正本: https://shiyou-travel.pages.dev/
 - 旧サイト: Netlify は公開・修正対象外
 - GitHub `main`: PR #32 まで反映済み
@@ -90,6 +90,48 @@ Preview の SEO 69 は Cloudflare preview の `x-robots-tag: noindex` による�
 目標の mobile LCP 2.5 s 以下は、preview 測定でも未達。EN mobile 2.9 s、JA mobile 3.8 s。Issue #16 の目安（LCP 4.0 s 以下、Performance 80 以上）は preview の EN / JA mobile で到達。本番 pages.dev の改善値はマージ後に同じ Lighthouse 条件で再測定する。
 
 回帰確認: `/` と `/ja/` の desktop / mobile 表示、日英切替、写真帯、行き先カード、Umami / Travelpayouts タグを確認。検索バーは初期 HTML に出し、後からの挿入によるずれを抑えた。Klook と Becoming 2027 の UTM / Umami イベントは shop 側を維持。ファーストパーティの JS エラーはなし。
+
+### 追加改善（2026-12-29、Issue #16 試行 2）
+
+測定条件: Lighthouse 12.8.2、Chrome headless、mobile / desktop preset、throttling `simulate`。数値は捏造していない。本番 pages.dev の改善値はマージ後に同じ条件で再測定する。
+
+現行本番の LCP 要素:
+- Mobile `/` : `p.lede`（2つ目の紹介文）
+- Mobile `/ja/` : `p.lede.hero__sub`
+- Desktop `/` : hero 見出し `span.line`
+- Desktop `/ja/` : hero 見出し `span.line`
+
+現行本番の描画ブロック: Google Fonts CSS。`/ja/` は Fraunces と、Klee One 以外も含む約 239KB のフォント CSS を読んでいた。実際にダウンロードされた日本語フォントは Klee One。Mobile LCP の 77–86% は Render Delay。
+
+実施内容: `/` の Google Fonts CSS を非同期化。英語の Fraunces / Instrument Sans 向けに、折り返しがずれにくい fallback を追加。`/ja/` は Klee One と DM Mono だけを非同期で読む。公開コピー、Q&A、Klee One、フッターの広告開示は変更していない。
+
+### 本番ベースライン（変更前、2026-12-29）
+
+| URL | 条件 | 回 | Performance | LCP | FCP | TBT | CLS | SI | TTI |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `/` | mobile | 1 | 74 | 4.4 s | 3.5 s | 150 ms | 0.071 | 3.5 s | 5.1 s |
+| `/` | mobile | 2 | 90 | 2.7 s | 2.7 s | 90 ms | 0.071 | 2.7 s | 5.0 s |
+| `/ja/` | mobile | 1 | 81 | 4.0 s | 3.0 s | 110 ms | 0 | 3.0 s | 4.8 s |
+| `/ja/` | mobile | 2 | 80 | 4.2 s | 3.0 s | 100 ms | 0 | 3.0 s | 4.9 s |
+| `/` | desktop | 1 | 88 | 1.2 s | 1.1 s | 0 ms | 0.162 | 1.1 s | 1.2 s |
+| `/ja/` | desktop | 1 | 87 | 1.7 s | 1.5 s | 0 ms | 0.004 | 1.5 s | 1.7 s |
+
+Issue #16 の目安（mobile LCP 4.0 s 以下、Performance 80 以上）は、この本番測定では `/` の1回目と `/ja/` の2回目で未達。mobile LCP 2.5 s 以下も未達。
+
+### ローカル同一条件（gzip あり、変更前 → 変更後）
+
+| URL | 条件 | 変更前 Perf / LCP / CLS | 変更後 Perf / LCP / CLS |
+| --- | --- | --- | --- |
+| `/` | mobile 1 | 86 / 3.5 s / 0.071 | 92 / 3.2 s / 0.001 |
+| `/` | mobile 2 | 86 / 3.5 s / 0.071 | 92 / 3.2 s / 0.001 |
+| `/ja/` | mobile 1 | 83 / 3.8 s / 0 | 89 / 3.5 s / 0.001 |
+| `/ja/` | mobile 2 | 82 / 4.0 s / 0 | 90 / 3.5 s / 0.002 |
+| `/` | desktop | 91 / 1.0 s / 0.162 | 100 / 0.8 s / 0.029 |
+| `/ja/` | desktop | 92 / 1.4 s / 0.004 | 100 / 0.7 s / 0.004 |
+
+ローカル変更後の mobile は、Issue #16 の目安には届いた。mobile LCP 2.5 s 以下は EN 3.2 s、JA 3.5 s で未達。本番反映後の再測定はまだしていない。
+
+回帰確認: `/` と `/ja/` の desktop 1280px / mobile 375px でヒーロー、Klee One、Q&A、フッター開示、横スクロールなしを確認。shop の $12.99 / $9.99 / $16.99、Klook、UTM、`etsy_click_*` は維持。
 
 ---
 
