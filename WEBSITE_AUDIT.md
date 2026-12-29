@@ -1,7 +1,7 @@
 # Shiyou Travel Website Audit
 
 - 最終確認日: 2026-12-29
-- 作業ブランチ: `cursor/mobile-lcp-fonts-b560`
+- 作業ブランチ: `cursor/record-prod-lcp-b560`
 - 正本: https://shiyou-travel.pages.dev/
 - 旧サイト: Netlify は公開・修正対象外
 - GitHub `main`: PR #32 まで反映済み
@@ -143,6 +143,26 @@ Issue #16 の目安（mobile LCP 4.0 s 以下、Performance 80 以上）は、�
 | `/ja/` | desktop | 1 | 99 | 0.8 s | 0.8 s | 0 ms | 0.004 | 0.8 s | 0.8 s |
 
 Preview の EN / JA mobile は、Issue #16 の目安（LCP 4.0 s 以下、Performance 80 以上）に届いた。mobile LCP 2.5 s 以下は、最良でも EN 2.8 s、JA 3.2 s で未達。Preview は `x-robots-tag: noindex` のため SEO 条件が本番と異なる。本番 pages.dev の再測定はマージ後。
+
+### 本番 pages.dev（PR #34 マージ後、2026-12-29）
+
+測定条件は同じ Lighthouse 12.8.2、mobile / desktop preset、throttling `simulate`。数値は捏造していない。
+
+| URL | 条件 | 回 | Performance | LCP | FCP | TBT | CLS | SI | TTI |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `/` | mobile | 1 | 97 | 2.3 s | 1.8 s | 60 ms | 0.001 | 1.8 s | 4.9 s |
+| `/` | mobile | 2 | 96 | 2.3 s | 1.9 s | 70 ms | 0.001 | 1.9 s | 5.0 s |
+| `/` | mobile | 3 | 71 | 5.1 s | 4.1 s | 20 ms | 0.001 | 4.1 s | 5.2 s |
+| `/` | mobile | 4 | 96 | 2.1 s | 1.8 s | 140 ms | 0.001 | 1.8 s | 5.0 s |
+| `/` | mobile | 5 | 97 | 2.2 s | 1.8 s | 40 ms | 0.001 | 1.8 s | 4.9 s |
+| `/ja/` | mobile | 1 | 90 | 3.3 s | 2.2 s | 90 ms | 0 | 2.2 s | 5.0 s |
+| `/ja/` | mobile | 2 | 89 | 3.4 s | 2.2 s | 60 ms | 0 | 2.2 s | 4.9 s |
+| `/ja/` | mobile | 3 | 89 | 3.4 s | 2.1 s | 90 ms | 0.002 | 2.1 s | 4.7 s |
+| `/ja/` | mobile | 4 | 92 | 3.1 s | 2.0 s | 60 ms | 0 | 2.0 s | 4.7 s |
+| `/` | desktop | 1 | 95 | 1.3 s | 1.1 s | 0 ms | 0.032 | 1.1 s | 1.3 s |
+| `/ja/` | desktop | 1 | 93 | 1.3 s | 1.2 s | 0 ms | 0.004 | 1.2 s | 1.3 s |
+
+本番 mobile の多くの回は Issue #16 の目安（LCP 4.0 s 以下、Performance 80 以上）に届いた。ただし `/` の3回目は Performance 71 / LCP 5.1 s で、その目安を満たしていない。mobile LCP 2.5 s 以下は `/` の複数回で届いたが、`/ja/` は 3.1–3.4 s で未達。英語デスクトップ CLS は 0.032。Issue #16 は、このばらつきがあるためクローズしない。
 
 回帰確認: `/` と `/ja/` の desktop 1280px / mobile 375px でヒーロー、Klee One、Q&A、フッター開示、横スクロールなしを確認。shop の $12.99 / $9.99 / $16.99、Klook、UTM、`etsy_click_*` は維持。
 
