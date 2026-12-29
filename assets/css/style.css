@@ -2461,6 +2461,13 @@ body[class*="page-"] :is(.section--sand, .section--apricot, .section--blush) .fa
 @media (max-width: 640px) {
   body[class*="page-"] :is(.section--sand, .section--apricot, .section--blush) .faq { padding: 0 var(--s-3); }
 }
+/* Keep homepage Q&A text clear of the fixed Quick Links pill on small screens. */
+@media (max-width: 760px) {
+  body.page-home .faq__q,
+  body.page-home .faq__a {
+    padding-inline-end: 5.5rem;
+  }
+}
 
 /* Black-and-white polka dots (2026-10-23): the dotted sections become white
    with black dots. Their headings and FAQ already sit on white panels with an

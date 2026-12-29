@@ -300,7 +300,7 @@ for (const lang of ["en", "ja"]) {
     lang,
     titleEn: "How I Changed Myself — Shiyou Travel",
     titleJa: "私が自分を変えるためにしたこと — Shiyou Travel",
-    descEn: "Ten personal-growth practices from Shiyou's travel notebook: journaling, memories, meaningful conversations and becoming yourself.",
+    descEn: "Personal-growth practices from Shiyou's travel notebook: journaling, memories, meaningful conversations and becoming yourself.",
     descJa: "日記、思い出、深い会話、なりたい自分。旅のノートからまとめた、自分を変えるための習慣です。",
     canonical: ja ? `${ORIGIN}/ja/life-change` : `${ORIGIN}/life-change`,
     enPath: "/life-change",
@@ -316,7 +316,7 @@ for (const lang of ["en", "ja"]) {
       lang,
       titleEn: `${nameEn} | Free travel guide — Shiyou Travel`,
       titleJa: `${nameJa}｜無料旅行ガイド — Shiyou Travel`,
-      descEn: `${nameEn}: free travel guide with existing recommendations, photos, transport, budget references and safety information.`,
+      descEn: `${nameEn} free travel guide with existing recommendations, photos, transport, budget references and safety information.`,
       descJa: `${nameJa}の無料旅行ガイド。既存のおすすめ、写真、交通、予算の参考、安全情報を掲載。`,
       canonical: ja ? `${ORIGIN}/ja/guide-${id}` : `${ORIGIN}/guide-${id}`,
       enPath: `/guide-${id}`,
@@ -327,7 +327,7 @@ for (const lang of ["en", "ja"]) {
       scripts: `<script src="${asset}/js/routes.js?v=20261222copy4"></script>
 <script src="${asset}/js/place-guide.js?v=20261228-int1"></script>
 <script src="${asset}/js/free-guide-notes.js?v=20261228-guides1"></script>
-<script src="${asset}/js/place.js?v=20261228-guides1"></script>`,
+<script src="${asset}/js/place.js?v=20261229-rev1"></script>`,
     }).replace("<html lang=", `<html data-guide-id="${id}" lang=`));
   }
 }
