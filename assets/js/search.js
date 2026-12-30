@@ -3,7 +3,7 @@
    by the page scripts are included), collects the text in both languages and
    searches that in the browser. Nothing is sent anywhere. */
 (function () {
-  var PAGES = ['index.html','finder.html','shop.html','checklist.html','plan.html','map.html','stays.html','tours.html','notes.html','about.html','/airlines','backpacking.html','discounts.html','recommend.html','inspire.html','safety.html','budget.html','saved.html','guides.html','life-change.html'];
+  var PAGES = ['index.html','finder.html','shop.html','checklist.html','plan.html','map.html','stays.html','tours.html','notes.html','about.html','/airlines','backpacking.html','discounts.html','recommend.html','inspire.html','safety.html','budget.html','saved.html','guides.html','life-change.html','enter-2027.html'];
   var BLOCKS = 'h1,h2,h3,h4,p,li,td,summary,dt,dd,figcaption,.stay-card__name';
   var SKIP = 'header,nav,footer,script,style,.inspire-bar,.skip-link,.sitesearch,svg';
   var root = document.documentElement;
@@ -102,6 +102,7 @@
       tool('saved.html', '', 'Saved places · save and compare destinations', '保存リスト・保存した旅先・お気に入り・旅行比較');
       tool('guides.html', '', 'Free travel guides · destination guides', '無料旅行ガイド・行き先ガイド');
       tool('life-change.html', '', 'How I changed myself · journal prompts', '私が自分を変えるためにしたこと・自分への質問');
+      tool('enter-2027.html', '', 'Enter 2027 with intention · New Year journal guide', '意志を持って2027年を始める・新年のジャーナルガイド');
       return index;
     });
     return loading;
